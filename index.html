@@ -23,6 +23,10 @@ try { var u0 = JSON.parse(localStorage.getItem('zhaoxu-black-card-2027.ui')) || 
 window.__libs = {}; window.__lib = function (n) { window.__libs[n] = true; if (window.__onLib) window.__onLib(n); };
 </script>
 <!-- Tailwind 只管版面格線（grid、flex、gap、斷點）；沒載到時自動退成單欄，照樣能用 -->
+<!-- 分界點和間距固定用像素：有人會把瀏覽器字體調大，用 rem 的話寬螢幕會被當成窄螢幕 -->
+<style type="text/tailwindcss">
+@theme { --breakpoint-sm: 640px; --breakpoint-md: 768px; --breakpoint-lg: 1024px; --breakpoint-xl: 1280px; --breakpoint-2xl: 1536px; --spacing: 4px; }
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
 <script async src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" onload="__lib('chart')"></script>
 <script async src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" onload="__lib('lucide')"></script>
