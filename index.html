@@ -254,6 +254,7 @@ button.pill:hover { background: color-mix(in srgb, var(--c) 22%, var(--card-soli
 .hero-d { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; margin-top: 8px; font-size: 16.5px; }
 .hero-d .num { font-weight: 600; }
 .hero-m { display: flex; gap: 14px 30px; flex-wrap: wrap; margin-top: 18px; position: relative; }
+.since { margin-top: 12px; font-size: 15px; color: var(--muted); position: relative; } .since b { color: var(--ink); font-size: 17px; font-weight: 700; }
 .hero .spark svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero.ath { animation: athGlow 3.4s ease-in-out 2; }
 
@@ -365,6 +366,7 @@ button.pill:hover { background: color-mix(in srgb, var(--c) 22%, var(--card-soli
 @container (max-width: 285px) { .day .a { font-size: 10px; letter-spacing: -.07em; } .day { padding: 4px 3px 5px; } .day .d { font-size: 11px; } }
 .day.has { border-color: transparent; background: color-mix(in srgb, var(--t) var(--lv), var(--card-solid)); }
 .day.has .d { color: var(--ink); }
+.day.pre { opacity: .55; border: 1px dashed var(--line-2); } .pre-n { margin-top: 16px; font-size: 15.5px; color: var(--ink-2); display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
 .day.add .a { color: var(--gold); opacity: 0; font-size: 15px; }
 @media (hover: none) { .day.add .a { opacity: .5; font-size: 13px; } }
 .day.add.miss .a { opacity: 1; color: var(--orange); font: 600 12px/1.15 var(--f-sans); letter-spacing: 0; } .day.miss { border-style: dashed; border-color: color-mix(in srgb, var(--orange) 45%, transparent); }
@@ -569,7 +571,7 @@ textarea.inp { padding: 11px 14px; min-height: 104px; resize: vertical; line-hei
   .q-date small { display: none; } .q-date .inp { padding: 0 12px; font-size: 16px; max-width: 164px; }
   .q-form, .q-cap { grid-template-columns: minmax(0, 1fr); gap: 11px; } .q-form .seg button { flex: 1; min-height: 44px; } .q-out { min-height: 34px; } .q-flow { order: 0; } .q-fadd { font-size: 15.5px; } .q-fbox { gap: 8px; } .q-fbox .seg { width: auto; flex: none; } .q-fbox .seg button { flex: none; padding: 0 12px; } .q-fbox .amt-box input { font-size: 21px; padding-left: 12px; } .q-fbox .amt-box input::placeholder { font-size: 16px; } .q-r b { font-size: 26px; }
   .q-btns .btn { flex: 1 1 auto; padding: 0 14px; } .q-btns .gold { flex: 2 1 auto; } .q-done .q-btns { margin: 0; width: 100%; } .q-done { gap: 6px 14px; } .q-done .q-btns { margin-top: 8px; }
-  .kpi .hero { padding: 20px 18px 0; min-height: 272px; } [data-theme="light"] .kpi .hero { padding-top: 24px; } .hero .spark { margin: 12px -18px 0; min-height: 84px; } .hero-v { --fs: clamp(38px, 12vw, 54px); } .hero-m { gap: 10px 22px; margin-top: 14px; } .hero-m dd { font-size: 18px; }
+  .kpi .hero { padding: 20px 18px 0; min-height: 272px; } [data-theme="light"] .kpi .hero { padding-top: 24px; } .hero .spark { margin: 12px -18px 0; min-height: 84px; } .kpi .hero:has(.spark:empty) { min-height: 0; } .hero .spark:empty { min-height: 10px; flex: none; } .hero-v { --fs: clamp(38px, 12vw, 54px); } .hero-m { gap: 10px 22px; margin-top: 14px; } .hero-m dd { font-size: 18px; }
   .k-lab { font-size: 18px; } .k-v { --fs: 30px; } .two .k-v { --fs: 26px; }
   .rules { margin-top: 14px; } .rules h2 { font-size: 23px; gap: 10px; } .rules summary { gap: 10px; } .rules ul { gap: 11px; } .rules li { grid-column: 1 / -1; min-height: 0; padding: 15px 17px; border-radius: 20px; } .r-mark { font-size: 19px; } .r-hot { font-size: 19px; } .r-time { font-size: 24px; } .r-month { font-size: 23px; transform: none; } .r-stop { font-size: 19px; } .rules .r-let { font-size: 23px; gap: 14px; letter-spacing: .04em; } .r-let svg { width: 66px; height: 66px; }
   .chartbox { height: 440px; } .seg { width: 100%; } .seg button { flex: 1 0 auto; min-height: 42px; padding: 0 10px; font-size: 15.5px; } #ranges button { padding: 0 6px; font-size: 15px; } .subseg.seg { width: auto; } .subseg.seg button { min-height: 40px; }
@@ -658,7 +660,7 @@ textarea.inp { padding: 11px 14px; min-height: 104px; resize: vertical; line-hei
       <label class="q-date" id="qDateBox"><small id="qDateHint"></small><span class="sr">記哪一天</span><input class="inp num" type="date" id="qDate"></label>
     </div>
     <form class="q-form q-cap" id="qCapForm" novalidate autocomplete="off" hidden>
-      <p><b>第一次用，先填帳戶裡原本有多少錢。</b><br>今天就要記，填昨天收盤後的權益數；明天才開始記，照抄現在的權益數。</p>
+      <p><b>第一次用，先填 12/31 收盤後，帳戶裡有多少錢。</b><br>績效從 1/4（2027 年第一個交易日）開始算，所以要填那天開盤前的權益數。</p>
       <div class="amt-box"><input id="qCap" inputmode="decimal" enterkeyhint="done" placeholder="例如 40,000" aria-label="初始資金" aria-describedby="qCapErr"><span>元</span></div>
       <div class="q-btns"><button type="submit" class="btn gold">下一步</button><button type="button" class="btn" data-act="setup">看說明</button></div>
       <p class="err" id="qCapErr" role="alert"></p>
@@ -887,7 +889,7 @@ textarea.inp { padding: 11px 14px; min-height: 104px; resize: vertical; line-hei
       </div>
       <label><span class="f-l">Slogan 第一句</span><input class="inp" id="sMotto" maxlength="40" placeholder="研究價值，等待價格"></label>
       <label><span class="f-l"><span>Slogan 第二句</span><small>空白就不顯示</small></span><input class="inp" id="sMotto2" maxlength="40" placeholder="獲利是靠紀律與耐心，而非操作"></label>
-      <div><label class="f-l" for="sCap"><span>初始資金（元）</span><small>第一筆紀錄之前的金額</small></label><input class="inp num" id="sCap" inputmode="decimal" style="font-size:20px;font-weight:700"><p class="hint" style="margin-top:6px">改了之後，之前每一天的淨值、損益和報酬率都可能跟著重算。</p><p class="err" id="sErr" role="alert" style="margin-top:6px"></p></div>
+      <div><label class="f-l" for="sCap"><span>初始資金（元）</span><small id="sCapW">12/31 收盤後的權益數</small></label><input class="inp num" id="sCap" inputmode="decimal" style="font-size:20px;font-weight:700"><p class="hint" style="margin-top:6px">改了之後，之前每一天的淨值、損益和報酬率都可能跟著重算。</p><p class="err" id="sErr" role="alert" style="margin-top:6px"></p></div>
     </div>
     <div class="mf" style="margin-top:18px"><button type="submit" class="btn gold">儲存設定</button></div>
   </form>
@@ -908,7 +910,7 @@ textarea.inp { padding: 11px 14px; min-height: 104px; resize: vertical; line-hei
 <dialog class="modal" id="capDlg" aria-labelledby="capTitle"><div class="box">
   <form id="capForm" novalidate autocomplete="off">
     <div class="dh"><h2 id="capTitle">設定初始資金</h2><button type="button" class="btn sq" data-act="capClose" aria-label="關閉"><i class="ic" data-i="X"></i></button></div>
-    <div class="cap-help"><p>帳戶在第一筆紀錄<b>之前</b>有多少錢？</p><ul><li><b>今天就要記第一筆：</b>填昨天收盤後的權益數。查不到，就用「現在的權益數 − 今天的損益」。</li><li><b>明天才開始記：</b>照抄現在 APP 上的權益數。</li><li><b>有做選擇權：</b>這裡和之後每天，都改抄「權益總值」。</li></ul></div>
+    <div class="cap-help" id="capHelp"><p>帳戶在 <b>2026/12/31 收盤後</b>有多少錢？</p><ul><li><b>為什麼是這天：</b>績效從 1/4（2027 年第一個交易日）開始算。</li><li><b>1/4 還沒到：</b>照抄現在 APP 上的權益數。</li><li><b>1/4 以後才來填：</b>查 12/31 的對帳單；查不到，就用「現在的權益數 − 1/4 到現在的賺賠」。這段時間有入金要再減掉，有出金要加回來。</li><li><b>1/4 以後才開戶：</b>填第一次匯進去的金額，那筆就不用再記入金。</li><li><b>有做選擇權：</b>這裡和之後每天，都改抄「權益總值」。</li></ul></div>
     <div class="amt-box"><input id="capAmt" inputmode="decimal" enterkeyhint="done" placeholder="例如 40,000" aria-label="初始資金"><span>元</span></div>
     <p class="err" id="capErr" role="alert" style="margin-top:8px"></p>
     <p class="hint" id="capNote" style="margin-top:10px"></p>
@@ -939,7 +941,7 @@ const TAGS = [
   { n: '過度交易', c: '#fb923c' }, { n: 'FOMO 追高', c: '#ff5470' }, { n: '凹單', c: '#f43f5e' }
 ];
 const TAG_EXTRA = ['#2dd4bf', '#e879f9', '#a3e635', '#fcd34d', '#93c5fd'];   // 自訂標籤的顏色
-// 平日休市日。2027 年依證交所公布的開休市日期表；2026 年只放年底，給範例資料用。其他年份只判斷週末。
+// 平日休市日。2027 年依證交所公布的開休市日期表；2026 年只放年底，用來找 2027 年第一個交易日的前一天。其他年份只判斷週末。
 const HOLIDAYS = {
   '2026-09-25': '中秋節', '2026-09-28': '教師節', '2026-10-09': '國慶日補假', '2026-10-26': '光復節補假', '2026-12-25': '行憲紀念日',
   '2027-01-01': '元旦', '2027-02-02': '春節前', '2027-02-03': '春節前', '2027-02-04': '小年夜', '2027-02-05': '除夕', '2027-02-08': '春節', '2027-02-09': '春節', '2027-02-10': '春節',
@@ -959,6 +961,9 @@ const isTrading = iso => dow(iso) % 6 !== 0 && !HOLIDAYS[iso];
 /* 從這天的收盤算起，接下來（或現在）有沒有連續休市 5 天以上：春節這種 */
 function longBreak(iso) { const last = isTrading(iso) ? iso : prevTrading(iso); let d = addDays(last, 1), n = 0; while (!isTrading(d) && n < 30) { d = addDays(d, 1); n++; } return n >= 5 ? { last, from: addDays(last, 1), to: addDays(d, -1), n } : null; }
 const prevTrading = iso => { let d = addDays(iso, -1), i = 0; while (!isTrading(d) && i++ < 30) d = addDays(d, -1); return d; };
+const nextTrading = iso => { let d = addDays(iso, 1), i = 0; while (!isTrading(d) && i++ < 30) d = addDays(d, 1); return d; };
+/* 績效從這一年的第一個交易日開始算（2027-01-04），起點是前一個交易日（2026-12-31）收盤後的淨值。更早的紀錄留著，但是不計入 */
+const START = nextTrading(addDays(EDITION + '-01-01', -1)), BASE_DAY = prevTrading(START);
 
 function marketState(iso, m) {                      // m＝台北時間當天第幾分鐘
   if (isTrading(iso) && m >= 525 && m < 825) return { k: 'day', t: '日盤交易中' };
@@ -968,28 +973,33 @@ function marketState(iso, m) {                      // m＝台北時間當天第
   return m < 525 ? { k: 'wait', t: '等待日盤開盤' } : { k: 'wait', t: '日盤已收盤' };
 }
 
-/* 每筆紀錄只存「你填的那個數字」（mode＝equity 淨值／pnl 損益），另一個每次都重算，所以改舊資料時後面會自動跟上 */
+/* 每筆紀錄只存「你填的那個數字」（mode＝equity 淨值／pnl 損益），另一個每次都重算，所以改舊資料時後面會自動跟上。
+   all＝全部的紀錄，rows＝START 以後、有計入績效的，pre＝START 以前的；capital＝設定的初始資金，base＝START 開盤前的淨值 */
 function compute(st) {
   const capital = Number(st.settings.capital) || 0;
   const recs = st.records.slice().sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
-  let prev = capital, idx = 1, peak = 1, cum = 0, peakCum = 0;
-  const rows = recs.map((r, i) => {
+  const k0 = recs.findIndex(r => r.date >= START), k = k0 < 0 ? recs.length : k0;
+  let prev = capital, base = capital, idx = 1, peak = 1, cum = 0, peakCum = 0;
+  const all = recs.map((r, n) => {
+    if (n === k) { base = prev; idx = peak = 1; cum = peakCum = 0; }
     const flow = r.flow || 0;
     const equity = r.mode === 'pnl' ? r2(prev + flow + r.value) : r.value;
     const pnl = r.mode === 'pnl' ? r.value : r2(equity - prev - flow);
-    const base = prev + Math.max(flow, 0);          // 入金算在當天一開始就進來，出金算在收盤後才離開
-    const ret = base > 0 ? pnl / base : 0;
+    const had = prev + Math.max(flow, 0);           // 入金算在當天一開始就進來，出金算在收盤後才離開
+    const ret = had > 0 ? pnl / had : 0;
     const before = peak;
     idx *= Math.max(0, 1 + ret); peak = Math.max(peak, idx);
     cum = r2(cum + pnl); peakCum = Math.max(peakCum, cum);
-    const row = { ...r, i, flow, prev, equity, pnl, ret, idx, cumRet: idx - 1, cum, dd: Math.min(0, idx / peak - 1), ddMoney: r2(cum - peakCum), high: pnl > 0 && idx > before * (1 + 1e-12) };
+    const row = { ...r, n, i: n - k, pre: n < k, flow, prev, equity, pnl, ret, idx, cumRet: idx - 1, cum, dd: Math.min(0, idx / peak - 1), ddMoney: r2(cum - peakCum), high: n >= k && pnl > 0 && idx > before * (1 + 1e-12) };
     prev = equity;
     return row;
   });
+  if (k === recs.length) base = prev;
+  const pre = all.slice(0, k), rows = all.slice(k);
   const wins = rows.filter(r => r.pnl > 0), losses = rows.filter(r => r.pnl < 0);
   const gain = r2(wins.reduce((s, r) => s + r.pnl, 0)), pain = r2(losses.reduce((s, r) => s + r.pnl, 0));
   const last = rows[rows.length - 1] || null, dec = wins.length + losses.length;
-  let mdd = 0, mddDate = null, mddMoney = 0, ath = capital, athDate = null, best = null, worst = null, run = 0, maxW = 0, maxL = 0;
+  let mdd = 0, mddDate = null, mddMoney = 0, ath = base, athDate = null, best = null, worst = null, run = 0, maxW = 0, maxL = 0;
   for (const r of rows) {
     if (r.dd < mdd) { mdd = r.dd; mddDate = r.date; }
     mddMoney = Math.min(mddMoney, r.ddMoney);
@@ -1000,11 +1010,11 @@ function compute(st) {
     else if (r.pnl < 0) { run = run < 0 ? run - 1 : -1; maxL = Math.max(maxL, -run); }   // 打平的日子不計，也不中斷
   }
   const avgW = wins.length ? gain / wins.length : null, avgL = losses.length ? -pain / losses.length : null;
-  return { capital, rows, last, s: {
+  return { capital, base, all, pre, rows, last, s: {
     days: rows.length, wins: wins.length, losses: losses.length, flats: rows.length - dec,
     winRate: dec ? wins.length / dec : null, avgW, avgL, payoff: avgW != null && avgL != null ? avgW / avgL : null,
     pf: pain < 0 ? gain / -pain : gain > 0 ? Infinity : null, gain, pain,
-    equity: last ? last.equity : capital, net: last ? last.cum : 0, avg: rows.length ? (last.cum / rows.length) : null,
+    equity: last ? last.equity : base, net: last ? last.cum : 0, avg: rows.length ? (last.cum / rows.length) : null,
     total: last ? last.cumRet : 0, flows: r2(rows.reduce((s, r) => s + r.flow, 0)),
     mdd, mddDate, mddMoney, dd: last ? last.dd : 0, ddMoney: last ? last.ddMoney : 0, ath, athDate, best, worst, run, maxW, maxL
   } };
@@ -1013,11 +1023,11 @@ function sliceStats(rows) {
   const w = rows.filter(r => r.pnl > 0).length, l = rows.filter(r => r.pnl < 0).length;
   return { days: rows.length, w, l, pnl: r2(rows.reduce((s, r) => s + r.pnl, 0)), ret: rows.reduce((x, r) => x * Math.max(0, 1 + r.ret), 1) - 1, winRate: w + l ? w / (w + l) : null, dd: rows.reduce((m, r) => Math.min(m, r.dd), 0) };
 }
-/* 和大盤比。大盤＝加權指數收盤；起點是「第一筆紀錄之前最後一個收盤」，因為初始資金也是那天收盤後的數字。
+/* 和大盤比。大盤＝加權指數收盤；起點是 START 之前最後一個收盤，因為初始資金也是那天收盤後的數字。就算第一筆比較晚才記，大盤也從同一天算起。
    closes：{ 日期: 收盤 }，months：已經讀到的月份。還沒有的日子留空白，不拿舊數字頂替 */
 function versus(rows, closes, months) {
   const out = { pts: rows.map(r => ({ date: r.date, me: r.cumRet, meDd: r.dd, bm: null, bmDd: null })), base: null, last: null, bmMdd: null, gap: null }; if (!rows.length) return out;
-  const days = Object.keys(closes).filter(d => closes[d] > 0).sort(), first = rows[0].date; let i = days.filter(d => d < first).length - 1; if (i < 0 || days[i] < addDays(first, -15)) return out;
+  const days = Object.keys(closes).filter(d => closes[d] > 0).sort(); let i = days.filter(d => d < START).length - 1; if (i < 0 || days[i] < addDays(START, -15)) return out;
   const b = closes[days[i]]; let peak = b, mdd = 0; out.base = { date: days[i], close: b };
   for (const p of out.pts) {
     while (i + 1 < days.length && days[i + 1] <= p.date) { i++; peak = Math.max(peak, closes[days[i]]); mdd = Math.min(mdd, closes[days[i]] / peak - 1); }
@@ -1090,7 +1100,7 @@ const CSV_HEAD = ['日期', '期末淨值', '當日損益', '當日報酬率%', 
 const csvCell = v => { let s = String(v ?? ''); if (typeof v === 'string' && /^[=+\-@\t']/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 function toCSV(C, sample) {
   const out = [CSV_HEAD, ['初始資金', C.capital, '', '', '', '', '', sample ? '範例資料' : '', '', '', '']];
-  for (const r of C.rows) out.push([r.date, r.equity, r.pnl, Number((r.ret * 100).toFixed(2)), r.flow, r.products.join('、'), r.tags.join('、'), r.note, r.mode === 'pnl' ? '損益' : '淨值', r.cost || '', r.lots || '']);
+  for (const r of C.all) out.push([r.date, r.equity, r.pnl, Number((r.ret * 100).toFixed(2)), r.flow, r.products.join('、'), r.tags.join('、'), r.note, r.mode === 'pnl' ? '損益' : '淨值', r.cost || '', r.lots || '']);
   return '\ufeff' + out.map(l => l.map(csvCell).join(',')).join('\r\n');
 }
 function parseCSV(text) {
@@ -1120,8 +1130,8 @@ function fromCSV(text) {
   return { settings: capital ? { capital } : null, records: recs, sample };
 }
 
-/* 範例：20 個交易日，日期永遠接到「今天的前一個交易日」 */
-function makeSample(today) {
+/* 範例：從 START 開始的 20 個交易日，日期固定。DEMO_DAY＝範例裡的「今天」，也就是下一個交易日，練習的紀錄會記在這天 */
+function makeSample() {
   const D = [
     [8140, ['小台'], ['嚴守紀律'], '照計畫只做一趟：突破前高進場，到目標就走。今天不貪，很好。'],
     [12360, ['小台', '微台'], ['順勢加碼', '嚴守紀律'], '回測不破才進小台，站穩後用微台加碼。加碼的位置比進場的位置更重要。'],
@@ -1133,7 +1143,7 @@ function makeSample(today) {
     [18520, ['大台'], ['抓到轉折'], '跌破前低又站回來，空方沒力了。停損放前低下方，一路抱到尾盤。'],
     [0, [], [], '沒有符合條件的位置，空手一天。空手也是一種部位。'],
     [7260, ['小台'], ['順勢加碼'], '今天入金 5 萬，但是口數不變，先把每一筆的風險比例降下來。', 50000],
-    [-4310, ['選擇權'], [], '買方的時間價值掉得比想像快，結算前一天不該留倉。'],
+    [-4310, ['選擇權'], [], '買方的時間價值掉得比想像快，放過一個週末更明顯，不該留倉。'],
     [11900, ['海期'], ['抓到轉折'], '夜盤做小那斯達克的反彈，睡前先把停利和停損都掛好。'],
     [9430, ['小台'], ['嚴守紀律'], '第一筆小停損，第二筆照規則再進，補回來還有賺。'],
     [-16540, ['大台'], ['FOMO 追高', '凹單'], '開高急拉追多，又不肯停損。兩個錯一次犯齊，這個月最貴的一課。'],
@@ -1144,13 +1154,15 @@ function makeSample(today) {
     [6280, ['微台', '海期'], ['順勢加碼'], '順著趨勢小量做，賺得少，但是睡得好。'],
     [10420, ['小台'], ['嚴守紀律', '順勢加碼'], '連續三天照規則走。會賺錢的是紀律，不是預測。']
   ];
-  const days = []; let d = prevTrading(today);
-  while (days.length < D.length) { days.unshift(d); d = prevTrading(d); }
+  const days = []; for (let d = START; days.length < D.length; d = nextTrading(d)) days.push(d);
   let eq = 500000;
   const records = D.map(([pnl, products, tags, note, flow = 0], i) => { eq = r2(eq + flow + pnl); const mode = i % 4 === 2 ? 'pnl' : 'equity'; return { date: days[i], mode, value: mode === 'pnl' ? pnl : eq, flow, products, tags, note }; });
-  const st = defaults(); st.sample = true; st.sampleOn = today; st.settings.capital = 500000; st.records = records;
+  const st = defaults(); st.sample = true; st.sampleOn = START; st.settings.capital = 500000; st.records = records;
   return st;
 }
+const DEMO_DAY = nextTrading(makeSample().records.at(-1).date);
+/* 範例的大盤也是示範數字（起點當作 100），不是真的行情；開始記自己的之後才會去讀證交所 */
+const DEMO_MKT = (() => { let v = 100, d = START; const o = { [BASE_DAY]: v }; for (const x of [.6, .9, -.8, .2, -.5, -1.1, .7, 1.3, .1, .4, -.6, .8, .5, -1.2, .3, 1.4, -.4, .6, .2, .7]) { v *= 1 + x / 100; o[d] = v; d = nextTrading(d); } return o; })();
 /* @core-end */
 
 /* ============================================================
@@ -1165,9 +1177,15 @@ function readStore() {
   if (!raw) return null;
   try {
     const j = JSON.parse(raw); if (!j || !Array.isArray(j.records)) throw 0;
+    if (j.sample && j.sampleOn !== START) {      // 舊版的範例在 12 月，起算日之後是空的：換成新的範例。練習過的內容另外留一份，不直接丟掉
+      if (j.touched) try { localStorage.setItem(KEY + '.old-sample', raw); } catch (e) {}
+      return { ...newSample(cleanSettings(j.settings)), rev: j.rev };
+    }
     return { ...defaults(), sample: !!j.sample, sampleOn: j.sampleOn, touched: !!j.touched, rev: j.rev, updatedAt: j.updatedAt, lastBackup: Number(j.lastBackup) || null, legacy: Number(j.legacy) || 0, settings: cleanSettings(j.settings), records: cleanRecords(j.records).records };
   } catch (e) { brokenRaw = raw; return null; }
 }
+/* 名字和 slogan 沿用，其他換成範例的 */
+function newSample(s) { const st = makeSample(); if (s) Object.assign(st.settings, { name: s.name, en: s.en, motto: s.motto, motto2: s.motto2 }); return st; }
 function writeStore() {
   state.rev = Date.now().toString(36) + Math.random().toString(36).slice(2, 7); state.updatedAt = new Date().toISOString();
   try { localStorage.setItem(KEY, JSON.stringify(state)); storeOk = true; } catch (e) { storeOk = false; }
@@ -1183,6 +1201,8 @@ const saveUi = () => { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); }
 const TPE = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
 function now() { const p = {}; for (const x of TPE.formatToParts(new Date())) p[x.type] = x.value; return { iso: `${p.year}-${p.month}-${p.day}`, hms: `${p.hour}:${p.minute}:${p.second}`, min: +p.hour * 60 + +p.minute }; }
 let today = now().iso;
+const dayOf = () => state.sample ? DEMO_DAY : now().iso;      // 範例的日期是固定的，所以範例裡的「今天」也固定
+const early = () => !state.sample && today < START;           // 開始記自己的了，但是 2027 年還沒開盤
 /* LINE、FB 這類 App 裡的瀏覽器：存檔會被清掉，也常常下載不了檔案 */
 const inApp = /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger/i.test(navigator.userAgent);
 /* iPhone、iPad：在瀏覽器裡記，7 天沒用就可能被系統清掉；加到主畫面、從圖示打開的不受這個限制，但兩邊的紀錄不共用 */
@@ -1191,11 +1211,12 @@ const homeDue = () => iosTab && Date.now() - (ui.homeOff || 0) > 14 * 864e5;    
 
 let state = readStore();
 if (!state) {
-  state = fromLegacy() || makeSample(today);
+  state = fromLegacy() || makeSample();
   if (brokenRaw) { try { localStorage.setItem(KEY + '.broken', brokenRaw); } catch (e) {} }
   writeStore();
 } else if (!brokenRaw) { try { brokenRaw = localStorage.getItem(KEY + '.broken'); } catch (e) {} }
-if (state.sample && !state.touched && state.sampleOn !== today) { state = makeSample(today); writeStore(); }   // 沒動過的範例，日期跟著今天走
+if (state.sample && !state.updatedAt) writeStore();      // 剛換成新範例的，寫回去
+today = dayOf();
 function fromLegacy() {                              // 這台裝置用過昭旭日記的前幾版：從最新的那版帶進來，舊資料不動
   for (const k of OLD_KEYS) try {
     const raw = JSON.parse(localStorage.getItem(k) || 'null'); if (!raw || !Array.isArray(raw.records)) continue;
@@ -1274,8 +1295,8 @@ const INFO = {
   net: '每天「期末淨值 − 前一筆淨值 − 當日出入金」加總起來。日均是除以有記錄的天數。',
   win: '以「天」計算，不是以「筆」。勝率＝賺錢天數 ÷（賺錢＋賠錢天數），打平不算。盈虧比＝賺錢日平均賺 ÷ 賠錢日平均賠。獲利因子＝總獲利 ÷ 總虧損，大於 1 才是賺。',
   dd: '回撤＝從績效最高點往下掉多少，已排除出入金。走勢圖的「水下回撤」畫的就是它。MDD 是歷史上掉最深的一次。最高淨值是帳戶出現過的最大金額。',
-  bench: '兩條線都從 0% 開始，起點是第一筆紀錄前一個交易日的收盤。合計是你帳戶的累積報酬率，已排除出入金。大盤是加權指數收盤，不含股息。期貨有槓桿，漲跌本來就會比大盤大。',
-  bdd: '回撤＝從最高點往下掉多少，越接近 0% 越好。兩條線都從第一筆紀錄開始算自己的高點。大字是現在離高點多遠，小字是掉最深的那一次。右邊那格，是兩邊掉最深的那次相差多少。',
+  bench: `兩條線都從 0% 開始，起點是 ${ymd(BASE_DAY)} 收盤，也就是 2027 年第一個交易日的前一天。合計是你帳戶的累積報酬率，已排除出入金。大盤是加權指數收盤，不含股息。期貨有槓桿，漲跌本來就會比大盤大。`,
+  bdd: `回撤＝從最高點往下掉多少，越接近 0% 越好。兩條線都從 ${md(START)} 開始算自己的高點。大字是現在離高點多遠，小字是掉最深的那一次。右邊那格，是兩邊掉最深的那次相差多少。`,
   health: '用每天的報酬率算，已排除出入金。夏普比率＝（平均日報酬 − 無風險利率）÷ 日報酬標準差 × √252，無風險利率用年利率 1.5%，滿 20 天才算。一週的波動＝日報酬標準差 × √5。',
   run: '連續賺錢或賠錢幾天。打平的日子不計，也不會中斷。小方塊是最近 14 個有紀錄的日子：在線上面是賺，下面是賠。'
 };
@@ -1283,7 +1304,7 @@ const INFO_N = { equity: '總報酬率', net: '累計總損益', win: '勝率和
 const infoB = k => `<button type="button" class="info" data-act="info" data-info="${k}" aria-label="${INFO_N[k]}怎麼算" aria-expanded="false">${ic('Info')}</button>`;
 
 function render() {
-  C = compute(state);
+  today = dayOf(); C = compute(state);
   if (!calMonth) { calMonth = today.slice(0, 7); if (state.sample && C.last && C.rows.filter(r => r.date.startsWith(calMonth)).length < 4) calMonth = C.last.date.slice(0, 7); }
   keepFocus(() => { renderHead(); renderBars(); renderKpi(); renderChart(); renderCal(); renderBench(); renderHealth(); renderRank(); renderMemo(); renderFilters(); renderList(); renderFoot(); fillIcons(); });
 }
@@ -1295,20 +1316,20 @@ function renderHead() {
   const tw = ui.scheme === 'tw'; $$('.schemeTxt').forEach(e => { e.textContent = tw ? '紅賺綠賠' : '綠賺紅賠'; }); $$('.scheme').forEach(e => { e.title = `現在是${tw ? '紅賺綠賠（台股）' : '綠賺紅賠（美股）'}，點一下切換`; e.setAttribute('aria-label', e.title); });
   tick(true);
 }
-let lastMin = -1;
+let lastMin = -1, lastDay = now().iso;
 function tick(force) {
   const n = now(); $('#clock').textContent = `${ymd(n.iso)} 週${WEEK[dow(n.iso)]} ${n.hms}`;
-  if (n.iso !== today) {      // 換日。分頁可能睡了一整晚，先讀存檔再動，不然會用舊的範例蓋掉別的分頁記的真實紀錄
-    const was = today, disk = storeOk && readStore(); today = n.iso; if (disk) state = disk;
-    if (state.sample && !state.touched) { state = makeSample(today); writeStore(); }
+  if (n.iso !== lastDay) {      // 換日。分頁可能睡了一整晚，先讀存檔再動，不然會用舊的範例蓋掉別的分頁記的真實紀錄
+    lastDay = n.iso; const was = today, disk = storeOk && readStore(); if (disk) state = disk;
     render(); if (!eD.open) return;
     if (E.auto && eDate.value === was && !dirty()) { loadEntry(today); E.snap = snapshot(); } else paintEntry();      // 還沒動過的表單跟著換到今天
     return;
   }
   if (!force && n.min === lastMin) return; lastMin = n.min;
   const m = marketState(n.iso, n.min), k = $('#mkt'); k.textContent = m.t; k.className = 'pill' + (m.k === 'day' || m.k === 'night' ? ' live' : ''); k.style.setProperty('--c', { day: '#fbbf24', night: '#8b9cff', wait: 'var(--cyan)', off: 'var(--flat)' }[m.k]);
-  const has = state.records.some(r => r.date === n.iso), td = isTrading(n.iso), late = td && n.min >= 825;
-  $('#recState').innerHTML = has ? `<button type="button" class="pill call" data-act="day" data-date="${n.iso}" style="--c:var(--gold)">今日已記錄</button>`
+  const has = state.records.some(r => r.date === today), td = isTrading(n.iso), late = td && n.min >= 825;
+  $('#recState').innerHTML = has ? `<button type="button" class="pill call" data-act="day" data-date="${today}" style="--c:var(--gold)">今日已記錄</button>`
+    : state.sample ? '<span class="pill">範例畫面</span>'
     : td ? `<button type="button" class="pill${late ? ' call live' : ''}" data-act="add" style="--c:var(--orange)">${late ? '今日待記錄' : '收盤後記得記錄'}</button>` : `<span class="pill">今天不用記錄</span>`;
   if (C) paintQuick();
 }
@@ -1338,10 +1359,11 @@ function renderKpi() {
   const s = C.s, l = C.last, has = !!l, R = 42.5, L = 2 * Math.PI * R;
   const hero = `<article class="card hero"><span class="ghost" aria-hidden="true">${EDITION}</span>
     <div class="k-top"><div class="k-lab">${ic('Wallet')}最新帳戶淨值</div>${infoB('equity')}</div>
-    <div class="hero-v num" style="--n:${money(s.equity).length}"><b>${C.capital || has ? cnt('eq', s.equity, 'money') : '—'}</b><small>元</small></div>
-    <div class="hero-d">${has ? `<span class="hint">${mdwH(l.date)}</span><span class="num ${tone(l.pnl)}">${l.pnl > 0 ? '▲ ' : l.pnl < 0 ? '▼ ' : ''}${sMoney(l.pnl)}</span><span class="num ${tone(l.pnl)}">${sPct(l.ret)}</span>` : `<span class="hint">還沒有紀錄，從今天的第一筆開始</span>`}</div>
-    <dl class="hero-m"><div><dt>總報酬率</dt><dd class="num ${tone(s.total)}">${has ? cnt('tot', s.total, 'sPct2') : '—'}</dd></div><div><dt>初始資金</dt><dd class="num">${C.capital ? money(C.capital) : '—'}</dd></div>${s.flows || C.rows.some(r => r.flow) ? `<div><dt>累計出入金</dt><dd class="num">${sMoney(s.flows) || '0'}</dd></div>` : ''}</dl>
-    <div class="spark">${has ? sparkline([C.capital, ...C.rows.map(r => r.equity)]) : ''}</div></article>`;
+    <div class="hero-v num" style="--n:${money(s.equity).length}"><b>${C.base || has ? cnt('eq', s.equity, 'money') : '—'}</b><small>元</small></div>
+    <div class="hero-d">${has ? `<span class="hint">${mdwH(l.date)}</span><span class="num ${tone(l.pnl)}">${l.pnl > 0 ? '▲ ' : l.pnl < 0 ? '▼ ' : ''}${sMoney(l.pnl)}</span><span class="num ${tone(l.pnl)}">${sPct(l.ret)}</span>` : `<span class="hint">${early() ? `${mdwH(START)}開始記第一筆` : '還沒有紀錄，從今天的第一筆開始'}</span>`}</div>
+    <dl class="hero-m"><div><dt>總報酬率</dt><dd class="num ${tone(s.total)}">${has ? cnt('tot', s.total, 'sPct2') : '—'}</dd></div><div><dt>${C.pre.length ? '起算資金' : '初始資金'}</dt><dd class="num">${C.base ? money(C.base) : '—'}</dd></div>${s.flows || C.rows.some(r => r.flow) ? `<div><dt>累計出入金</dt><dd class="num">${sMoney(s.flows) || '0'}</dd></div>` : ''}</dl>
+    <p class="since">從 <b class="num">${md(START)}</b> 起算（${EDITION} 第一個交易日）</p>
+    <div class="spark">${has ? sparkline([C.base, ...C.rows.map(r => r.equity)]) : ''}</div></article>`;
   const pnl = `<article class="card c-pnl" style="--c:${s.net < 0 ? 'var(--loss)' : 'var(--profit)'}"><div class="k-top"><div class="k-lab">${ic('ChartColumn')}累計總損益</div>${infoB('net')}</div>
     <div class="k-v num ${tone(s.net)}" style="--n:${sMoney(s.net).length}">${has ? cnt('net', s.net, 'sMoney') : '—'}</div>
     <div class="k-s">日均 <span class="num ${tone(s.avg || 0)}">${has ? sMoney0(s.avg) : '—'}</span>，共 <span class="num">${s.days}</span> 天</div>
@@ -1375,7 +1397,7 @@ function hoverHtml(r) {
   const n = r.note.length > 64 ? r.note.slice(0, 64) + '…' : r.note;
   return `<div class="tt"><div class="tt-d"><span class="num">${ymd(r.date)}</span><span>週${WEEK[dow(r.date)]}</span></div>
     <div class="tt-r">期末淨值<b class="num" style="color:var(--gold)">${money(r.equity)}</b></div><div class="tt-r">當日損益<b class="num ${tone(r.pnl)}">${sMoney(r.pnl)}</b></div><div class="tt-r">報酬率<b class="num ${tone(r.pnl)}">${sPct(r.ret)}</b></div>
-    <div class="tt-r">離績效高點<b class="num" style="color:var(--violet)">${pct(r.dd, 2)}</b></div>${r.flow ? `<div class="tt-r">${r.flow > 0 ? '入金' : '出金'}<b class="num" style="color:var(--cyan)">${money(Math.abs(r.flow))}</b></div>` : ''}${chipsH(r)}${n ? `<div class="tt-n">${esc(n)}</div>` : ''}</div>`;
+    ${r.pre ? '<div class="tt-r">不計入績效</div>' : `<div class="tt-r">離績效高點<b class="num" style="color:var(--violet)">${pct(r.dd, 2)}</b></div>`}${r.flow ? `<div class="tt-r">${r.flow > 0 ? '入金' : '出金'}<b class="num" style="color:var(--cyan)">${money(Math.abs(r.flow))}</b></div>` : ''}${chipsH(r)}${n ? `<div class="tt-n">${esc(n)}</div>` : ''}</div>`;
 }
 function renderChart() {
   $$('#ranges button').forEach(b => b.setAttribute('aria-pressed', b.dataset.range === ui.range)); $$('#subs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sub === ui.sub));
@@ -1383,7 +1405,7 @@ function renderChart() {
   const q = sliceStats(view), h = view.length > 0;
   $('#rng').innerHTML = [[RANGE[ui.range] + '損益', h ? sMoney0(q.pnl) : '—', tone(q.pnl)], ['期間報酬率', h ? sPct(q.ret) : '—', tone(q.ret)], ['期間勝率', pct(q.winRate), ''], ['離歷史高點最遠', h ? pct(q.dd, 2) : '—', '']].map(([a, b, c]) => `<div><dt>${a}</dt><dd class="num ${h ? c : ''}">${b}</dd></div>`).join('');
   const blank = $('#chartBlank'), E = window.echarts; let msg = '';
-  if (!h) msg = C.rows.length ? `${ic('ChartLine')}<span>${ui.range === 'ytd' ? `${today.slice(0, 4)} 年還沒有紀錄` : `${RANGE[ui.range]}沒有紀錄`}</span><button type="button" class="btn sm" data-act="rangeAll">看全部</button>` : `${ic('ChartLine')}<span>記下第一筆，淨值曲線就會從這裡開始</span><button type="button" class="btn gold" data-act="add">${ic('Plus')}記錄第一筆</button>`;
+  if (!h) msg = C.rows.length ? `${ic('ChartLine')}<span>${ui.range === 'ytd' ? `${today.slice(0, 4)} 年還沒有紀錄` : `${RANGE[ui.range]}沒有紀錄`}</span><button type="button" class="btn sm" data-act="rangeAll">看全部</button>` : `${ic('ChartLine')}<span>${early() ? `${mdwH(START)}收盤後` : ''}記下第一筆，淨值曲線就會從這裡開始</span>${early() ? '' : `<button type="button" class="btn gold" data-act="add">${ic('Plus')}記錄第一筆</button>`}`;
   else if (!E) msg = window.__chartFail ? `${ic('TriangleAlert')}<span>圖表元件沒有載入，可能是沒有網路。<br>紀錄功能照常可用。</span><button type="button" class="btn sm" data-act="reload">重新整理</button>` : '<span>圖表載入中…</span>';
   blank.hidden = !msg; blank.innerHTML = msg; $('#chart').style.visibility = msg ? 'hidden' : ''; $('#subs').style.visibility = msg ? 'hidden' : ''; if (msg) return;
   chart ??= E.init($('#chart'), null, { renderer: 'canvas' }); chart.resize();
@@ -1408,11 +1430,11 @@ function renderChart() {
     yAxis: [{ type: 'value', gridIndex: 0, scale: true, splitNumber: 4, axisLabel: { ...f, formatter: axisV }, splitLine: { lineStyle: { color: col.line } }, boundaryGap: ['6%', '14%'] },
       { type: 'value', gridIndex: 1, splitNumber: 2, max: bar ? null : 0, min: bar ? null : v => v.min === 0 ? -.01 : null, axisLabel: { ...f, formatter: v => bar ? sMoney0(v) || '0' : pct(v, Math.abs(v) < .1 && v % .01 ? 1 : 0) }, splitLine: { lineStyle: { color: col.line } } }],
     tooltip: { trigger: 'axis', confine: true, backgroundColor: col.card, borderColor: css('--line-2'), borderWidth: 1, padding: [12, 14], textStyle: { color: col.ink }, extraCssText: 'border-radius:14px;box-shadow:0 20px 44px -18px rgba(60,28,8,.55);z-index:5', transitionDuration: .18,
-      formatter: p => { const i = p[0].dataIndex; return i ? hoverHtml(view[i - 1]) : `<div class="tt"><div class="tt-r">${first.i ? '期間起點' : '初始資金'}<b class="num">${money(base.equity)}</b></div></div>`; } },
+      formatter: p => { const i = p[0].dataIndex; return i ? hoverHtml(view[i - 1]) : `<div class="tt"><div class="tt-r">${first.i ? '期間起點' : `${md(BASE_DAY)} 收盤後`}<b class="num">${money(base.equity)}</b></div></div>`; } },
     series: [
       { id: 'eq', type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: eq, smooth: .28, smoothMonotone: 'x', symbol: 'circle', symbolSize: 9, showSymbol: view.length < 3, z: 4, lineStyle: { width: 3.4, color: new E.graphic.LinearGradient(0, 0, 1, 0, [{ offset: 0, color: g1 }, { offset: 1, color: g2 }]), shadowColor: dark ? 'rgba(251,191,36,.65)' : 'rgba(194,65,12,.3)', shadowBlur: dark ? 16 : 9, shadowOffsetY: dark ? 3 : 5 }, itemStyle: { color: g2, borderColor: col.card, borderWidth: 2 }, emphasis: { scale: 1.3 },
         areaStyle: { color: new E.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: alpha(g1, dark ? .34 : .26) }, { offset: 1, color: alpha(g1, 0) }]) },
-        markLine: C.capital && C.capital >= lo && C.capital <= hi ? { silent: true, symbol: 'none', animation: false, lineStyle: { color: col.mut, width: 1.5, type: [6, 4] }, label: { ...lab, position: hiI > cats.length * .7 && hi - C.capital < (hi - lo) * .2 ? 'insideMiddleTop' : 'insideEndTop', color: col.ink2, fontSize: 13.5, formatter: `初始資金 ${money0(C.capital)}` }, data: [{ yAxis: C.capital }] } : { data: [] },
+        markLine: C.base && C.base >= lo && C.base <= hi ? { silent: true, symbol: 'none', animation: false, lineStyle: { color: col.mut, width: 1.5, type: [6, 4] }, label: { ...lab, position: hiI > cats.length * .7 && hi - C.base < (hi - lo) * .2 ? 'insideMiddleTop' : 'insideEndTop', color: col.ink2, fontSize: 13.5, formatter: `${C.pre.length ? '起算' : '初始'}資金 ${money0(C.base)}` }, data: [{ yAxis: C.base }] } : { data: [] },
         markPoint: { silent: true, symbol: 'circle', symbolSize: 11, itemStyle: { color: g2, borderColor: col.card, borderWidth: 2 }, label: { ...lab, position: 'top', align: hiR ? 'right' : hiL ? 'left' : 'center', offset: [hiR ? 8 : hiL ? -8 : 0, 0], distance: 9, color: col.ink, fontSize: 14, fontWeight: 700, formatter: `最高 ${money0(eq[hiI])}` }, data: [{ coord: [cats[hiI], eq[hiI]] }] } },
       { id: 'flow', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, silent: true, z: 5, data: view.filter(r => r.flow).map(r => ({ value: [r.date, r.equity], symbol: 'triangle', symbolRotate: r.flow > 0 ? 0 : 180, label: { ...lab, show: true, position: r.date === view[0].date ? 'right' : 'left', distance: 9, color: col.ink2, fontSize: 13.5, formatter: `${r.flow > 0 ? '入金' : '出金'} ${short(Math.abs(r.flow)).replace('+', '')}` } })), symbolSize: 11, itemStyle: { color: col.cyan, borderColor: col.card, borderWidth: 1.5 } },
       bar ? { id: 'sub', type: 'bar', xAxisIndex: 1, yAxisIndex: 1, barMaxWidth: 22, barCategoryGap: '24%', data: [null, ...view.map(r => ({ value: r.pnl, itemStyle: { color: r.pnl > 0 ? col.up : r.pnl < 0 ? col.dn : col.flat, borderRadius: r.pnl >= 0 ? [4, 4, 0, 0] : [0, 0, 4, 4] } }))] }
@@ -1430,8 +1452,8 @@ const MKT_KEY = APP + '.mkt', TWSE = 'https://www.twse.com.tw/rwd/zh/TAIEX/MI_5M
 let mkt = { m: {}, t: {} }, mktBusy = false, mktErr = 0;
 try { const j = JSON.parse(localStorage.getItem(MKT_KEY) || 'null'); if (j && j.m && j.t) mkt = j; } catch (e) {}
 function mktWant() {      // 還缺哪些月份：過去的月份讀一次就好，這個月的看最新收盤到了沒（下午 2:30 後才找當天的）
-  const f = C.rows[0], out = []; if (!f) return out; const need = isTrading(today) && now().min >= 870 ? today : prevTrading(today), end = need.slice(0, 7);
-  for (let m = addDays(f.date, -15).slice(0, 7); m <= end; m = addMonths(m + '-01', 1).slice(0, 7)) { const t = mkt.t[m], last = Object.keys(mkt.m[m] || {}).sort().pop() || ''; if (!t || (m === end ? last < need && Date.now() - t > 6e5 : isoU(new Date(t + 288e5)).slice(0, 7) === m)) out.push(m); }
+  const out = []; if (!C.rows.length || state.sample) return out; const need = isTrading(today) && now().min >= 870 ? today : prevTrading(today), end = need.slice(0, 7);
+  for (let m = BASE_DAY.slice(0, 7); m <= end; m = addMonths(m + '-01', 1).slice(0, 7)) { const t = mkt.t[m], last = Object.keys(mkt.m[m] || {}).sort().pop() || ''; if (!t || (m === end ? last < need && Date.now() - t > 6e5 : isoU(new Date(t + 288e5)).slice(0, 7) === m)) out.push(m); }
   return out;
 }
 async function loadMkt(force) {
@@ -1451,13 +1473,14 @@ async function loadMkt(force) {
 const bCh = {}; let V = null;
 function renderBench() {
   const rows = C.rows, l = C.last, sec = $('#sec-bench'); sec.hidden = !l; if (!l) return;
-  V = versus(rows, Object.assign({}, ...Object.values(mkt.m)), new Set(Object.keys(mkt.m))); const q = V.last, p2p = v => `${Math.abs(v * 100).toFixed(2)}`, wait = mktBusy ? '讀取中' : '還沒有資料';
+  V = state.sample ? versus(rows, DEMO_MKT, new Set(Object.keys(DEMO_MKT).concat(today).map(d => d.slice(0, 7)))) : versus(rows, Object.assign({}, ...Object.values(mkt.m)), new Set(Object.keys(mkt.m))); const q = V.last, p2p = v => `${Math.abs(v * 100).toFixed(2)}`, wait = mktBusy ? '讀取中' : '還沒有資料';
   const box = (c, n, v, m, t = '') => `<div class="${c}"><span class="n">${n}</span><b class="v ${t}" style="--n:${v.length}">${v}</b><span class="m">${m}</span></div>`, d = x => `<span class="num">${md(x)}</span>`;
   $('#bCumV').innerHTML = box('a', '合計', sPct(l.cumRet), `到 ${d(l.date)}`, tone(l.cumRet)) + box('b', '大盤', q ? sPct(q.bm) : '—', q ? `到 ${d(q.date)}` : wait, q ? tone(q.bm) : '') + box('g', !q ? '差距' : V.gap < 0 ? '輸大盤' : '贏大盤', q ? p2p(V.gap) : '—', q ? `個百分點${q.date === l.date ? '' : `，算到 ${d(q.date)}`}` : '和大盤差多少', q ? tone(V.gap) : '');
   const deep = q ? C.s.mdd - V.bmMdd : 0;
   $('#bDdV').innerHTML = box('a', '合計', pct(l.dd, 2), `最深 <span class="num">${pct(C.s.mdd, 2)}</span>`) + box('b', '大盤', q ? pct(q.bmDd, 2) : '—', q ? `最深 <span class="num">${pct(V.bmMdd, 2)}</span>` : wait) + box('g', !q ? '差距' : deep < 0 ? '比大盤深' : '比大盤淺', q ? p2p(deep) : '—', q ? '個百分點' : '比誰跌得深');
-  const note = mktBusy ? '正在向證交所讀大盤收盤價…' : mktErr ? '大盤資料暫時讀不到，你的紀錄不受影響。<button type="button" data-act="mktRetry">再試一次</button>' : q && q.date !== l.date ? `大盤最新收盤到 ${d(q.date)}，公布後會自己補上。` : V.base ? `起點 ${d(V.base.date)} 收盤＝0%` : '';
-  $$('[data-src]').forEach(e => { e.innerHTML = `${note}${note ? '<br>' : ''}大盤＝加權指數收盤，資料來源：臺灣證券交易所`; });
+  const note = mktBusy ? '正在向證交所讀大盤收盤價…' : mktErr ? '大盤資料暫時讀不到，你的紀錄不受影響。<button type="button" data-act="mktRetry">再試一次</button>' : q && q.date !== l.date ? `起點 ${d(V.base.date)} 收盤＝0%。大盤最新收盤到 ${d(q.date)}，公布後會自己補上。` : V.base ? `起點 ${d(V.base.date)} 收盤＝0%` : '';
+  if (state.sample) $$('[data-src]').forEach(e => { e.innerHTML = `起點 ${d(BASE_DAY)} 收盤＝0%<br>範例的大盤也是示範數字，不是真的行情。開始記自己的之後，會換成臺灣證券交易所的加權指數。`; });
+  else $$('[data-src]').forEach(e => { e.innerHTML = `${note}${note ? '<br>' : ''}大盤＝加權指數收盤，資料來源：臺灣證券交易所`; });
   for (const s of ['#bCumV', '#bDdV']) { const v = $$('.v', $(s)), n = Math.max(...v.map(e => e.textContent.length)); v.forEach(e => e.style.setProperty('--n', n)); }      // 三格用一樣大的字
   drawVs('bCumC', 'me', 'bm', '--mine', '累積報酬'); drawVs('bDdC', 'meDd', 'bmDd', '--mine2', '回撤'); $$('.btable[open]').forEach(fillVs);
   if (!mktBusy) setTimeout(loadMkt, 0);
@@ -1466,12 +1489,13 @@ function drawVs(id, a, b, c, name) {
   const E = window.echarts, el = $('#' + id); if (!E) { el.innerHTML = `<div class="blank" style="position:static;height:100%"><span>${window.__chartFail ? '圖表沒有載入，可能是沒有網路' : '圖表載入中…'}</span></div>`; return; }
   if (!bCh[id]) { el.innerHTML = ''; bCh[id] = E.init(el, null, { renderer: 'canvas' }); } const ch = bCh[id]; ch.resize();
   const dd = a === 'meDd', P = V.pts, cats = ['start', ...P.map(p => p.date)], A = [0, ...P.map(p => p[a])], B = [V.base ? 0 : null, ...P.map(p => p[b])], dark = ui.theme === 'dark', mine = css(c), bench = css('--bench'), mut = css('--muted'), line = dark ? 'rgba(255,255,255,.085)' : 'rgba(178,94,20,.16)', card = css('--card-solid'), ff = "'Inter','Noto Sans TC',sans-serif";
+  const gapN = Math.max(1, Math.ceil((cats.length - 1) / 5));      // 日期標籤從最後一天往回等距取，最新那天一定有
   const spanY = P.length > 1 && P[0].date.slice(0, 4) !== P[P.length - 1].date.slice(0, 4), dot = (arr, col) => { let i = arr.length - 1; while (i > 0 && arr[i] == null) i--; return arr[i] == null ? [] : [{ coord: [cats[i], arr[i]], itemStyle: { color: col, borderColor: card, borderWidth: 2.5 } }]; };
   const ser = (n, arr, col, dash) => ({ name: n, type: 'line', data: arr, smooth: .2, smoothMonotone: 'x', symbol: 'circle', symbolSize: 8, showSymbol: P.length < 3, connectNulls: false, z: dash ? 3 : 4, lineStyle: { width: dash ? 2.6 : 3.4, color: col, type: dash ? [7, 5] : 'solid' }, itemStyle: { color: col, borderColor: card, borderWidth: 2 }, markPoint: { silent: true, symbol: 'circle', symbolSize: 12, label: { show: false }, data: dot(arr, col) },
     ...(dash ? {} : { areaStyle: { origin: 'auto', color: alpha(mine, dark ? .2 : .13) }, markLine: { silent: true, symbol: 'none', animation: false, label: { show: false }, lineStyle: { color: mut, width: 1.5, type: 'solid', opacity: .65 }, data: [{ yAxis: 0 }] } }) });
   ch.setOption({
     animation: !reduced(), animationDuration: 800, textStyle: { fontFamily: ff }, grid: { left: 4, right: 14, top: 14, bottom: 4, containLabel: true },
-    xAxis: { type: 'category', data: cats, boundaryGap: false, axisTick: { show: false }, axisLine: { show: false }, axisLabel: { color: mut, fontSize: 13, fontFamily: ff, hideOverlap: true, alignMaxLabel: 'right', formatter: v => v === 'start' ? '起點' : spanY && v.slice(5) < '01-08' ? v.slice(2, 4) + '/' + md(v) : md(v) } },
+    xAxis: { type: 'category', data: cats, boundaryGap: false, axisTick: { show: false }, axisLine: { show: false }, axisLabel: { color: mut, fontSize: 13, fontFamily: ff, hideOverlap: true, interval: i => !i || ((cats.length - 1 - i) % gapN === 0 && i >= gapN * .7), alignMaxLabel: 'right', formatter: v => v === 'start' ? '起點' : spanY && v.slice(5) < '01-08' ? v.slice(2, 4) + '/' + md(v) : md(v) } },
     yAxis: { type: 'value', splitNumber: 4, max: dd ? 0 : null, min: dd ? v => v.min > -.01 ? -.01 : null : null, axisLabel: { color: mut, fontSize: 13, fontFamily: ff, formatter: v => dd ? pct(v, Math.abs(v * 100 % 1) > 1e-6 ? 1 : 0) : (v > 0 ? '+' : '') + pct(v, Math.abs(v * 100 % 1) > 1e-6 ? 1 : 0) }, splitLine: { lineStyle: { color: line } } },
     tooltip: { trigger: 'axis', confine: true, backgroundColor: card, borderColor: css('--line-2'), borderWidth: 1, padding: [11, 13], textStyle: { color: css('--ink') }, extraCssText: 'border-radius:14px;box-shadow:0 20px 44px -18px rgba(60,28,8,.55);z-index:5', axisPointer: { lineStyle: { color: mut, width: 1, type: 'solid' } },
       formatter: s => { const i = s[0].dataIndex; if (!i) return `<div class="tt"><div class="tt-r">起點<b class="num">0%</b></div></div>`; const p = P[i - 1], f = v => v == null ? '還沒公布' : dd ? pct(v, 2) : sPct(v); return `<div class="tt" style="min-width:190px"><div class="tt-d"><span class="num">${ymd(p.date)}</span><span>週${WEEK[dow(p.date)]}</span></div><div class="tt-r">合計<b class="num" style="color:${mine}">${f(p[a])}</b></div><div class="tt-r">大盤<b class="num" style="color:${bench}">${f(p[b])}</b></div>${p[b] == null ? '' : `<div class="tt-r">差距<b class="num">${((p[a] - p[b]) * 100).toFixed(2).replace('-', '−')} 個百分點</b></div>`}</div>`; } },
@@ -1500,14 +1524,14 @@ function renderHealth() {
 /* ---------- 月曆 ---------- */
 function level(v, max) { const x = Math.abs(v) / max; return x > .66 ? 62 : x > .36 ? 44 : x > .14 ? 28 : 16; }
 function renderCal() {
-  const [y, m] = calMonth.split('-').map(Number), n = new Date(Date.UTC(y, m, 0)).getUTCDate(), map = new Map(C.rows.map(r => [r.date, r])), rows = C.rows.filter(r => r.date.startsWith(calMonth));
+  const [y, m] = calMonth.split('-').map(Number), n = new Date(Date.UTC(y, m, 0)).getUTCDate(), map = new Map(C.all.map(r => [r.date, r])), rows = C.rows.filter(r => r.date.startsWith(calMonth));
   const abs = C.rows.map(r => Math.abs(r.pnl)).sort((a, b) => a - b), max = abs.length ? abs[Math.min(abs.length - 1, Math.floor(abs.length * .92))] || abs[abs.length - 1] || 1 : 1;
   const wk = rows.some(r => dow(r.date) % 6 === 0), lead = (dow(`${calMonth}-01`) + 6) % 7;
-  const gap = iso => iso < today && iso >= addDays(today, -10) && iso.slice(0, 4) === EDITION && C.rows.length && iso > C.rows[0].date && isTrading(iso);   // 最近漏記的交易日
+  const gap = iso => iso < today && iso >= addDays(today, -10) && iso.slice(0, 4) === EDITION && C.rows.length && iso >= START && isTrading(iso);   // 最近漏記的交易日
   let h = '一二三四五六日'.split('').map(d => `<div class="dow" aria-hidden="true">${d}</div>`).join('') + '<span class="day pad"></span>'.repeat(lead);
   for (let d = 1; d <= n; d++) {
     const iso = `${calMonth}-${p2(d)}`, r = map.get(iso), off = dow(iso) % 6 ? HOLIDAYS[iso] : '', t = iso === today ? ' today' : '', lab = `${m}月${d}日 週${WEEK[dow(iso)]}`;
-    if (r) h += `<button type="button" class="day has${t}" data-act="day" data-date="${iso}" style="--t:var(--${r.pnl > 0 ? 'profit' : r.pnl < 0 ? 'loss' : 'flat'});--lv:${r.pnl ? level(r.pnl, max) : 14}%" aria-label="${lab}，${r.pnl ? `${r.pnl > 0 ? '賺' : '賠'} ${money(Math.abs(r.pnl))} 元` : '打平'}"><span class="d">${d}</span><span class="a"><span class="full">${Math.abs(r.pnl) < 1e5 ? sMoney0(r.pnl) : short(r.pnl)}</span><span class="cmp">${short(r.pnl)}</span></span></button>`;
+    if (r) h += `<button type="button" class="day has${r.pre ? ' pre' : ''}${t}" data-act="day" data-date="${iso}" style="--t:var(--${r.pnl > 0 ? 'profit' : r.pnl < 0 ? 'loss' : 'flat'});--lv:${r.pnl ? level(r.pnl, max) : 14}%" aria-label="${lab}，${r.pnl ? `${r.pnl > 0 ? '賺' : '賠'} ${money(Math.abs(r.pnl))} 元` : '打平'}${r.pre ? '，不計入績效' : ''}"><span class="d">${d}</span><span class="a"><span class="full">${Math.abs(r.pnl) < 1e5 ? sMoney0(r.pnl) : short(r.pnl)}</span><span class="cmp">${short(r.pnl)}</span></span></button>`;
     else if (iso > today) h += `<button type="button" class="day${off ? ' off' : ''}" disabled aria-label="${lab}，還沒到"><span class="d">${d}</span>${off ? '<span class="a">休</span>' : ''}</button>`;
     else h += `<button type="button" class="day ${off ? 'off' : gap(iso) ? 'add miss' : 'add'}${t}" data-act="add" data-date="${iso}" aria-label="${lab}，${off ? off + '休市，' : ''}沒有紀錄，點一下填寫" title="${off ? off + '休市' : gap(iso) ? '這天還沒記，點一下填寫' : '填寫這一天'}"><span class="d">${d}</span><span class="a">${off ? '休' : gap(iso) ? '未記' : '＋'}</span></button>`;
   }
@@ -1542,15 +1566,17 @@ function filtered() {
     && (!q.length || (t => q.every(w => t.includes(w)))([r.date, ymd(r.date), md(r.date), r.note, r.products.join(' '), r.tags.join(' '), r.equity, r.pnl, money(r.equity), money(Math.abs(r.pnl))].join(' ').toLowerCase())))
     .sort((a, b) => (F.sort === 'date' ? (a.date < b.date ? -1 : 1) : a[F.sort] - b[F.sort] || (a.date < b.date ? -1 : 1)) * F.dir);
 }
+/* 起算日以前的紀錄：不算進任何績效，但要讓人知道還在 */
+const preNote = () => C.pre.length ? `<p class="pre-n"><span>${mdwH(START)}以前還有 <b class="num">${C.pre.length}</b> 天紀錄，都留著，只是不計入績效。</span><button type="button" class="btn sm" data-act="preCal">在月曆看</button></p>` : '';
 function renderList() {
   const all = filtered(), on = F.q || F.res !== 'all' || F.month || F.prod || F.tag, rows = all.slice(0, F.limit), q = sliceStats(all);
   $('#fsum').innerHTML = C.rows.length ? `<span>${on ? '符合' : '共'} <span class="num">${all.length}</span> 天，合計 <span class="num ${tone(q.pnl)}">${sMoney(q.pnl) || '0'}</span>${q.winRate != null ? `，勝率 <span class="num">${pct(q.winRate)}</span>` : ''}</span>${on ? `<button type="button" class="btn sm" data-act="clearF">${ic('X')}清除篩選</button>` : ''}` : '';
-  if (!rows.length) { $('#list').innerHTML = `<div class="none">${C.rows.length ? `<span>沒有符合條件的紀錄</span>` : `<span>還沒有任何紀錄</span><button type="button" class="btn gold" data-act="add">${ic('Plus')}記錄第一筆</button>`}</div>`; return; }
+  if (!rows.length) { $('#list').innerHTML = `<div class="none">${C.rows.length ? `<span>沒有符合條件的紀錄</span>` : `<span>${early() ? `${mdwH(START)}開始記第一筆` : '還沒有任何紀錄'}</span>${early() ? '' : `<button type="button" class="btn gold" data-act="add">${ic('Plus')}記錄第一筆</button>`}`}</div>${preNote()}`; return; }
   const ops = r => `<button type="button" class="op" data-act="edit" data-date="${r.date}" aria-label="編輯 ${md(r.date)} 的紀錄">${ic('Pencil')}編輯</button><button type="button" class="op del" data-act="del" data-date="${r.date}" aria-label="刪除 ${md(r.date)} 的紀錄">${ic('Trash2')}刪除</button>`, fl = r => r.date === flash ? ' flash' : '';
   const th = (k, t, c = '') => `<th class="${c}"${F.sort === k ? ` aria-sort="${F.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" data-act="sort" data-k="${k}">${t}${ic(F.sort === k ? (F.dir > 0 ? 'ArrowUp' : 'ArrowDown') : 'ArrowUpDown')}</button></th>`;
   $('#list').innerHTML = (isMobile.matches ? `<div class="rows">${rows.map(r => `<div class="row${fl(r)}" style="--t:var(--${r.pnl > 0 ? 'profit' : r.pnl < 0 ? 'loss' : 'flat'})"><button type="button" class="row-t" data-act="day" data-date="${r.date}"><span class="dt num">${r.date.slice(0, 4) !== today.slice(0, 4) ? r.date.slice(0, 4) + '/' : ''}${mdw(r.date)}</span><span class="pnl num ${tone(r.pnl)}">${sMoney(r.pnl)}</span></button><div class="row-s"><span>淨值 <span class="num">${money(r.equity)}</span></span><span class="num ${tone(r.pnl)}">${sPct(r.ret)}</span></div>${r.flow ? `<div class="row-s"><span>${r.flow > 0 ? '入金' : '出金'} <span class="num">${money(Math.abs(r.flow))}</span></span></div>` : ''}${chipsH(r)}${r.note ? `<p class="nt">${esc(r.note)}</p>` : ''}<div class="row-o">${ops(r)}</div></div>`).join('')}</div>`
     : `<div style="overflow-x:auto"><table class="tbl"><thead><tr>${th('date', '日期')}${th('equity', '期末淨值', 'r')}${th('pnl', '當日損益', 'r')}${th('ret', '報酬率', 'r')}<th class="r hide-m">出入金</th><th>商品與標籤</th><th>復盤筆記</th><th class="r"><span class="sr">操作</span></th></tr></thead><tbody>${rows.map(r => `<tr class="${fl(r)}" data-act="day" data-date="${r.date}"><td class="num">${ymd(r.date)} <span style="color:var(--muted)">${WEEK[dow(r.date)]}</span></td><td class="r num">${money(r.equity)}</td><td class="r num pnl ${tone(r.pnl)}">${sMoney(r.pnl) || '0'}</td><td class="r num ${tone(r.pnl)}">${sPct(r.ret)}</td><td class="r num hide-m" style="color:${r.flow ? 'var(--cyan)' : 'var(--muted)'}">${r.flow ? sMoney(r.flow) : '—'}</td><td>${chipsH(r) || '<span style="color:var(--muted)">—</span>'}</td><td class="nt"><span>${esc(r.note) || '—'}</span></td><td class="ops">${ops(r)}</td></tr>`).join('')}</tbody></table></div>`)
-    + (all.length > F.limit ? `<div style="text-align:center;margin-top:14px"><button type="button" class="btn" data-act="more">再看 ${Math.min(15, all.length - F.limit)} 天</button></div>` : '');
+    + (all.length > F.limit ? `<div style="text-align:center;margin-top:14px"><button type="button" class="btn" data-act="more">再看 ${Math.min(15, all.length - F.limit)} 天</button></div>` : '') + preNote();
   flash = null;
 }
 function renderFoot() { $('#footText').innerHTML = `紀錄自動存在<b>這台裝置的瀏覽器</b>，不會上傳。換手機或電腦時，先匯出備份檔，再到新裝置匯入。${state.lastBackup ? `上次備份：<span class="num">${ymd(isoU(new Date(state.lastBackup + 288e5)))}</span>。` : ''}`; }
@@ -1629,7 +1655,7 @@ const setMoney = (el, v) => { el.value = v == null ? '' : group(String(v)); };
 const E = { editing: null, mode: 'equity', sign: 1, flow: 'none', prods: new Set(), tags: new Set(), ack: null, snap: '', practiced: false, auto: true, okBig: '', sample: false, closing: false };   // auto＝不是按「編輯」進來的：換日期就換到那天，不搬動舊紀錄
 const eD = $('#entryDlg'), eAmt = $('#eAmt'), eFlow = $('#eFlow'), eDate = $('#eDate'), eNote = $('#eNote');
 const recOf = d => state.records.find(r => r.date === d);
-const prevRow = d => { let p = null; for (const r of C.rows) { if (r.date >= d) break; if (r.date !== E.editing) p = r; } return p; };
+const prevRow = d => { let p = null; for (const r of C.all) { if (r.date >= d) break; if (r.date !== E.editing) p = r; } return p; };
 /* 前一筆淨值：把「正在編輯的那筆」拿掉再算，才不會自己比自己 */
 function prevEq(d) { const st = { settings: state.settings, records: state.records.filter(r => r.date < d && r.date !== E.editing) }; return compute(st).s.equity; }
 const snapshot = () => JSON.stringify([eDate.value, E.mode, E.sign, eAmt.value, E.flow, eFlow.value, [...E.prods], [...E.tags], eNote.value]);
@@ -1648,10 +1674,12 @@ async function gate(next, force) {
 function openEntry(date, force, edit, fill) {
   if (date && date > today) return toast('那一天還沒到');
   return gate(() => {
-    E.closing = false; loadEntry(date || today, !edit); fill?.(); eBodyTop(); if (!eD.open) eD.showModal(); E.snap = snapshot();
+    if ((!date || date > today) && early()) return sayEarly();
+    E.closing = false; loadEntry(date && date <= today ? date : today, !edit); fill?.(); eBodyTop(); if (!eD.open) eD.showModal(); E.snap = snapshot();
     if (matchMedia('(pointer: fine)').matches) eAmt.focus({ preventScroll: true });
   }, force);
 }
+const sayEarly = () => toast(`從 ${mdw(START)}開始算，那天收盤後再來記第一筆`);
 const eBodyTop = () => requestAnimationFrame(() => { $('#eBody').scrollTop = 0; });
 function loadEntry(date, auto = true) {
   const r = recOf(date); E.editing = r ? date : null; E.auto = auto; E.quick = false; E.ack = null; E.okBig = ''; E.sample = state.sample;
@@ -1673,15 +1701,20 @@ function detach() {
   if (E.mode === o.mode && readEntry().v === o.value) eAmt.value = '';      // 金額也是那天的，不能跟著存到另一天
 }
 /* 前一筆和這一天之間漏記的交易日（只有 2027 年的休市日是完整的，其他年份不判斷） */
-function missed(d) { const p = prevRow(d), out = []; if (!p || d.slice(0, 4) !== EDITION || p.date.slice(0, 4) < '2026') return out; for (let x = addDays(p.date, 1); x < d; x = addDays(x, 1)) if (isTrading(x) && x !== E.editing) out.push(x); return out; }
+function missed(d) { const p = prevRow(d)?.date || (d > START ? BASE_DAY : ''), out = []; if (!p || d.slice(0, 4) !== EDITION || p.slice(0, 4) < '2026') return out; for (let x = addDays(p, 1); x < d; x = addDays(x, 1)) if (isTrading(x) && x !== E.editing) out.push(x); return out; }
 const applyDraft = d => state.records.filter(r => r.date !== d.date && r.date !== E.editing).concat(d);
 /* 這次存檔會連帶改到哪些日子 */
 function ripple(next, skip) {
-  const N = compute({ settings: state.settings, records: next }), old = new Map(C.rows.map(r => [r.date, r])), p = [], e = [];
+  const N = compute({ settings: state.settings, records: next }), old = new Map(C.all.map(r => [r.date, r])), p = [], e = [];
   for (const r of N.rows) { const o = old.get(r.date); if (!o || skip.includes(r.date)) continue; if (o.pnl !== r.pnl) p.push([o, r]); if (o.equity !== r.equity) e.push(r2(r.equity - o.equity)); }
   const out = p.slice(0, 2).map(([o, r]) => `<span class="num">${md(r.date)}</span> 的損益會從 <b class="num">${sMoney(o.pnl) || '0'}</b> 變成 <b class="num">${sMoney(r.pnl) || '0'}</b>`); if (e.length) out.push(`後面 ${e.length} 天的淨值會一起調整 <b class="num">${sMoney(e[0])}</b>`); return out;
 }
 function paintSign(b, on, x) { b.hidden = !on; b.innerHTML = x > 0 ? '＋<small>賺</small>' : '−<small>賠</small>'; b.style.setProperty('--sc', x > 0 ? 'var(--profit)' : 'var(--loss)'); b.setAttribute('aria-label', `現在是${x > 0 ? '賺' : '賠'}，點一下改成${x > 0 ? '賠' : '賺'}`); }
+/* 初始資金要填哪個時候的：起算日以後的第一筆，一律是起算日前一天收盤後的 */
+const capWhen = d => d >= START ? ` <span class="num">${md(BASE_DAY)}</span> 收盤後` : `${dayWord(d)}交易之前`;
+const firstSay = d => `${state.records.length ? '這會變成最早的一筆' : '這是第一筆'}，會從初始資金 <b class="num">${money(state.settings.capital)}</b> 開始算。這個數字要是<b>${capWhen(d)}</b>的`;
+const preSay = d => `績效從 ${mdwH(START)}開始算。${dayWord(d).trimStart()}的紀錄會留著，但不計入績效，淨值會當成起算的金額。`;
+const gapSay = (d, miss) => prevRow(d) ? `前一筆是 <span class="num">${md(prevRow(d).date)}</span>，中間有 <span class="num">${miss.length}</span> 個交易日沒有紀錄` : `從 <span class="num">${md(miss[0])}</span> 起，有 <span class="num">${miss.length}</span> 個交易日沒有紀錄`;
 const dayWord = d => d === today ? '今天' : ` <span class="num">${md(d)}</span> `;
 function paintEntry(full) {
   const d = eDate.value, ok = validDate(d) && d <= today, isNew = !E.editing;
@@ -1692,12 +1725,13 @@ function paintEntry(full) {
   const A = E.mode === 'equity', s = $('#eSign'); paintSign(s, !A, E.sign);
   $('#eAmtLab').textContent = A ? '期末淨值（權益數）' : '當日損益'; eAmt.placeholder = A ? '例如 40,350' : '例如 1,200'; $('#eAmtHint').textContent = A ? '有做選擇權，抄「權益總值」' : '點左邊切換賺或賠'; if (A) eAmt.dataset.neg = 1; else delete eAmt.dataset.neg;
   /* 日期撞到別筆 */
-  const hit = ok && d !== E.editing && recOf(d), box = $('#eConflict'); if (!hit) E.ack = null; const hr = hit && C.rows.find(r => r.date === d);
+  const hit = ok && d !== E.editing && recOf(d), box = $('#eConflict'); if (!hit) E.ack = null; const hr = hit && C.all.find(r => r.date === d);
   box.innerHTML = hit && E.ack !== d ? `<div class="note" style="margin-top:10px">${mdwH(d)}已經有紀錄：淨值 <span class="num">${money(hr.equity)}</span>，損益 <span class="num">${sMoney(hr.pnl) || '0'}</span>。<br><button type="button" class="btn sm" data-act="conflictLoad">打開那天的紀錄</button><button type="button" class="btn sm danger" data-act="conflictOver">用現在填的取代它</button></div>` : hit ? `<div class="note" style="margin-top:10px">儲存後會取代 ${mdwH(d)}原本的紀錄${E.editing ? `，<span class="num">${md(E.editing)}</span> 的紀錄也會移走，兩天變成一天` : ''}。</div>` : !isNew && ok && d !== E.editing ? `<div class="note" style="margin-top:10px;--c:var(--cyan)">${E.auto ? `<span class="num">${md(E.editing)}</span> 已經有一筆，儲存時會問你要另外記，還是改日期。` : `儲存後，這筆會從 <span class="num">${md(E.editing)}</span> 移到 <span class="num">${md(d)}</span>。`}</div>` : '';
   /* 第一筆、漏記的日子：跟數字無關，先講 */
   const tips = [], miss = isNew && ok && !hit ? missed(d) : [];
-  if (isNew && ok && !hit && !prevRow(d) && !state.sample) tips.push(`<div class="note" style="margin-top:10px;--c:var(--cyan)">${state.records.length ? '這會變成最早的一筆' : '這是第一筆'}，會從初始資金 <b class="num">${money(state.settings.capital)}</b> 開始算。這個數字要是<b>${dayWord(d)}交易之前</b>的，不能已經含${dayWord(d)}的賺賠。<br><button type="button" class="btn sm" data-act="fixCap">改初始資金</button></div>`);
-  if (miss.length) tips.push(`<div class="note" style="margin-top:10px">${miss.length > 3 ? `前一筆是 <span class="num">${md(prevRow(d).date)}</span>，中間有 <span class="num">${miss.length}</span> 個交易日沒有紀錄。${A ? '那幾天的賺賠會全部算在這一天。' : '那幾天有交易的話，淨值會少算那些賺賠。'}` : `<span class="num">${miss.map(md).join('、')}</span> 沒有紀錄。有交易的話先補，${A ? `不然${miss.length > 1 ? '那幾天' : '那天'}的賺賠會算在這一天` : `不然淨值會少算${miss.length > 1 ? '那幾天' : '那天'}的賺賠`}。<br><button type="button" class="btn sm" data-act="fillGap" data-date="${miss[0]}">先補 ${md(miss[0])}</button>`}</div>`);
+  if (isNew && ok && !hit && d < START) tips.push(`<div class="note" style="margin-top:10px;--c:var(--cyan)">${preSay(d)}</div>`);
+  if (isNew && ok && !hit && !prevRow(d) && !state.sample) tips.push(`<div class="note" style="margin-top:10px;--c:var(--cyan)">${firstSay(d)}，不能已經含${dayWord(d)}的賺賠。<br><button type="button" class="btn sm" data-act="fixCap">改初始資金</button></div>`);
+  if (miss.length) tips.push(`<div class="note" style="margin-top:10px">${miss.length > 3 ? `${gapSay(d, miss)}。${A ? '那幾天的賺賠會全部算在這一天。' : '那幾天有交易的話，淨值會少算那些賺賠。'}` : `<span class="num">${miss.map(md).join('、')}</span> 沒有紀錄。有交易的話先補，${A ? `不然${miss.length > 1 ? '那幾天' : '那天'}的賺賠會算在這一天` : `不然淨值會少算${miss.length > 1 ? '那幾天' : '那天'}的賺賠`}。<br><button type="button" class="btn sm" data-act="fillGap" data-date="${miss[0]}">先補 ${md(miss[0])}</button>`}</div>`);
   if (E.tips !== tips.join('')) $('#eTips').innerHTML = E.tips = tips.join('');
   /* 自動計算 */
   const { v, flow } = readEntry(), pr = ok ? prevEq(d) : null, pw = ok ? prevRow(d) : null, L = $('#eLedger'), W = []; const base = `<div><span>${pw ? `前一筆淨值 <span class="num" style="font-size:13px;color:var(--muted)">${md(pw.date)}</span>` : '初始資金'}</span><span class="num">${ok ? money(pr) : '—'}</span></div>` + (E.flow !== 'none' ? `<div><span>${E.flow === 'in' ? '當日入金' : '當日出金'}</span><span class="num">${flow == null ? '—' : sMoney(flow)}</span></div>` : '');
@@ -1748,8 +1782,8 @@ eD.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.isComposing) r
 eD.addEventListener('close', () => { if (eD.open || E.closing || !dirty()) return; askDone?.(null); eD.showModal(); closeEntry(); });      // 手機返回手勢硬關時，把填到一半的內容留住
 /* 存檔前再問一次：第一筆剛好是 0，或一天變動超過三成；填淨值又沒填出入金時，超過一成就問，因為入金會被當成賺的 */
 function doubt(d) {
-  const { v, flow } = readEntry(), A = E.mode === 'equity', p = prevEq(d), f = flow || 0, pnl = A ? r2(v - p - f) : v, b = p + Math.max(f, 0), o = E.editing && C.rows.find(r => r.date === E.editing);
-  if (A && !f && pnl === 0 && !E.editing && !prevRow(d)) return [`${state.records.length ? '這天' : '第一筆'}的損益是 0，對嗎？`, `<p>期末淨值和初始資金一樣。初始資金要填${dayWord(d)}交易之前的數字，如果填的是${d === today ? '現在' : '收盤後'}的，${dayWord(d).trimStart()}的賺賠就不見了。</p>`, [{ v: 'cap', t: '改初始資金' }, { v: 'ok', t: '真的沒賺沒賠', c: 'gold' }]];
+  const { v, flow } = readEntry(), A = E.mode === 'equity', p = prevEq(d), f = flow || 0, pnl = A ? r2(v - p - f) : v, b = p + Math.max(f, 0), o = E.editing && C.all.find(r => r.date === E.editing);
+  if (A && !f && pnl === 0 && !E.editing && !prevRow(d)) return [`${state.records.length ? '這天' : '第一筆'}的損益是 0，對嗎？`, `<p>期末淨值和初始資金一樣。初始資金要填${capWhen(d)}的數字，如果填的是${d === today ? '現在' : '這天收盤後'}的，${dayWord(d).trimStart()}的賺賠就不見了。</p>`, [{ v: 'cap', t: '改初始資金' }, { v: 'ok', t: '真的沒賺沒賠', c: 'gold' }]];
   if (A && !f && b > 0 && Math.abs(pnl / b) > .1 && !(o && o.pnl === pnl)) return [`這天${pnl > 0 ? '賺' : '賠'} ${money(Math.abs(pnl))}，對嗎？`, `<p>等於 <b class="num ${tone(pnl)}">${sPct(pnl / b, 0)}</b>，幅度很大。</p><p style="margin-top:8px">${pnl > 0 ? '如果這天有把錢匯進來（入金），那筆錢不是賺的' : '如果這天有把錢領出去（出金），那筆錢不是賠的'}，要另外填。</p>`, [{ v: 'no', t: '回去檢查' }, { v: pnl > 0 ? 'in' : 'out', t: pnl > 0 ? '這天有入金' : '這天有出金' }, { v: 'ok', t: '沒錯，儲存', c: 'gold' }]];
   if (b > 0 && Math.abs(pnl / b) > .3 && !(o && o.pnl === pnl)) return [`這天${pnl > 0 ? '賺' : '賠'} ${money(Math.abs(pnl))}，對嗎？`, `<p>等於 <b class="num ${tone(pnl)}">${sPct(pnl / b, 0)}</b>，幅度很大。${A ? '確認一下淨值和出入金有沒有打錯。' : `這一格填的是賺賠。如果 <span class="num">${money(Math.abs(v))}</span> 是帳戶裡的錢，請按「這是帳戶裡的錢」。`}</p>`, [{ v: 'no', t: '回去檢查' }, ...(A ? [] : [{ v: 'eq', t: '這是帳戶裡的錢' }]), { v: 'ok', t: '沒錯，儲存', c: 'gold' }]];
   return null;
@@ -1767,17 +1801,17 @@ $('#entryForm').addEventListener('submit', e => {
     const o = E.editing; ask(`要怎麼存到 ${mdw(d)}？`, `<p><b class="num">${md(o)}</b> 已經有一筆紀錄。</p>`, [{ v: 'move', t: `把 ${md(o)} 那筆改成 ${md(d)}` }, { v: 'new', t: `另外補記 ${md(d)}`, c: 'gold', f: 1 }]).then(v => { if (v === 'new') detach(); else if (v === 'move') E.auto = false; else return; paintEntry(true); again(); }); return;
   }
   const q = E.okBig !== snapshot() && doubt(d); if (q) { ask(...q).then(v => { if (v === 'ok') { E.okBig = snapshot(); again(); } else if (v === 'eq') { const x = Math.abs(readEntry().v); E.mode = 'equity'; setMoney(eAmt, x); paintEntry(); again(); } else if (v === 'in' || v === 'out') { if (E.quick) qFlowSet(v); else { E.flow = v; paintEntry(); eFlow.focus(); } } else if (v === 'cap') openCap(() => paintEntry()); }); return; }
-  const rec = draft(), moved = E.editing, isNew = !moved && !recOf(d), was = C.rows.find(x => x.date === (moved || d)), lost = moved === d ? [] : [moved && recOf(moved), recOf(d)].filter(Boolean);
+  const rec = draft(), moved = E.editing, isNew = !moved && !recOf(d), was = C.all.find(x => x.date === (moved || d)), lost = moved === d ? [] : [moved && recOf(moved), recOf(d)].filter(Boolean);
   mutate(st => {
     st.records = st.records.filter(r => r.date !== rec.date && r.date !== moved).concat(rec).sort(byDate); if (isNew) st.settings.mode = E.mode;
     st.settings.products = cleanList([...st.settings.products, ...rec.products.filter(p => !PRODUCTS.includes(p))]); st.settings.tags = cleanList([...st.settings.tags, ...rec.tags.filter(t => !TAGS.some(x => x.n === t))]);
     calMonth = d.slice(0, 7); flash = d;
   });
-  shutEntry(); qSaved(d); const r = C.rows.find(x => x.date === d), top = r.high && C.last === r && !(was && was.high && was.pnl === r.pnl);      // 只改筆記不再慶祝一次
+  shutEntry(); qSaved(d); const r = C.all.find(x => x.date === d), top = r.high && C.last === r && !(was && was.high && was.pnl === r.pnl);      // 只改筆記不再慶祝一次
   if (top) { $('.kpi .hero').classList.add('ath'); goldRain(); }
   if (!state.sample) try { navigator.storage?.persist?.(); } catch (e) {}
   focusRec(d);
-  if (storeOk) toast(`${moved && moved !== d ? `已從 ${md(moved)} 改到` : isNew ? '已記錄' : '已更新'} ${md(d)}：${r.pnl ? `${r.pnl > 0 ? '賺' : '賠'} ${money(Math.abs(r.pnl))}（${sPct(r.ret)}）` : '打平'}${top ? '，績效創新高' : ''}`, lost.length ? '復原' : '', () => { mutate(st => { st.records = st.records.filter(x => x.date !== d && !lost.some(o => o.date === x.date)).concat(lost).sort(byDate); flash = lost[0].date; }); toast('已復原'); });
+  if (storeOk) toast(`${moved && moved !== d ? `已從 ${md(moved)} 改到` : isNew ? '已記錄' : '已更新'} ${md(d)}${r.pre ? '（不計入績效）' : ''}：${r.pnl ? `${r.pnl > 0 ? '賺' : '賠'} ${money(Math.abs(r.pnl))}（${sPct(r.ret)}）` : '打平'}${top ? '，績效創新高' : ''}`, lost.length ? '復原' : '', () => { mutate(st => { st.records = st.records.filter(x => x.date !== d && !lost.some(o => o.date === x.date)).concat(lost).sort(byDate); flash = lost[0].date; }); toast('已復原'); });
 });
 
 /* ============================================================
@@ -1787,10 +1821,12 @@ $('#entryForm').addEventListener('submit', e => {
 const Q = { mode: '', sign: 1, day: '', flow: 'none' };           // mode 空白＝沿用上次的填法；day 空白＝自動選日子
 const qAmt = $('#qAmt'), qDate = $('#qDate'), qCap = $('#qCap'), qFlow = $('#qFlow');
 const qMode = () => Q.mode || state.settings.mode;
+/* 在範例裡選的日子，清空後可能還沒到，就當作沒選 */
+const qPick = () => Q.day && Q.day <= today ? Q.day : '';
 /* 沒指定日子時：假日、開盤前（含半夜）看的是上一個交易日，其他時候是今天 */
 function qDay() {
-  if (Q.day) return Q.day; const p = prevTrading(today), early = !isTrading(today) || now().min < 525;
-  return state.sample || recOf(today) || !early || !C.rows.length || C.rows[0].date > p ? today : p;
+  if (qPick()) return Q.day; const p = prevTrading(today), soon = !isTrading(today) || now().min < 525;
+  return state.sample || recOf(today) || !soon || p < START ? today : p;
 }
 /* 表單正在編輯別天時，前一筆的算法會跳過那天，這裡要用完整的紀錄算 */
 function whole(fn) { const k = E.editing; E.editing = null; try { return fn(); } finally { E.editing = k; } }
@@ -1800,12 +1836,13 @@ const qFlowV = () => { if (Q.flow === 'none') return 0; const f = parseAmount(qF
 const qFlowW = () => Q.flow === 'out' ? '出金' : '入金';
 function qFlowSet(k) { Q.flow = k; if (k === 'none') qFlow.value = ''; $('#qErr').textContent = ''; paintQuick(); (k === 'none' ? $('#qFlowAdd') : qFlow).focus({ preventScroll: true }); }
 function paintQuick() {
-  const s = state.settings, d = qDay(), need = !state.sample && !s.capital, r = !need && C.rows.find(x => x.date === d), A = qMode() === 'equity', day = d === today ? '今天' : mdwH(d), v = qRead(), f = qFlowV(), fOn = Q.flow !== 'none';
+  const s = state.settings, d = qDay(), need = !state.sample && !s.capital, wait = !need && early() && !qPick(), r = !need && !wait && C.all.find(x => x.date === d), A = qMode() === 'equity', day = d === today ? '今天' : mdwH(d), v = qRead(), f = qFlowV(), fOn = Q.flow !== 'none';
   $('#qFlowAdd').hidden = fOn; $('#qFlowBox').hidden = !fOn; $('#qFlowT').textContent = `${d === today ? '今天' : '這天'}有入金或出金`; $$('[data-qflow]').forEach(b => b.setAttribute('aria-pressed', b.dataset.qflow === Q.flow)); qFlow.placeholder = `${qFlowW()}金額`; qFlow.setAttribute('aria-label', `${qFlowW()}金額`);
-  $('#qTitleT').innerHTML = need ? '先填初始資金' : r ? `${day}記好了` : d === today ? '今天記一筆' : `補記 ${mdwH(d)}`;
-  $('#qDateBox').hidden = need; if (qDate.max !== today) qDate.max = today; if (qDate.value !== d && document.activeElement !== qDate) qDate.value = d;
+  $('#qTitleT').innerHTML = need ? '先填初始資金' : wait ? `${mdwH(START)}開始記` : state.sample ? r ? '練習記好了' : '練習記一筆' : r ? `${day}記好了` : d === today ? '今天記一筆' : `補記 ${mdwH(d)}`;
+  $('#qDateBox').hidden = need || wait; if (qDate.max !== today) qDate.max = today; if (qDate.value !== d && document.activeElement !== qDate) qDate.value = d;
   $('#qDateHint').textContent = `週${WEEK[dow(d)]}${isTrading(d) ? '' : '，休市'}`;
-  $('#qCapForm').hidden = !need; $('#qForm').hidden = need || !!r; $('#qDone').hidden = !r;
+  $('#qCapForm').hidden = !need; $('#qForm').hidden = need || wait || !!r; $('#qDone').hidden = !r && !wait;
+  if (wait) { const h = `<span>${C.pre.length ? '起算資金' : '初始資金'} <b class="num">${money(C.base)}</b> 設好了</span><span>${mdwH(START)}是 2027 年第一個交易日。那天收盤後回來，在這裡填淨值就好。</span><div class="q-btns"><button type="button" class="btn" data-act="setup">改初始資金</button></div>`; if (Q.done !== h) keepFocus(() => { $('#qDone').innerHTML = Q.done = h; }); }
   if (r) {
     const h = `<b class="num ${tone(r.pnl)}">${r.pnl ? sMoney(r.pnl) : '打平'}</b><span>${r.pnl ? `<span class="num ${tone(r.pnl)}" style="font-weight:700">${sPct(r.ret)}</span>，` : ''}淨值 <span class="num" style="font-weight:700;color:var(--ink)">${money(r.equity)}</span></span><div class="q-btns"><button type="button" class="btn gold" data-act="edit" data-date="${d}">${r.note || r.tags.length || r.products.length ? '修改這一筆' : '修改、加筆記'}</button><button type="button" class="btn" data-act="qOther">記別天</button></div>`;
     if (Q.done !== h) keepFocus(() => { $('#qDone').innerHTML = Q.done = h; });
@@ -1813,14 +1850,15 @@ function paintQuick() {
   $$('[data-qmode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.qmode === qMode()));
   paintSign($('#qSign'), !A, Q.sign); qAmt.placeholder = A ? '例如 40,350' : '例如 1,200'; qAmt.setAttribute('aria-label', A ? '期末淨值（權益數）' : '當日損益'); if (A) qAmt.dataset.neg = 1; else delete qAmt.dataset.neg;
   const tips = []; let o = '';
-  if (!need && !r) whole(() => {
+  if (!need && !r && !wait) whole(() => {
     const p = prevEq(d), w = prevRow(d), miss = missed(d);
     if (v == null) o = `<span>${w ? `前一筆 <span class="num">${md(w.date)}</span> 淨值` : '初始資金'} <span class="num" style="font-weight:700;color:var(--ink)">${money(p)}</span></span><span>${A ? '照抄權益數（有選擇權抄權益總值）' : '左邊切換賺或賠'}</span>`;
     else if (f == null) o = `<span>先填${qFlowW()}的金額，才算得出${A ? '賺賠' : '淨值'}</span>`;
     else { const pnl = A ? r2(v - p - f) : v, b = p + Math.max(f, 0), ret = b > 0 ? pnl / b : null; o = `<div class="q-r"><span>${A ? (d === today ? '今天損益' : '這天損益') : '期末淨值'}</span><b class="num ${A ? tone(pnl) : ''}">${A ? sMoney(pnl) || '0' : money(r2(p + f + v))}</b><span class="num ${tone(pnl)}" style="font-weight:700">${ret == null ? '' : sPct(ret)}</span></div>` + (f ? `<span>${A ? (f > 0 ? '已扣掉入金' : '已加回出金') : `已算進${qFlowW()}`} <span class="num" style="font-weight:700;color:var(--ink)">${money(Math.abs(f))}</span></span>` : ''); }
-    if (state.sample) tips.push('<p class="hint">現在是範例畫面。按「存起來」時，會先問你要練習，還是清空範例開始記真的。</p>');
-    else if (!w) tips.push(`<div class="note" style="--c:var(--cyan)">${state.records.length ? '這會變成最早的一筆' : '這是第一筆'}，會從初始資金 <b class="num">${money(s.capital)}</b> 開始算。這個數字要是<b>${dayWord(d)}交易之前</b>的。${f > 0 ? '如果裡面已經包含這筆入金，就不要再填入金，不然會算兩次。' : ''} <button type="button" class="btn sm" data-act="setup">改初始資金</button></div>`);
-    if (miss.length) tips.push(`<div class="note">${miss.length > 3 ? `前一筆是 <span class="num">${md(w.date)}</span>，中間有 <span class="num">${miss.length}</span> 個交易日沒有紀錄` : `<span class="num">${miss.map(md).join('、')}</span> 沒有紀錄`}。那${miss.length > 1 ? '幾' : ''}天有交易的話先補，${A ? `不然賺賠會算在${d === today ? '今天' : '這一天'}` : '不然淨值會少算'}。 <button type="button" class="btn sm" data-act="qFill" data-date="${miss[0]}">先補 ${md(miss[0])}</button></div>`);
+    if (state.sample) tips.push('<p class="hint">這是範例，範例裡的今天是 ' + mdwH(today) + '。按「存起來」時，會先問你要練習，還是清空範例開始記真的。</p>');
+    else if (!w) tips.push(`<div class="note" style="--c:var(--cyan)">${firstSay(d)}。${f > 0 ? '如果裡面已經包含這筆入金，就不要再填入金，不然會算兩次。' : ''} <button type="button" class="btn sm" data-act="setup">改初始資金</button></div>`);
+    if (!state.sample && d < START) tips.push(`<div class="note" style="--c:var(--cyan)">${preSay(d)}</div>`);
+    if (miss.length) tips.push(`<div class="note">${miss.length > 3 ? gapSay(d, miss) : `<span class="num">${miss.map(md).join('、')}</span> 沒有紀錄`}。那${miss.length > 1 ? '幾' : ''}天有交易的話先補，${A ? `不然賺賠會算在${d === today ? '今天' : '這一天'}` : '不然淨值會少算'}。 <button type="button" class="btn sm" data-act="qFill" data-date="${miss[0]}">先補 ${md(miss[0])}</button></div>`);
     if (v != null && f != null) { const x = cleanRecord({ date: d, mode: qMode(), value: v, flow: f, products: [], tags: [], note: '' }), rp = x && ripple(applyDraft(x), [d]); if (rp?.length) tips.push(`<p class="note" style="--c:var(--cyan)">儲存後，${rp.join('；')}。</p>`); }
   });
   if (Q.out !== o) $('#qOut').innerHTML = Q.out = o; const t = tips.join(''); if (Q.tips !== t) $('#qTips').innerHTML = Q.tips = t;
@@ -1844,14 +1882,14 @@ $('#quick').addEventListener('click', e => {
     $('#qErr').textContent = ''; paintQuick(); if (matchMedia('(pointer: fine)').matches) qAmt.focus();
   }
 });
-$('#qCapForm').addEventListener('submit', e => { e.preventDefault(); const v = parseAmount(qCap.value); if (!(v > 0)) { $('#qCapErr').textContent = '請填大於 0 的金額'; return qCap.focus(); } qCap.value = ''; mutate(st => { st.settings.capital = v; }); toast('初始資金設好了，接著填今天的數字'); qAmt.focus({ preventScroll: true }); });
+$('#qCapForm').addEventListener('submit', e => { e.preventDefault(); const v = parseAmount(qCap.value); if (!(v > 0)) { $('#qCapErr').textContent = '請填大於 0 的金額'; return qCap.focus(); } qCap.value = ''; mutate(st => { st.settings.capital = v; }); toast(early() ? `初始資金設好了，${mdw(START)}收盤後來記第一筆` : '初始資金設好了，接著填今天的數字'); if (!early()) qAmt.focus({ preventScroll: true }); });
 /* 把這裡填的數字放進表單 */
 function qPour() { const s = { mode: qMode(), sign: Q.sign, flow: Q.flow }, a = qAmt.value, f = qFlow.value; return () => { Object.assign(E, s); eAmt.value = a; eFlow.value = f; paintEntry(true); }; }
 $('#qForm').addEventListener('submit', e => {
-  e.preventDefault(); const d = qDay(), pour = qPour();
+  e.preventDefault(); const pour = qPour();
   if (qRead() == null) { $('#qErr').textContent = qMode() === 'equity' ? '先填期末淨值，照抄 APP 上的權益數' : '先填當日損益，沒賺沒賠就填 0'; return qAmt.focus(); }
   if (qFlowV() == null) { $('#qErr').textContent = `請填${qFlowW()}的金額，沒有的話按旁邊的 ✕`; return qFlow.focus(); }
-  gate(() => { if (recOf(d)) return openEntry(d, true, true, pour); loadEntry(d); pour(); E.quick = true; $('#entryForm').requestSubmit(); });
+  gate(() => { const d = qDay(); if (early() && !qPick()) { qAmt.value = qFlow.value = ''; Object.assign(Q, { day: '', flow: 'none' }); paintQuick(); return sayEarly(); } if (recOf(d)) return openEntry(d, true, true, pour); loadEntry(d); pour(); E.quick = true; $('#entryForm').requestSubmit(); });
 });
 /* 存好了：清掉輸入框，回到自動選日子 */
 function qSaved(d) { if (d !== qDate.value) return; qAmt.value = qFlow.value = ''; Object.assign(Q, { mode: '', sign: 1, day: '', flow: 'none' }); paintQuick(); if (document.activeElement === qDate) qDate.value = qDay(); }
@@ -1862,7 +1900,7 @@ async function qFill(b) {
 
 const byDate = (a, b) => a.date < b.date ? -1 : 1;
 async function delRecord(date) {
-  const r = C.rows.find(x => x.date === date); if (!r) return; const keep = recOf(date), rp = ripple(state.records.filter(x => x.date !== date), [date]);
+  const r = C.all.find(x => x.date === date); if (!r) return; const keep = recOf(date), rp = ripple(state.records.filter(x => x.date !== date), [date]);
   const v = await ask(`刪除 ${mdw(date)}的紀錄？`, `<p>淨值 <b class="num">${money(r.equity)}</b>，損益 <b class="num ${tone(r.pnl)}">${sMoney(r.pnl) || '0'}</b></p>${rp.length ? `<p style="margin-top:8px">刪除後，${rp.join('；')}。</p>` : ''}`, [{ v: 'no', t: '保留' }, { v: 'del', t: '刪除', c: 'solid-danger' }]);
   if (v !== 'del') return; if (eD.open) shutEntry(); if ($('#dayDlg').open) $('#dayDlg').close();
   mutate(st => { st.records = st.records.filter(x => x.date !== date); });
@@ -1871,20 +1909,22 @@ async function delRecord(date) {
 
 /* ---------- 單日卡片 ---------- */
 function openDay(date) {
-  const r = C.rows.find(x => x.date === date); if (!r) return openEntry(date); const a = C.rows[r.i - 1], b = C.rows[r.i + 1];
+  const r = C.all.find(x => x.date === date); if (!r) return openEntry(date); const a = C.all[r.n - 1], b = C.all[r.n + 1];
   $('#dayBox').innerHTML = `<div class="dh"><h2 id="dayTitle" tabindex="-1" autofocus><span class="num" style="font-size:21px">${ymd(date)}</span> 週${WEEK[dow(date)]}</h2><div style="display:flex;gap:6px"><button type="button" class="btn sq" data-act="day" ${a ? `data-date="${a.date}"` : 'disabled'} aria-label="前一筆">${ic('ChevronLeft')}</button><button type="button" class="btn sq" data-act="day" ${b ? `data-date="${b.date}"` : 'disabled'} aria-label="後一筆">${ic('ChevronRight')}</button><button type="button" class="btn sq" data-act="dayClose" aria-label="關閉">${ic('X')}</button></div></div>
-    <p class="hint" style="margin-top:14px">當日損益</p><p class="big-d num ${tone(r.pnl)}">${sMoney(r.pnl) || '0'} <span style="font-size:18px">${sPct(r.ret)}</span></p>${r.high ? '<p style="margin-top:6px"><span class="tag" style="--tc:var(--gold)">績效創新高</span></p>' : ''}
-    <dl class="dt-grid"><div><dt>期末淨值</dt><dd class="num" style="color:var(--gold)">${money(r.equity)}</dd></div><div><dt>前一筆淨值</dt><dd class="num">${money(r.prev)}</dd></div><div><dt>${r.flow < 0 ? '出金' : r.flow > 0 ? '入金' : '出入金'}</dt><dd class="num">${r.flow ? money(Math.abs(r.flow)) : '—'}</dd></div><div><dt>累計損益</dt><dd class="num ${tone(r.cum)}">${sMoney(r.cum) || '0'}</dd></div><div><dt>離績效高點</dt><dd class="num" style="color:var(--violet)">${pct(r.dd, 2)}</dd></div><div><dt>你填的是</dt><dd>${r.mode === 'pnl' ? '當日損益' : '期末淨值'}</dd></div>${r.cost || r.lots ? `<div><dt>手續費</dt><dd class="num">${r.cost ? money(r.cost) : '—'}</dd></div><div><dt>口數</dt><dd class="num">${r.lots || '—'}</dd></div><div></div>` : ''}</dl>
+    <p class="hint" style="margin-top:14px">當日損益</p><p class="big-d num ${tone(r.pnl)}">${sMoney(r.pnl) || '0'} <span style="font-size:18px">${sPct(r.ret)}</span></p>${r.high ? '<p style="margin-top:6px"><span class="tag" style="--tc:var(--gold)">績效創新高</span></p>' : ''}${r.pre ? `<p class="note" style="margin-top:10px;--c:var(--cyan)">${mdwH(START)}以前的紀錄，不計入績效。</p>` : ''}
+    <dl class="dt-grid"><div><dt>期末淨值</dt><dd class="num" style="color:var(--gold)">${money(r.equity)}</dd></div><div><dt>前一筆淨值</dt><dd class="num">${money(r.prev)}</dd></div><div><dt>${r.flow < 0 ? '出金' : r.flow > 0 ? '入金' : '出入金'}</dt><dd class="num">${r.flow ? money(Math.abs(r.flow)) : '—'}</dd></div><div><dt>累計損益</dt><dd class="num ${r.pre ? '' : tone(r.cum)}">${r.pre ? '—' : sMoney(r.cum) || '0'}</dd></div><div><dt>離績效高點</dt><dd class="num" style="color:var(--violet)">${r.pre ? '—' : pct(r.dd, 2)}</dd></div><div><dt>你填的是</dt><dd>${r.mode === 'pnl' ? '當日損益' : '期末淨值'}</dd></div>${r.cost || r.lots ? `<div><dt>手續費</dt><dd class="num">${r.cost ? money(r.cost) : '—'}</dd></div><div><dt>口數</dt><dd class="num">${r.lots || '—'}</dd></div><div></div>` : ''}</dl>
     ${chipsH(r)}${r.note ? `<p class="hand" style="margin-top:14px">${esc(r.note)}</p>` : '<p class="hint" style="margin-top:12px">這天沒有寫復盤筆記。</p>'}
     <div class="mf"><button type="button" class="btn danger" data-act="del" data-date="${date}">${ic('Trash2')}刪除</button><button type="button" class="btn gold" data-act="edit" data-date="${date}">${ic('Pencil')}編輯這一天</button></div>`;
   if (!$('#dayDlg').open) $('#dayDlg').showModal();
 }
 
 /* ---------- 初始資金、清空、設定 ---------- */
+/* 有起算日以前的紀錄時，初始資金的意思不一樣：是最早那一筆之前的 */
+const capPre = () => C.pre.length ? `你有 ${mdw(START)}以前的紀錄，所以這裡是最早那筆（${ymd(C.pre[0].date)}）之前的金額。${md(START)} 會從前一筆的淨值接著算。` : '';
 let capNext = null, capEnd = null;                  // capEnd：不管有沒有填，視窗關掉後都要做的事
-function openCap(next, end) { capNext = next || null; capEnd = end || null; setMoney($('#capAmt'), state.settings.capital); $('#capErr').textContent = ''; $('#capNote').textContent = state.records.length ? '改了之後，之前每一天的淨值、損益和報酬率都可能跟著重算。' : ''; if (!$('#capDlg').open) $('#capDlg').showModal(); $('#capAmt').focus(); }
+function openCap(next, end) { capNext = next || null; capEnd = end || null; setMoney($('#capAmt'), state.settings.capital); $('#capErr').textContent = ''; $('#capHelp').hidden = C.pre.length > 0; $('#capNote').textContent = capPre() + (state.records.length ? '改了之後，之前每一天的淨值、損益和報酬率都可能跟著重算。' : ''); if (!$('#capDlg').open) $('#capDlg').showModal(); $('#capAmt').focus(); }
 moneyInput($('#capAmt')); moneyInput($('#sCap'));
-$('#capForm').addEventListener('submit', e => { e.preventDefault(); const v = parseAmount($('#capAmt').value); if (!(v > 0)) { $('#capErr').textContent = '請填大於 0 的金額'; return $('#capAmt').focus(); } mutate(st => { st.settings.capital = v; }); qCap.value = ''; const n = capNext; capNext = null; $('#capDlg').close(); if (n) n(); else toast('初始資金已設定'); });
+$('#capForm').addEventListener('submit', e => { e.preventDefault(); const v = parseAmount($('#capAmt').value); if (!(v > 0)) { $('#capErr').textContent = '請填大於 0 的金額'; return $('#capAmt').focus(); } mutate(st => { st.settings.capital = v; }); qCap.value = ''; const n = capNext; capNext = null; $('#capDlg').close(); if (n) n(); else toast(early() && !state.records.length ? `初始資金設好了，${mdw(START)}收盤後來記第一筆` : '初始資金已設定'); });
 $('#capDlg').addEventListener('close', () => { capNext = null; const f = capEnd; capEnd = null; f?.(); });
 /* 怎麼加到主畫面。已經有紀錄的人要先帶備份檔過去，因為兩邊不共用 */
 const homeSteps = n => `<ol class="steps">${n ? '<li>按下面的<b>「先匯出備份檔」</b>，存到「檔案」。</li>' : ''}<li>按瀏覽器的<b>「分享」</b>（方框加向上的箭頭）。找不到的話，先按「⋯」。</li><li>選<b>「加入主畫面」</b>，再按「加入」。看到「網頁 App」的開關，讓它開著。</li><li>${n ? '從主畫面的圖示打開，按<b>「放回備份檔」</b>，選剛才的檔案。' : '以後都從主畫面的圖示打開來記。'}</li></ol><p style="margin-top:10px">${n ? '兩邊的紀錄不共用，搬過去之後就固定從主畫面記。' : '要先加再記，因為兩邊的紀錄不共用。'}</p>`;
@@ -1898,7 +1938,7 @@ async function clearSample(next) {
   if (homeDue()) { const v = await ask('先加到主畫面，再開始記？', homeSteps(0), [{ v: 'here', t: '先在這裡記' }, { v: 'ok', t: '好，我去加', c: 'gold' }]); if (v !== 'here') return; homeOff(); }
   if (state.touched && await ask('清空範例和練習內容？', '你在範例裡改過或加過的紀錄會一起清掉。', [{ v: 'no', t: '先不要' }, { v: 'ok', t: '清空，開始記錄', c: 'gold' }]) !== 'ok') return;
   const disk = storeOk && readStore(); if (disk && !disk.sample) { state = disk; render(); return toast('日記在別的分頁已經開始記了，這裡沒有清空'); }
-  const s = state.settings; resetTo(st => { st.settings = { ...st.settings, name: s.name, en: s.en, motto: s.motto, motto2: s.motto2 }; }); openCap(typeof next === 'function' ? next : () => toast('初始資金設好了', '記第一筆', () => openEntry(today)));
+  const s = state.settings; resetTo(st => { st.settings = { ...st.settings, name: s.name, en: s.en, motto: s.motto, motto2: s.motto2 }; }); openCap(typeof next === 'function' ? next : () => early() ? toast(`初始資金設好了，${mdw(START)}收盤後來記第一筆`) : toast('初始資金設好了', '記第一筆', () => openEntry()));
 }
 function resetTo(fn) { const st = defaults(); fn?.(st); const rev = state.rev; state = st; state.rev = rev; Object.assign(F, { q: '', res: 'all', month: '', prod: '', tag: '', limit: 15 }); $('#q').value = ''; calMonth = null; ui.range = 'all'; saveUi(); writeStore(); render(); scrollTo({ top: 0 }); }
 /* 自訂的商品和標籤（單獨重畫，才不會把別格剛打的字蓋掉） */
@@ -1909,7 +1949,7 @@ function paintCustom() {
   fillIcons();
 }
 function openSettings() {
-  const s = state.settings; $('#sName').value = s.name; $('#sEn').value = s.en; $('#sMotto').value = s.motto; $('#sMotto2').value = s.motto2; setMoney($('#sCap'), s.capital); $('#sErr').textContent = '';
+  const s = state.settings; $('#sName').value = s.name; $('#sEn').value = s.en; $('#sMotto').value = s.motto; $('#sMotto2').value = s.motto2; setMoney($('#sCap'), s.capital); $('#sCapW').textContent = C.pre.length ? '最早那筆紀錄之前的金額' : `${md(BASE_DAY)} 收盤後的權益數`; $('#sErr').textContent = '';
   paintCustom();
   $('#sBackup').innerHTML = isIOS && onHome ? `你是從主畫面打開的，iPhone 不會因為 7 天沒開就清掉紀錄。但資料只在這支手機裡，<b style="color:var(--ink)">還是請每週匯出一次備份檔</b>。` : iosTab ? `資料只在這台裝置。iPhone 超過 7 天沒打開這個網頁，可能會自動清掉紀錄，所以<b style="color:var(--ink)">請加到主畫面來記，並且每週匯出一次備份檔</b>。<br><button type="button" class="btn sm" data-act="homeHelp" style="margin-top:8px">教我怎麼加到主畫面</button>` : `資料只在這台裝置。iPhone 的 Safari 超過 7 天沒開這個網頁，可能會自動清掉存檔，所以<b style="color:var(--ink)">請每週匯出一次備份檔</b>。<br>iPhone 若要加入主畫面，先匯出備份檔，再從主畫面打開並匯入，因為兩邊的紀錄不共用。之後固定從主畫面記。`;
   $('#sDanger').innerHTML = `<h3>重新開始</h3><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn sm" data-act="loadSample">${ic('Sparkles')}載入範例資料</button>${state.records.length ? `<button type="button" class="btn sm danger" data-act="wipe">${ic('Trash2')}清除全部紀錄</button>` : ''}</div>`;
@@ -1923,7 +1963,7 @@ async function replaceGuard(title, body, ok, said = '') {      // 會蓋掉真�
   const v = await ask(title, said + body, [{ v: 'no', t: '取消' }, { v: 'bk', t: '先匯出備份', c: '' }, { v: 'ok', t: ok, c: 'solid-danger' }]); if (v === 'bk') return replaceGuard(title, body, ok, await backupSaid()); return v === 'ok';
 }
 async function wipe() { if (state.sample) { $('#setDlg').close(); return clearSample(); } if (!await replaceGuard('清除全部紀錄？', `共 <b class="num">${state.records.length}</b> 天的紀錄和初始資金會從這台裝置刪掉，沒有備份就救不回來。`, '全部清除')) return; const s = state.settings; $('#setDlg').close(); resetTo(st => { st.settings = { ...s, capital: null }; }); toast('已清除全部紀錄'); }
-async function loadSample() { if (!await replaceGuard('載入範例會取代現在的紀錄', `目前有 <b class="num">${state.records.length}</b> 天的真實紀錄，載入範例後會被取代。`, '取代成範例')) return; const s = state.settings; $('#setDlg').close(); state = makeSample(today); state.settings = { ...state.settings, name: s.name, en: s.en, motto: s.motto, motto2: s.motto2 }; calMonth = null; E.practiced = false; ui.range = 'all'; saveUi(); writeStore(); render(); toast('已載入範例資料'); }
+async function loadSample() { if (!await replaceGuard('載入範例會取代現在的紀錄', `目前有 <b class="num">${state.records.length}</b> 天的真實紀錄，載入範例後會被取代。`, '取代成範例')) return; const s = state.settings; $('#setDlg').close(); state = newSample(s); calMonth = null; E.practiced = false; ui.range = 'all'; saveUi(); writeStore(); render(); toast('已載入範例資料'); }
 
 /* ---------- 匯出、匯入 ---------- */
 function download(name, text, type) { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([text], { type })); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
@@ -1932,7 +1972,7 @@ const fname = ext => `${state.settings.name.replace(/[\\/:*?"<>|]/g, '')}期貨�
 const backupSaid = async () => { const m = await exportJson(); hideToast(); return `<p class="note" style="margin-bottom:12px">${esc(m)}</p>`; };
 async function exportJson() {      // 回傳結果那句話
   const say = m => { toast(m); return m; };
-  if (!state.records.length) return say('還沒有紀錄可以備份'); const eq = new Map(C.rows.map(r => [r.date, r.equity]));
+  if (!state.records.length) return say('還沒有紀錄可以備份'); const eq = new Map(C.all.map(r => [r.date, r.equity]));
   const text = JSON.stringify({ app: APP, version: 1, edition: EDITION, sample: state.sample, exportedAt: new Date().toISOString(), settings: state.settings, records: state.records.map(r => ({ ...r, equity: eq.get(r.date) })) }, null, 2), done = () => { if (!state.sample) mutate(st => { st.lastBackup = Date.now(); }); };
   /* 手機先用分享選單（可以直接存到「檔案」或傳給自己），不支援才下載 */
   if (matchMedia('(hover: none) and (pointer: coarse)').matches && navigator.canShare) try {
@@ -1955,8 +1995,8 @@ $('#file').addEventListener('change', async e => {
     let v, said = ''; do { v = await ask('還原這份備份？', said + body, n ? [{ v: 'no', t: '取消' }, { v: 'bk', t: '先匯出備份' }, { v: 'all', t: '全部換成備份檔', c: 'danger' }, ...(j.sample ? [] : [{ v: 'merge', t: '合併', c: 'gold' }])] : [{ v: 'no', t: '取消' }, { v: 'all', t: '還原', c: 'gold' }]); if (v === 'bk') said = await backupSaid(); } while (v === 'bk');
     if (v !== 'all' && v !== 'merge') return; const before = JSON.stringify(state); if ($('#setDlg').open) $('#setDlg').close();
     mutate(st => { const m = new Map(v === 'merge' ? st.records.map(r => [r.date, r]) : []); records.forEach(r => m.set(r.date, r)); st.records = [...m.values()].sort(byDate); if (v === 'all') { st.settings = set; st.sample = !!j.sample && !!set.capital; st.touched = false; st.legacy = 0; const t = j.sample ? 0 : Date.parse(j.exportedAt); if (t) st.lastBackup = Math.min(t, Date.now()); } else if (useCap) st.settings.capital = cap; const own = (k, base) => { st.settings[k] = cleanList([...st.settings[k], ...records.flatMap(r => r[k]).filter(x => !base.includes(x))]); }; own('products', PRODUCTS); own('tags', TAGS.map(t => t.n)); calMonth = records[records.length - 1].date.slice(0, 7); });
-    if (state.sample) { state.sampleOn = today; state.touched = true; writeStore(); }
-    const done = () => toast(`備份已放回，共 ${records.length} 天`, '取消這次還原', () => { mutate(st => { const o = JSON.parse(before); for (const k in st) if (!(k in o)) delete st[k]; Object.assign(st, o); calMonth = null; }); if (state.sample) { state.touched = !!JSON.parse(before).touched; writeStore(); } toast('已回到還原之前'); });
+    if (state.sample) { if (records.some(r => r.date >= START)) { state.sampleOn = START; state.touched = true; } else { state = newSample(state.settings); calMonth = null; } writeStore(); render(); }
+    const done = () => toast(`備份已放回，共 ${records.length} 天${!state.sample && C.pre.length ? `，其中 ${C.pre.length} 天在 ${md(START)} 以前，不計入績效` : ''}`, '取消這次還原', () => { mutate(st => { const o = JSON.parse(before); for (const k in st) if (!(k in o)) delete st[k]; Object.assign(st, o); calMonth = null; }); if (state.sample) { state.touched = !!JSON.parse(before).touched; writeStore(); } toast('已回到還原之前'); });
     if (!state.sample && !state.settings.capital) openCap(null, done); else done();
   } catch (x) { ask('沒有還原成功', (/[\u4e00-\u9fff]/.test(x.message) ? esc(x.message) : '檔案讀不出來，請確認是這本日記匯出的檔案') + '。目前的紀錄沒有改變。', [{ v: 'ok', t: '知道了', c: 'gold' }]); }
 });
@@ -1975,6 +2015,7 @@ const ACT = {
   settings: openSettings, setClose: () => $('#setDlg').close(), setup: async () => { if (!state.sample) return openCap(); if (state.touched || await ask('要先清空範例嗎？', '現在畫面上是範例資料。設定自己的初始資金之前，要先把範例清空。', [{ v: 'no', t: '先不要' }, { v: 'ok', t: '清空範例，設定初始資金', c: 'gold' }]) === 'ok') clearSample(); }, capClose: () => $('#capDlg').close(), clearSample: () => clearSample(), loadSample, wipe,
   homeHelp: () => homeHelp(), homeOff, exportJson, exportCsv, import: () => $('#file').click(), legacyOk: () => mutate(st => { st.legacy = 0; }), saveBroken: () => { download('期貨日記_讀不出來的存檔.txt', brokenRaw, 'text/plain'); }, dropBroken: async () => { if (await ask('不要那份存檔了？', '讀不出來的那份內容會刪掉，現在的紀錄不受影響。', [{ v: 'no', t: '先留著' }, { v: 'ok', t: '刪掉', c: 'solid-danger' }]) !== 'ok') return; brokenRaw = null; try { localStorage.removeItem(KEY + '.broken'); } catch (e) {} render(); },
   rmCustom: b => { mutate(st => { st.settings[b.dataset.k] = st.settings[b.dataset.k].filter(x => x !== b.dataset.n); }); paintCustom(); ($('#sCustom button') || $('#setDlg [data-act="setClose"]')).focus({ preventScroll: true }); },
+  preCal: () => { calMonth = C.pre.at(-1).date.slice(0, 7); renderCal(); fillIcons(); $('#sec-cal').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); $('[data-act="calPrev"]').focus({ preventScroll: true }); },
   calPrev: () => { calMonth = addMonths(calMonth + '-01', -1).slice(0, 7); renderCal(); }, calNext: () => { if (calMonth < today.slice(0, 7)) calMonth = addMonths(calMonth + '-01', 1).slice(0, 7); renderCal(); }, calToday: () => { calMonth = today.slice(0, 7); renderCal(); },
   rangeAll: () => { ui.range = 'all'; saveUi(); renderChart(); }, reload: () => location.reload(), mktRetry: () => loadMkt(true), more: () => { const n = F.limit; F.limit += 15; renderList(); fillIcons(); $$('#list [data-act="edit"]')[n]?.focus({ preventScroll: true }); }, clearF: () => { Object.assign(F, { q: '', res: 'all', month: '', prod: '', tag: '', limit: 15 }); $('#q').value = ''; listOnly(); if (kb) $('#q').focus({ preventScroll: true }); },
   sort: b => { const k = b.dataset.k; if (F.sort === k) F.dir = -F.dir; else { F.sort = k; F.dir = -1; } renderList(); $(`[data-act="sort"][data-k="${k}"]`)?.focus({ preventScroll: true }); },
@@ -2008,7 +2049,7 @@ $('#rules').open = ui.rules; $('#rules').addEventListener('toggle', e => { if (u
 
 /* 月曆浮動卡片 */
 if (matchMedia('(hover: hover)').matches) {
-  const cal = $('#cal'), hp = $('#hoverPop'), show = e => { const b = e.target.closest?.('.day.has'), r = b && C.rows.find(x => x.date === b.dataset.date); if (!r) { hp.hidden = true; return; } hp.innerHTML = hoverHtml(r); placePop(hp, b.getBoundingClientRect()); };
+  const cal = $('#cal'), hp = $('#hoverPop'), show = e => { const b = e.target.closest?.('.day.has'), r = b && C.all.find(x => x.date === b.dataset.date); if (!r) { hp.hidden = true; return; } hp.innerHTML = hoverHtml(r); placePop(hp, b.getBoundingClientRect()); };
   cal.addEventListener('pointerover', show); cal.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) show(e); }); cal.addEventListener('pointerleave', () => { hp.hidden = true; }); cal.addEventListener('focusout', () => { hp.hidden = true; }); cal.addEventListener('click', () => { hp.hidden = true; });
 }
 /* 分頁列、手機底部列：看到哪一區就亮哪一顆 */
@@ -2020,7 +2061,7 @@ const nav = new IntersectionObserver(es => { for (const x of es) seen[x.isInters
 [$('#quick'), $('#kpi'), $('#sec-chart'), $('#sec-cal'), $('#sec-bench'), $('#sec-health'), $('#sec-stats'), $('#sec-log'), $('#sec-data')].forEach(x => nav.observe(x));
 
 isMobile.addEventListener('change', () => render());
-addEventListener('storage', e => { if (e.key !== KEY) return; const d = readStore(); if (d && d.rev !== state.rev) { state = d; if (!eD.open) render(); else { C = compute(state); render.stale = true; paintEntry(); } } });
+addEventListener('storage', e => { if (e.key !== KEY) return; const d = readStore(); if (d && d.rev !== state.rev) { state = d; if (!eD.open) render(); else { today = dayOf(); C = compute(state); render.stale = true; paintEntry(); } } });
 addEventListener('pageshow', e => { if (e.persisted) { state = (storeOk && readStore()) || state; render(); } });
 eD.addEventListener('close', () => { if (render.stale) { render.stale = false; render(); } });
 setInterval(tick, 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(true); loadMkt(); } });
