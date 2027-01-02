@@ -2,7 +2,7 @@
 // 有網路時拿最新版，沒網路時用上次存的版本。
 // 同一個網域底下還有別本日記，快取名稱一律 zhaoxu-futures-diary-2027- 開頭，清舊快取時也只清自己的
 const PREFIX = 'zhaoxu-futures-diary-2027-';
-const CACHE = PREFIX + 'v13';
+const CACHE = PREFIX + 'v14';
 const LIBS = PREFIX + 'libs2';   // 字型、圖表等外部程式庫另外放，換版時不用重抓
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/favicon-64.png', './icons/icon-192.png', './icons/icon-512.png'];
 const LIB_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
