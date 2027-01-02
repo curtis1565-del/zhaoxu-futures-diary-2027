@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF5E5">
+<meta name="theme-color" content="#FFF4E0">
 <meta name="description" content="昭旭期貨日記 2027 年版：每天盤後填入期貨帳戶淨值或損益，自動算出績效、勝率與回撤。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -59,26 +59,27 @@ try {
 
   /* 奶油橘（亮色，預設）：奶油白的底、柔橘的主色、深咖啡的字。--c 是每一區的主色 */
   color-scheme: light;
-  --pk: #ab3460; --vi: #734caa; --bl: #255ea7; --cy: #026c78; --mi: #536a00; --or: #915400;      /* 玫瑰、紫藤、湖藍、青、橄欖、琥珀：在奶油底上看得清楚的深淺 */
-  --fabg: #e68e3d; --bg: #fae8d1; --page: radial-gradient(76rem 34rem at 50% -14rem, #ffce8e, transparent 72%), linear-gradient(180deg, #fde3bf 0%, #f9ebd9 42%, #fbe7ce 100%);
-  --card: #fff8ec; --card-solid: #fff8ec; --inset: #fff2e0; --inset-2: #ffe0ba;
-  --line: #e9d1b2; --line-2: #e2b682;
-  --ink: #2e1606; --ink-2: #533520; --muted: #6f5038;
-  --red: #bc1a36; --green: #037146; --flat: #745944;
-  --gold: #ae4100; --gold-a: #cf6b06; --gold-b: #ae4100; --gold-ink: #3f1800; --edge: #d27003;
-  --cyan: #255ea7; --violet: #ab3460; --orange: #9f4301;
-  --mine: #c66305; --mine-w: #fff1e0; --mine2: #a94056; --mine2-w: #fff0f0; --bench: #2f7fd0; --hg1: #ae4100; --hg2: #255ea7; --hg3: #ab3460;      /* 和大盤比：合計奶油橘、回撤莓紅、大盤固定藍；已檢查色弱也分得出來 */
-  --foil: linear-gradient(95deg, #c76406, #f2b275 28%, #e27f21 52%, #f1c899 74%, #ce6b06); --foil-t: linear-gradient(180deg, #db7003 4%, #ba4d02 54%, #8e3200 98%);
-  --shadow: 0 14px 30px -18px rgba(178, 96, 30, .42), 0 2px 6px -3px rgba(178, 96, 30, .16);
-  --shadow-up: 0 0 0 1px rgba(226, 128, 44, .26), 0 22px 38px -20px rgba(178, 96, 30, .5);
+  --pk: #c01b54; --vi: #703dc6; --bl: #0a5fc6; --cy: #006f79; --mi: #467200; --or: #a45a00;      /* 玫瑰、紫藤、湖藍、青、橄欖、琥珀：在奶油底上看得清楚的深淺 */
+  --fabg: #f57c14; --bg: #ffbd6e; --page: radial-gradient(70rem 30rem at 50% -10rem, #ffa83c, transparent 72%), linear-gradient(180deg, #ffb661 0%, #ffc178 46%, #ffb35c 100%);
+  --card: #fffaf1; --card-solid: #fffaf1; --inset: #fff2de; --inset-2: #ffdcae;
+  --line: #f0cfa3; --line-2: #e6a25a;
+  --ink: #2a1103; --ink-2: #4d2910; --muted: #694227;
+  --red: #d0121f; --green: #00764a; --flat: #75532f;
+  --gold: #bd4600; --gold-a: #e8690a; --gold-b: #bd4600; --gold-ink: #2b0f00; --edge: #e26a06;
+  --cyan: #0a5fc6; --violet: #c01b54; --orange: #a83f00;
+  --mine: #e8640a; --mine-w: #ffeed8; --mine2: #c42350; --mine2-w: #ffecee; --bench: #1c6fd8; --hg1: #bd4600; --hg2: #0a5fc6; --hg3: #c01b54;      /* 和大盤比：合計奶油橘、回撤莓紅、大盤固定藍；已檢查色弱也分得出來 */
+  --foil: linear-gradient(95deg, #e0670a, #ffb765 28%, #f27e17 52%, #ffcd8f 74%, #e36c0a); --foil-t: linear-gradient(180deg, #e2640a 4%, #c04a00 54%, #962f00 98%);
+  --shadow: 0 16px 30px -18px rgba(150, 62, 0, .62), 0 2px 5px -2px rgba(150, 62, 0, .26);
+  --shadow-up: 0 0 0 1px rgba(226, 106, 6, .4), 0 24px 40px -20px rgba(150, 62, 0, .68);
   --glow: 0; --tag-mix: black 46%; --bark: 40%; --rimk: 24%; --cg: 8%; --cs: 26%;
-  --hdr: #fff5e5;
-  --sel: linear-gradient(180deg, #fad6ad, #fec083); --sel-ink: #6b2900;
-  --wash: #ffe0bc; --wash-2: #fff5e7;
-  --btn: var(--brush), linear-gradient(178deg, #f3cda5, #f4ac6e 46%, #ec8e40); --btn-sh: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(176, 84, 16, .35), 0 10px 18px -10px rgba(206, 104, 24, .75);
+  --hdr: #fff7ea; --tcol: #FFF4E0;      /* 手機狀態列的顏色 */
+  --soft: 90%; --ln1: #e06f0a; --ln2: #d85c04; --ln3: #ae3a00; --gridc: rgba(190,96,24,.24); --cross: rgba(90,46,16,.6); --tipsh: rgba(150,62,0,.55); --area: .18; --area2: .42;      /* 圖表：線的漸層（左、中、右）、格線、十字線、線下面的色塊 */
+  --sel: linear-gradient(180deg, #ffa845, #f98721); --sel-ink: #2b0f00;
+  --wash: #ffdcae; --wash-2: #fff4e2;
+  --btn: var(--brush), linear-gradient(178deg, #ffa03c, #f87a14 46%, #e85f03); --btn-sh: inset 0 1px 0 rgba(255, 244, 214, .9), inset 0 -1px 0 rgba(150, 52, 0, .5), 0 10px 18px -10px rgba(196, 78, 0, .9);
   --ray: transparent; --ban: linear-gradient(160deg, #ffd29a, #fce5c6 46%, #ffdbb2);
-  --ttl: #ae4100; --en: #88522a; --ttl-g: var(--foil-t);
-  --veil: rgba(176, 104, 44, .30);
+  --ttl: #bd4600; --en: #5a2503; --ttl-g: var(--foil-t);
+  --veil: rgba(84, 28, 0, .46);
   --r: 28px;
 }
 :root[data-theme="dark"] {
@@ -98,7 +99,8 @@ try {
   --shadow: 0 18px 40px -22px rgba(0, 0, 0, 1);
   --shadow-up: 0 0 0 1px rgba(227, 196, 134, .22), 0 26px 46px -24px rgba(0, 0, 0, 1);
   --glow: 0; --tag-mix: white 34%; --bark: 90%; --rimk: 40%; --cg: 8%; --cs: 14%;
-  --hdr: #131215;
+  --hdr: #131215; --tcol: #131115;
+  --soft: 100%; --ln1: #a8824a; --ln2: #e3c486; --ln3: #f8ebc9; --gridc: rgba(227,196,134,.1); --cross: rgba(255,255,255,.4); --tipsh: #000; --area: .2; --area2: .42;
   --sel: linear-gradient(180deg, rgba(227, 196, 134, .27), rgba(199, 159, 86, .13)); --sel-ink: #f8ebc9;
   --wash: rgba(240, 207, 122, .13); --wash-2: rgba(240, 207, 122, .04);
   --btn: var(--brush), linear-gradient(178deg, #f8ebc9, #e3c486 44%, #c79f56); --btn-sh: inset 0 1px 0 rgba(255, 252, 240, .8), inset 0 -1px 0 rgba(90, 62, 16, .45), 0 10px 18px -10px rgba(0, 0, 0, .95);
@@ -108,7 +110,7 @@ try {
 }
 :root { --profit: var(--red); --loss: var(--green); }
 :root[data-scheme="us"] { --profit: var(--green); --loss: var(--red); }
-:root { --pf: color-mix(in srgb, var(--profit) 74%, #fff); --lf: color-mix(in srgb, var(--loss) 74%, #fff); } :root[data-theme="dark"] { --pf: var(--profit); --lf: var(--loss); }      /* 色塊用的賺賠色：亮色版淡一階 */
+:root { --pf: color-mix(in srgb, var(--profit) var(--soft), #fff); --lf: color-mix(in srgb, var(--loss) var(--soft), #fff); }      /* 色塊用的賺賠色 */
 
 /* ============================================================
    2. 底
@@ -696,12 +698,12 @@ textarea.inp { padding: 11px 14px; min-height: 104px; resize: vertical; line-hei
   --rose2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 -200 400 400'%3E%3Cg fill='none' stroke='%23dc7707' stroke-width='0.5' stroke-opacity='0.34'%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(0)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(10)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(20)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(30)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(40)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(50)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(60)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(70)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(80)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(90)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(100)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(110)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(120)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(130)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(140)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(150)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(160)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(170)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(180)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(190)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(200)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(210)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(220)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(230)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(240)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(250)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(260)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(270)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(280)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(290)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(300)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(310)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(320)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(330)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(340)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(350)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(0)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(15)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(30)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(45)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(60)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(75)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(90)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(105)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(120)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(135)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(150)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(165)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(180)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(195)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(210)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(225)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(240)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(255)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(270)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(285)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(300)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(315)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(330)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(345)'/%3E%3C/g%3E%3C/svg%3E");
   --waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48' viewBox='0 0 240 48'%3E%3Cg fill='none' stroke='%23dc7707' stroke-width='.5' stroke-opacity='0.4'%3E%3Cpath d='M0 24.0q30 30.0 60 0t60 0 60 0 60 0'/%3E%3Cpath d='M0 26.5q30 29.0 60 0t60 0 60 0 60 0'/%3E%3Cpath d='M0 28.3q30 26.0 60 0t60 0 60 0 60 0'/%3E%3Cpath d='M0 29.0q30 21.2 60 0t60 0 60 0 60 0'/%3E%3Cpath d='M0 28.3q30 15.0 60 0t60 0 60 0 60 0'/%3E%3Cpath d='M0 26.5q30 7.8 60 0t60 0 60 0 60 0'/%3E%3Cpath d='M0 24.0q30 0.0 60 0t60 0 60 0 60 0'/%3E%3Cpath d='M0 21.5q30 -7.8 60 0t60 0 60 0 60 0'/%3E%3Cpath d='M0 19.7q30 -15.0 60 0t60 0 60 0 60 0'/%3E%3Cpath d='M0 19.0q30 -21.2 60 0t60 0 60 0 60 0'/%3E%3Cpath d='M0 19.7q30 -26.0 60 0t60 0 60 0 60 0'/%3E%3Cpath d='M0 21.5q30 -29.0 60 0t60 0 60 0 60 0'/%3E%3Cpath d='M0 24.0q30 -30.0 60 0t60 0 60 0 60 0'/%3E%3C/g%3E%3C/svg%3E");
   --f-round: var(--f-sans); --f-title: 'Noto Serif TC', 'Songti TC', 'Noto Serif CJK TC', 'PMingLiU', serif;
-  --hair-2: linear-gradient(165deg, rgba(240, 150, 70, .95), rgba(232, 140, 62, .5) 24%, rgba(232, 140, 62, .3) 62%, rgba(232, 130, 48, .72));
-  --g: 210 111 6; --g2: 216 121 29; --g3: 228 133 39; --hi: 255 255 255; --hm: 8; --bb: 176 84 16; --td: 255 255 255; --sd: rgba(178, 96, 30, .46); --sp: 255 245 229;
-  --sa: #fefaee; --sb: #fff3e0; --sha: #fce6c8; --shb: #ffdaae; --h1: #ffdcb2; --h2: #fae8d1; --h3: #f7eee2;
-  --well: linear-gradient(180deg, #fff1de, #fefaee); --well-c: #fee1bd; --well-s: inset 0 1.5px 4px rgba(190, 104, 34, .18);
-  --su: radial-gradient(circle at 50% 32%, #f7eede, #ffd49b 54%, #ffa141); --ring: linear-gradient(160deg, #f1c593, #e48427 40%, #b85b00 62%, #f2b87e);
-  --gl: #e27f21; --gl2: #cf6b06; --gt: #863101; --t1: 84%; --t2: 100%; --tm: #200b02; --pa: 13%; --pb: 9%; --shn: .6; --sbar: #da9a5b; --cal: invert(43%) sepia(86%) saturate(900%) hue-rotate(349deg) brightness(.76); --arr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23bd5c02' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+  --hair-2: linear-gradient(165deg, #f58a22, rgba(240, 130, 36, .62) 24%, rgba(236, 122, 28, .42) 62%, #ec7412);
+  --g: 226 106 6; --g2: 232 116 14; --g3: 240 136 30; --hi: 255 255 255; --hm: 8; --bb: 168 66 0; --td: 255 255 255; --sd: rgba(150, 62, 0, .5); --sp: 255 244 224;
+  --sa: #fffdf8; --sb: #fff6e7; --sha: #ffe2b8; --shb: #ffd096; --h1: #ffdcb2; --h2: #fae8d1; --h3: #f7eee2;
+  --well: linear-gradient(180deg, #fff3e0, #fffdf8); --well-c: #ffe9cd; --well-s: inset 0 1.5px 4px rgba(176, 80, 10, .2);
+  --su: radial-gradient(circle at 50% 32%, #fff6e2, #ffd18c 54%, #ff9a2e); --ring: linear-gradient(160deg, #fff3da, #ffc77c 40%, #c65200 62%, #ffd9a2);
+  --gl: #ee7a12; --gl2: #e26a06; --gt: #8a3000; --t1: 84%; --t2: 100%; --tm: #200b02; --pa: 13%; --pb: 9%; --shn: .6; --sbar: #d9782a; --cal: invert(43%) sepia(86%) saturate(900%) hue-rotate(349deg) brightness(.76); --arr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23bd5c02' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
 }
 /* 小動物那區維持圓圓的字 */
 [data-theme] :is(.pets, .team) { --f-round: 'Huninn', 'jf-openhuninn-2.0', 'Yuanti TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif; }
@@ -764,13 +766,13 @@ textarea.inp { padding: 11px 14px; min-height: 104px; resize: vertical; line-hei
 [data-theme] .tabs a:nth-child(1) { --gi: var(--gold); } [data-theme] .tabs a:nth-child(2) { --gi: var(--vi); } [data-theme] .tabs a:nth-child(3) { --gi: var(--bl); } [data-theme] .tabs a:nth-child(4) { --gi: var(--cy); } [data-theme] .tabs a:nth-child(5) { --gi: var(--mi); } [data-theme] .tabs a:nth-child(6) { --gi: var(--or); } [data-theme] .tabs .ic { color: var(--gi); }
 [data-theme] .dock [data-nav="top"] { --gi: var(--gold); } [data-theme] .dock [data-nav="sec-chart"] { --gi: var(--vi); } [data-theme] .dock [data-nav="sec-cal"] { --gi: var(--bl); } [data-theme] .dock [data-nav="sec-log"] { --gi: var(--mi); } [data-theme] .dock .e .ic, [data-theme] .dock a[aria-current="true"] .e .ic { color: var(--gi); }
 /* 商品標籤：一種商品一個顏色，到哪裡都一樣 */
-:root { --p1: #ae4100; --p2: #255ea7; --p3: #026c78; --p4: #734caa; --p5: #915400; --p6: #645344; } :root[data-theme="dark"] { --p1: #e3c486; --p2: #93b8ef; --p3: #82cfc8; --p4: #c4a8f0; --p5: #eeb266; --p6: #ccd3de; } [data-theme] .tag.prod { color: color-mix(in srgb, var(--tc) 84%, var(--tm)); background: color-mix(in srgb, var(--tc) 12%, transparent); border-color: color-mix(in srgb, var(--tc) 40%, transparent); }
+:root { --p1: #bd4600; --p2: #0a5fc6; --p3: #006f79; --p4: #703dc6; --p5: #a45a00; --p6: #5f4631; } :root[data-theme="dark"] { --p1: #e3c486; --p2: #93b8ef; --p3: #82cfc8; --p4: #c4a8f0; --p5: #eeb266; --p6: #ccd3de; } [data-theme] .tag.prod { color: color-mix(in srgb, var(--tc) 84%, var(--tm)); background: color-mix(in srgb, var(--tc) 12%, transparent); border-color: color-mix(in srgb, var(--tc) 40%, transparent); }
 @supports (color: oklch(from red l c h)) { [data-theme="light"] :is(.tag.prod, .tag[style*="--gold"]) { background: oklch(from var(--tc) .921 .051 h); border-color: oklch(from var(--tc) .8 .075 h); } [data-theme="light"] .note { background: oklch(from var(--c, var(--orange)) .936 .045 h); border-color: oklch(from var(--c, var(--orange)) .82 .085 h); } }
 /* 交易紀律：四句四種顏色 */
 [data-theme] .rules .r-mark { --q: var(--bl); } [data-theme] .rules .r-time { --q: var(--cy); } [data-theme] .rules .r-month { --q: var(--or); } [data-theme] .rules .r-let { --q: var(--pk); } [data-theme] .rules li { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--q) 30%, transparent) !important; background: radial-gradient(22rem 9rem at 100% 0, var(--tint-c), transparent 74%), linear-gradient(180deg, var(--sa), var(--sb)) !important; } [data-theme] .rules .r-mark { border-left-color: var(--q); } [data-theme] .r-time .ic { color: var(--q); }
 
 /* ---------- 收邊：檢查時挑出來的小地方 ---------- */
-:root { --night: #3f74c9; --ctk: 56%; } :root[data-theme="dark"] { --night: #93b8ef; --ctk: 70%; } [data-theme] .kpi .c-pnl { --fill: radial-gradient(18rem 11rem at 100% 0, var(--tint-c), transparent 74%), linear-gradient(180deg, var(--sa), var(--sb)); }
+:root { --night: #1f6ad6; --ctk: 56%; } :root[data-theme="dark"] { --night: #93b8ef; --ctk: 70%; } [data-theme] .kpi .c-pnl { --fill: radial-gradient(18rem 11rem at 100% 0, var(--tint-c), transparent 74%), linear-gradient(180deg, var(--sa), var(--sb)); }
 :root[data-theme] { scrollbar-color: var(--sbar) var(--bg); }
 [data-theme] .bar[style*="--c"] { border-left: 3px solid var(--c); background: radial-gradient(24rem 8rem at 0 50%, var(--tint-c), transparent 78%), linear-gradient(180deg, var(--sa), var(--sb)); } [data-theme] .toast button { color: #5c2e00; text-decoration: underline; text-underline-offset: 3px; }
 [data-theme] :is(.card-h, .dh) h2 .num { font-family: var(--f-title); letter-spacing: .03em; } [data-theme] .sec h3 { font-family: var(--f-title); font-weight: 700; letter-spacing: .05em; }
@@ -814,8 +816,249 @@ textarea.inp { padding: 11px 14px; min-height: 104px; resize: vertical; line-hei
 @media (max-width: 380px) { .quick .card-h { gap: 8px 6px; } } @media (max-width: 359px) { .quick .amt-box input.long { font-size: 21px; } .quick .amt-box:has(.sign:not([hidden])) input:not(:placeholder-shown, .long) { font-size: 24px; padding-left: 12px; } .quick .amt-box:has(.sign:not([hidden]) ~ input:not(:placeholder-shown)) .sign { width: 66px; } #q::placeholder { letter-spacing: -.03em; } }
 [data-theme] input[type="search"]:placeholder-shown::-webkit-search-cancel-button { display: none; } .dh + .amt-box, .dh + [hidden] + .amt-box { margin-top: 16px; }
 @media (min-width: 821px) and (max-width: 1000px) { .bcard .info { margin-left: auto; } .bcard .vs-tag { order: 2; width: 100%; } .bcard .card-h { gap: 8px 10px; } }
-@media print { canvas { opacity: .999; }      /* 圖表自己一層，才不會把卡片底色擦成白的 */ :root[data-theme] { --grain: none; --brush: none; --rose: none; --rose2: none; --waves: none; } *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; filter: none !important; box-shadow: none !important; } .ambient, .dock, .tabs, .toast, .quick, .hdr-tools { display: none !important; } :is(.brand h1, .card-h h2, .rules h2, .hero-v b) { background: none !important; color: var(--c, var(--gold)) !important; } :is(.brand h1, .card-h h2, .card-h h2 > span:not(.emo), .card-h h2 small, .rules h2, .hero-v b) { -webkit-text-fill-color: currentColor !important; } .fz { background: none !important; -webkit-text-fill-color: var(--a) !important; } .kpi .card, .ht, .row, .pets button, .rules li { break-inside: avoid; } }
-@media (forced-colors: active) { :root[data-theme] { --grain: none; --brush: none; --rose: none; --rose2: none; --waves: none; } .tabs, .dock, .toast, .modal > .box, .drawer > form { background: Canvas !important; } .hero-v b { color: CanvasText !important; background: none !important; } .fz, .brand h1, .card-h h2, .rules h2, .dh h2, #askTitle { -webkit-text-fill-color: currentColor !important; background: none !important; } .day.has, .rank .axis i, .runs i, .split i { forced-color-adjust: none; } :root[data-theme] { color-scheme: light dark; } [aria-pressed="true"]:not(:focus-visible), [aria-current="true"]:not(:focus-visible) { outline: 2px solid Highlight; outline-offset: -4px; } .btn.gold, .toast, .dock .fab span { border: 1px solid ButtonText; } input[type="date"]::-webkit-calendar-picker-indicator { filter: none !important; } }
+/*LAY*/
+/* ============================================================
+   版面：1/1 晚上量過各種寬度之後的調整（手機 360～430、平板 768～1180、電腦 1280～1920）
+   ============================================================ */
+/* ---------- 每一種寬度都一樣的 ---------- */
+.ht .d { text-wrap: pretty; } .ht .d .pz { display: inline-block; }      /* 小字在逗號換行，不留一個字在最後 */
+.quick { --ck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.quick:has(#qDone:not([hidden]) [data-act="edit"]) #qTitle .emo .ic { display: none !important; } .quick:has(#qDone:not([hidden]) [data-act="edit"]) #qTitle .emo::before { content: ''; width: 22px; height: 22px; background: currentColor; -webkit-mask: var(--ck); mask: var(--ck); }      /* 記好了：鉛筆換成打勾 */
+#setDlg .dh { position: sticky; top: -24px; z-index: 2; margin: -24px -26px 18px !important; padding: 20px 26px 12px; background: var(--card-solid); border-bottom: 1px solid var(--line); }      /* 設定往下捲，標題和 ✕ 留著 */
+@container (min-width: 425px) { .day .a { font-size: 13.5px; } .cal .dow { font-size: 14px; } .day .d { font-size: 13px; } }
+
+/* ---------- 電腦 ---------- */
+@media (min-width: 821px) { .topsay { padding: 9px 30px 11px; margin-bottom: 12px; } .hdr-in { padding: 18px 30px 20px; gap: 8px 26px; } .tabs { margin: 14px 0; padding: 6px; } .tabs a { min-height: 46px; } }
+@media (min-width: 1241px) {
+  .bubble { top: 10px; } .hdr-tools { gap: 8px; } .hdr-tools > * { min-height: 44px; } .motto { min-height: 54px; padding: 3px 18px; } .brand h1 { line-height: 1.12; }
+  /* 記一筆：入金鈕放到標題那一行，少一整排空白 */
+  .quick { display: grid; grid-template-columns: auto minmax(260px, 1.1fr) minmax(200px, 1fr) auto; align-items: center; gap: 0 18px; padding: 16px 24px 18px; } .quick > * { grid-column: 1 / -1; }
+  .quick > .card-h { display: contents; } .quick h2 { grid-column: 1; grid-row: 1; margin-bottom: 12px; justify-self: start; } .quick .q-date { grid-column: 4; grid-row: 1; justify-self: end; margin-bottom: 12px; }
+  #qForm:not([hidden]) { display: contents; } #qForm > * { grid-row: 2; } #qForm > .q-flow { grid-row: 1; grid-column: 2 / 4; margin-bottom: 12px; }
+  /* 圖和月曆：月曆寬一點，標題和月份鈕同一行 */
+  .g-main { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); } .cal-nav { gap: 4px; } .cal-nav b { min-width: 76px; font-size: 17px; } .cal-nav #calToday { padding: 0 12px; } .cal-card .card-h { gap: 10px 8px; }
+  .tbl th, .tbl td { padding-inline: 9px; } .tbl .op { padding: 0 6px; }
+}
+@media (min-width: 1241px) and (max-width: 1365px) { .motto { font-size: 24px; padding-inline: 15px; } #mottoBox { gap: 10px; } .hdr-in { column-gap: 22px; } .cal-card .card-h h2 { font-size: 25px; gap: 9px; } .cal-nav #calToday { padding: 0 10px; } }
+@media (min-width: 1400px) { .tbl .nt { max-width: none; width: 30%; } }
+@media (min-width: 1500px) { .foot { column-gap: 16px; } .foot .btn.sm { padding: 0 13px; } }
+@media (min-width: 1700px) { .wrap { max-width: 1660px; } }
+@media (min-width: 981px) { #sec-stats > .card:first-child { display: flex; flex-direction: column; } .rank:has(button:nth-of-type(3)) { flex: 1; align-content: space-between; } }
+/* 交易紀律：兩排、一寬一窄，不留整片空白 */
+@media (min-width: 641px) {
+  .rules ul { gap: 12px; } .rules li { min-height: 84px; padding: 12px 22px; } .rules .r-mark, .rules .r-let { grid-column: 1 / -1; } .rules .r-time, .rules .r-month { grid-column: span 6; }
+  .rules .r-time { grid-auto-flow: column; justify-content: center; align-items: center; column-gap: 12px; } .rules .lead { margin: 12px 0 14px; } .rules { padding-bottom: 20px; } .rules .r-let { gap: 18px; font-size: 27px; } .r-let svg { width: 76px; height: 76px; }
+}
+@media (min-width: 981px) { .rules li { min-height: 92px; } .rules .r-mark, .rules .r-let { grid-column: span 7; } .rules .r-time, .rules .r-month { grid-column: span 5; } }
+
+/* ---------- 平板（橫的 981～1240） ---------- */
+@media (min-width: 981px) and (max-width: 1240px) {
+  .kpi { grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; } .kpi .hero { grid-column: auto; padding: 22px 22px 0; } .hero .spark { margin-inline: -22px; }
+  [data-theme] .kpi .hero { --fill: var(--rose) right -150px top -150px / 360px no-repeat, radial-gradient(26rem 18rem at 92% 0, rgb(var(--g) / .15), transparent 70%), linear-gradient(160deg, var(--h1), var(--h2) 48%, var(--h3)); } .kpi .card:not(.hero) { padding: 18px; } .k-lab { font-size: 17px; gap: 7px; } .hero-m { gap: 12px 18px; } .hero-m dd { font-size: 18px; } .donut { width: 78px; height: 78px; } .donut b { font-size: 16px; } .donutrow { gap: 12px; } .split-l { font-size: 13px; }
+}
+@media (min-width: 1141px) and (max-width: 1240px) { .g-main { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .cal-card .card-h { gap: 10px 6px; } .cal-card .card-h h2 { font-size: 25px; gap: 9px; } .cal-nav { gap: 4px; } .cal-nav b { min-width: 76px; } .cal-nav #calToday { padding: 0 11px; } .cal { grid-auto-rows: minmax(60px, 1fr); } #ranges button { padding: 0 11px; font-size: 15.5px; } }
+@media (min-width: 821px) and (max-width: 1140px) {
+  .hdr-in { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "sun name" "sun stat" "motto motto" "tools tools"; gap: 8px 22px; } .sun { --d: 112px; } .stat-line { align-self: start; }
+  #mottoBox { margin-top: 6px; } .motto { font-size: clamp(21px, 2.55vw, 27px); flex: 1 1 auto; justify-content: center; padding-inline: 14px; } .hdr-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 4px; } .hdr-tools > * { padding-inline: 8px; }
+}
+/* ---------- 平板（直的 641～980） ---------- */
+@media (min-width: 641px) and (max-width: 980px) {
+  .kpi .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: repeat(5, auto) minmax(18px, 1fr); min-height: 0; } .hero > * { grid-column: 1; } .hero > .k-top { grid-column: 1 / -1; } .hero > .spark { grid-column: 2; grid-row: 2 / 7; margin: 0 -18px 0 20px; min-height: 120px; }
+  .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .row { display: flex; flex-direction: column; } .row .row-o { margin-top: auto; } .row .tags { margin-bottom: 8px; }
+  .g-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pets-card { order: 3; grid-column: 1 / -1; } .team h3 + button:nth-last-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 821px) and (max-width: 980px) { .hero > .spark { margin-right: -30px; } .vs { gap: 6px; } .vs > div { padding-inline: 9px; } .vs .m { font-size: 13px; letter-spacing: -.02em; } }
+@media (min-width: 641px) and (max-width: 820px) {
+  .hdr-in { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "sun name tools" "sun stat stat" "motto motto motto"; gap: 6px 16px; padding: 16px 18px 20px; } .sun { --d: 96px; } .hdr-tools { grid-area: tools; place-self: start end; } .stat-line { gap: 6px 8px; } .stat-line .clock { flex: none; min-height: 0; margin-right: 4px; }
+  #mottoBox { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; } .motto, .motto2 { grid-area: auto; width: auto; flex: 1 1 auto; font-size: clamp(19px, 2.9vw, 24px); padding-inline: 10px; }
+  .quick .q-form:not(.q-cap) { grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; } .q-flow { order: 1; } .q-date small { display: inline; } .g-bench { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rng { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #ranges { width: auto; } .card-h #ranges button { padding: 0 12px; } #resSeg { width: auto; } #resSeg button { padding: 0 16px; } .hg:first-child .hg-t, .hg:last-child .hg-t { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hg:last-child .ht:last-child { grid-column: auto; } .filters .search { flex-basis: 0; flex-grow: 3; }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 820px) {
+  .chartbox:has(#chartBlank:not([hidden])) { height: 190px; }      /* 還沒有紀錄：不用留 440 的空白 */
+  .chip, .db .seg button { min-height: 44px; } #setDlg .dh { top: -22px; margin: -22px -18px 16px !important; padding: 16px 18px 12px; }
+}
+@media (max-width: 640px) {
+  .topsay { margin-bottom: 7px; } .hdr-in { margin-bottom: 11px; padding-top: 10px; padding-bottom: 13px; }
+  /* 範例：一條細細的放最上面，第一眼就知道這不是真的紀錄 */
+  main:is(.sam-top, .q-top) { display: flex; flex-direction: column; } main:is(.sam-top, .q-top) > * { min-width: 0; } main.sam-top > #bars { order: -1; margin: 0 0 11px; } main.q-top:not(.sam-top) > #quick { order: -1; } main.q-top:not(.sam-top) > #barsTop { display: flow-root; margin: 14px 0 0; } .bar:not(.sam):has(.btn + .btn) .btn { flex: 1 1 0; width: auto; min-width: 0; padding-inline: 10px; } .bar.sam { padding: 7px 8px 7px 14px; gap: 8px; flex-wrap: nowrap; border-radius: 16px; } .bar.sam .xm { display: none; } .bar.sam p { flex: 1 1 auto; font-size: 15px; line-height: 1.35; } .bar.sam .btn { flex: none; width: auto; min-height: 44px; padding: 0 15px; font-size: 15px; }
+  /* 記一筆：存起來整排寬、緊跟在金額後面；入金和標籤兩顆並排在下面 */
+  .quick { padding-top: 14px; } .quick .card-h { margin-bottom: 10px; } .q-form:not(.q-cap) { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 10px; } .q-form:not(.q-cap) > * { grid-column: 1 / -1; } .q-form:not(.q-cap) > .q-btns { display: contents; } #qSave { grid-column: 1 / -1; order: 1; }
+  .q-form:not(.q-cap) > .q-flow { grid-column: 1; order: 2; } .q-form .btn[data-act="qMore"] { order: 3; min-height: 46px; padding: 0 6px; font-size: 15.5px; } .q-fadd { width: 100%; justify-content: center; min-height: 46px; padding: 0 6px; gap: 5px; font-size: 14.5px; white-space: nowrap; }
+  .q-form:not(.q-cap) > .q-flow:has(#qFlowBox:not([hidden])) { grid-column: 1 / -1; order: 0; } .q-form:has(#qFlowBox:not([hidden])) .btn[data-act="qMore"] { grid-column: 1 / -1; }
+  .q-tips .note .btn { display: flex; width: fit-content; margin: 8px 0 2px; }
+  /* 設定初始資金：題目、金額、完成放在一起，說明移到下面，鍵盤才不會蓋住 */
+  #capForm { display: flex; flex-direction: column; } .cap-help:not([hidden]) { display: contents; } .cap-help p { margin: 10px 0 12px; font-size: 17px; line-height: 1.5; color: var(--ink); } #capForm .mf { margin-top: 12px; } #capHelp ul { order: 9; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+  .toast { font-size: 15px; padding: 12px 16px; word-break: keep-all; overflow-wrap: anywhere; } .toast > span:only-child { flex: 1; text-align: center; }
+  /* 月曆：數字放大到 13px、置中；月份鈕左右拉開 */
+  .cal:not(.wk) { grid-template-columns: repeat(5, minmax(0, 1fr)) repeat(2, minmax(0, .56fr)); gap: 3px; } .cal .day { padding: 5px 2px 6px; } .cal .day .d { font-size: 13px; margin-left: 4px; } .cal .dow { font-size: 13px; } .cal .day .a, .cal.wk .day.has .a { text-align: center; letter-spacing: -.05em; } .cal .day .a { font-size: 13px; } .cal .day.off .a, .cal .day.add.miss .a { font-size: 12.5px; letter-spacing: 0; } .cal.wk .day.has .a { font-size: 11.5px; letter-spacing: -.075em; }
+  .cal-nav { width: 100%; } #calToday { order: 9; margin-left: auto; } .cal-nav .btn { min-height: 44px; } .cal-nav .btn.sq { width: 44px; min-width: 44px; }
+  .c-pnl .nw, .c-run .nw { display: block; } .cm { display: none; }
+  .pets button { column-gap: 10px; padding-right: 12px; } .pets .meta { font-size: 13.5px; letter-spacing: -.02em; }
+  .hg .ht:last-child:nth-child(odd) { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .hg .ht:last-child:nth-child(odd) :is(.l, .e, .d) { grid-column: 1; } .hg .ht:last-child:nth-child(odd) .v { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; --f: 34px; } .ht .e { letter-spacing: -.01em; }
+  .h-say, .hint, .bsrc, .row .nt, .foot p { text-wrap: pretty; }
+  .memo .ext { grid-template-columns: 1fr 1fr; gap: 8px; } .memo .ext button { flex-direction: column; align-items: flex-start; gap: 1px; padding: 9px 12px; font-size: 14px; } .memo .ext button > .num { font-size: 19px; } .memo .ext button:only-child { grid-column: 1 / -1; } .memo .by .op { margin: 0 -9px 0 auto; }
+  .rules .r-time { display: flex; align-items: center; justify-content: center; gap: 10px; letter-spacing: .1em; }
+  /* 明細：編輯、刪除收成兩個圖示，不再自己佔一排 */
+  .row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; padding-bottom: 11px; } .row > * { grid-column: 1 / -1; } .row > .tags { margin-top: 6px; } .row > .row-o { grid-column: 2; align-self: start; margin: 1px -8px -5px 0; padding: 0; border: 0; gap: 0; } .row-o .op { width: 44px; min-height: 44px; padding: 0; justify-content: center; font-size: 0; gap: 0; } .row-o .op .ic { font-size: 18px; } .row > .nt { margin-top: 5px; } .row-t::after { content: ''; position: absolute; inset: 0 0 auto; height: 62px; }
+}
+@media (min-width: 355px) and (max-width: 640px) { .row > :is(.row-t, .row-s) { grid-column: 1; } .row > .row-o { grid-row: 1 / 3; align-self: center; margin: 0 -8px 0 4px; } .row-t::after { right: 96px; } .row-t .dt { white-space: nowrap; } }
+@media (max-width: 480px) { #setDlg .row2 { grid-template-columns: 104px minmax(0, 1fr); } #sEn { letter-spacing: -.03em; padding-inline: 10px; } }
+@media (min-width: 385px) and (max-width: 480px) { .quick .card-h:has(#qDateBox:not([hidden])):has(#qTitleT .num) { column-gap: 6px; } .quick .card-h:has(#qDateBox:not([hidden])):has(#qTitleT .num) h2 { font-size: 18px; letter-spacing: 0; gap: 7px; } }      /* 補記：標題和日期同一行 */
+@media (max-width: 374px) { .pets button { padding-right: 9px; } .pets .meta { font-size: 13px; letter-spacing: -.045em; } .cal .day .a { font-size: 12px; letter-spacing: -.06em; } .cal.wk .day.has .a { font-size: 10.5px; } }
+@media (max-width: 345px) { .cal .day .a { font-size: 11px; letter-spacing: -.08em; } .cal.wk .day.has .a { font-size: 9.5px; } }
+/* ---------- 檢查後再修的（1/1 晚上第二輪） ---------- */
+@media (max-width: 980px) { #list .row button[data-act="day"] { padding-block: 7px; margin-block: -7px; } }
+@media (max-width: 1240px) { #qForm > #qErr { grid-column: 1 / -1; order: 0; margin: -4px 2px 0; } } @media (min-width: 1241px) { #qForm > #qErr { grid-row: 3; grid-column: 1 / -1; } #qForm > .seg { justify-self: start; } }
+#quick, #qForm { scroll-margin-top: 12px; } .q-back { align-self: start; }
+.h-say { word-break: keep-all; } .rules .r-mark b { word-break: keep-all; } .ht .v i { margin-right: 5px; } @media (max-width: 374px) { .rules .lead { font-size: 19.5px; } } @media (max-width: 350px) { #qDone .q-btns { flex-wrap: wrap; } #qDone .q-btns .btn.gold:not(:nth-last-child(2)) { flex-basis: 100%; } }
+.s-back { display: flex; align-items: center; gap: 12px; margin: -2px 0 18px; } .s-back small { font-size: 15px; color: var(--ink-2); }
+@media (max-width: 640px) { [data-theme] .dock .fab { margin-top: -22px; gap: 7px; } .dock .fab span { width: 46px; height: 46px; font-size: 23px; } .btn.sm { min-height: 44px; } .bsrc button[data-act="mktRetry"] { min-height: 44px; padding-inline: 12px; margin: -10px -12px; } #qDone .q-btns .btn { padding-inline: 10px; } }
+@media (min-width: 641px) { #setDlg .row2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
+@media (min-width: 641px) and (max-width: 980px) { .g-bench .vs .v { --n: 7 !important; } }
+@media (min-width: 981px) and (max-width: 1140px) { .rules .r-mark { font-size: 21px; padding-inline: 10px; } .rules .r-mark > span { padding-inline: 0; } }
+@media (min-width: 1241px) { .hg:first-child .hg-t { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ht .l { font-size: min(16.5px, calc(100cqi / 8.1)); white-space: nowrap; } .ht .e { white-space: nowrap; letter-spacing: 0; font-size: min(12.5px, calc(100cqi / 10.8)); } }
+@media (min-width: 1381px) { .bubble { right: auto; left: 690px; } } @media (min-width: 1700px) { .tbl .nt { width: 36%; } }
+/* 平板：入金那顆跟標題同一行，不自己佔一排 */
+@media (min-width: 821px) and (max-width: 1240px) {
+  .quick { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 18px; } .quick > * { grid-column: 1 / -1; } .quick > .card-h { display: contents; } .quick h2 { grid-column: 1; grid-row: 1; margin-bottom: 14px; justify-self: start; } .quick .q-date { grid-column: 3; grid-row: 1; justify-self: end; margin-bottom: 14px; }
+  #qForm:not([hidden]) { display: contents; } #qForm > .q-flow { grid-row: 1; grid-column: 2; margin-bottom: 14px; } #qForm > .seg { grid-row: 2; grid-column: 1; } #qForm > .amt-box { grid-row: 2; grid-column: 2 / -1; } #qForm > #qErr { grid-row: 3; margin: 8px 2px 0; } #qForm > .q-out { grid-row: 4; grid-column: 1; margin-top: 12px; } #qForm > .q-btns { grid-row: 4; grid-column: 2 / -1; margin-top: 12px; }
+}
+/* 第二輪檢查：平板的填寫卡、窄手機的換行、明細篩選 */
+@media (min-width: 821px) and (max-width: 1240px) { .quick { grid-template-columns: minmax(clamp(264px, 27vw, 300px), auto) minmax(0, 1fr) auto; } #qForm > .q-out { width: 0; min-width: 100%; } #qForm > #qErr { grid-row: 4; } #qForm > .q-out, #qForm > .q-btns { grid-row: 5; } .quick > .q-tips { grid-row: 6; } }
+@media (min-width: 821px) and (max-width: 980px) { #qForm > .q-flow:has(#qFlowBox:not([hidden])) { grid-row: 3; grid-column: 1 / -1; margin: 12px 0 0; } }
+@media (min-width: 641px) { .q-back { justify-self: start; } }
+@media (min-width: 641px) and (max-width: 767px) { .filters .search { flex-basis: 100%; } }
+@media (min-width: 641px) and (max-width: 743px) { .rules .r-time { letter-spacing: 0; column-gap: 8px; padding-inline: 8px; } .g-bench .vs .m { min-height: 2.8em; } }
+@media (min-width: 641px) and (max-width: 980px) { .row .nt { margin-bottom: 8px; } }
+@media (min-width: 354px) and (max-width: 374px) { .mode button { padding-inline: 11px; } .mode small { font-size: 13.5px; } .f-l { gap: 6px; font-size: 16px; } .f-l small { font-size: 13px; } .f-l > * { white-space: nowrap; } }
+@media (max-width: 374px) { #qDone .q-btns { gap: 8px; } }
+.pop { text-wrap: balance; }
+/*/LAY*/
+/*VIV*/
+/* ============================================================
+   柑橘招牌（亮色）：杏橘的底、奶油白的卡、整塊橘的招牌和淨值卡、實心的色章。顏色的數字都在最上面那兩組變數
+   ============================================================ */
+[data-theme="light"]:has(dialog[open]) { background: color-mix(in srgb, var(--bg), rgb(84, 28, 0) 46%); }
+[data-theme="light"] .ambient::before { background: radial-gradient(closest-side, rgba(255, 168, 76, .5), rgba(255, 190, 120, .3) 52%, transparent); } [data-theme="light"] .ambient::after { background: radial-gradient(closest-side, rgba(255, 176, 104, .5), rgba(255, 206, 150, .3) 52%, transparent); }
+
+/* ---------- 招牌：整塊柑橘色，深咖啡的字，奶油色的刻紋和細框 ---------- */
+[data-theme="light"] .hdr-in { --ban: linear-gradient(168deg, #ff9a2e 0%, #f97a10 46%, #e96305 100%); --rose: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 -200 400 400'%3E%3Cg fill='none' stroke='%23fff3d6' stroke-width='.6' stroke-opacity='.42'%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(0)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(10)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(20)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(30)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(40)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(50)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(60)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(70)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(80)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(90)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(100)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(110)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(120)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(130)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(140)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(150)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(160)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(170)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(180)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(190)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(200)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(210)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(220)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(230)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(240)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(250)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(260)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(270)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(280)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(290)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(300)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(310)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(320)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(330)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(340)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(350)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(0)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(15)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(30)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(45)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(60)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(75)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(90)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(105)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(120)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(135)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(150)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(165)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(180)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(195)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(210)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(225)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(240)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(255)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(270)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(285)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(300)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(315)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(330)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(345)'/%3E%3C/g%3E%3C/svg%3E"); --rose2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 -200 400 400'%3E%3Cg fill='none' stroke='%23fff3d6' stroke-width='.6' stroke-opacity='.46'%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(0)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(10)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(20)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(30)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(40)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(50)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(60)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(70)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(80)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(90)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(100)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(110)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(120)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(130)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(140)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(150)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(160)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(170)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(180)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(190)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(200)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(210)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(220)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(230)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(240)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(250)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(260)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(270)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(280)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(290)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(300)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(310)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(320)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(330)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(340)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(350)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(0)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(15)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(30)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(45)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(60)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(75)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(90)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(105)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(120)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(135)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(150)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(165)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(180)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(195)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(210)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(225)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(240)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(255)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(270)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(285)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(300)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(315)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(330)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(345)'/%3E%3C/g%3E%3C/svg%3E"); --muted: #3f1702; --ink-2: #3a1502; box-shadow: var(--shadow), 0 0 0 1px rgba(150, 52, 0, .6), inset 0 1.5px 0 rgba(255, 240, 206, .9); outline: 1px solid rgba(255, 246, 224, .62); outline-offset: -7px; }
+[data-theme="light"] .hdr-in::after { display: none; }
+[data-theme="light"] .brand h1 { --foil-t: linear-gradient(180deg, #4a1a02, #260c00); filter: drop-shadow(0 1px 0 rgba(255, 226, 172, .75)); } [data-theme="light"] .brand-en { color: #3f1702; } [data-theme="light"] .hdr-in .clock { color: #2f1002; }
+[data-theme="light"] .edition { color: #ffe3b6; background: #3b1503; box-shadow: inset 0 0 0 1px rgba(255, 196, 120, .5); }
+[data-theme="light"] .sun { box-shadow: 0 0 0 3px #fffaf0, 0 0 0 4px rgba(150, 52, 0, .55), 0 14px 26px -12px rgba(110, 36, 0, .7); }
+[data-theme="light"] :is(.motto, .bubble) { --hair-2: linear-gradient(165deg, #fff, #ffd9a3 40%, #b84a00); } [data-theme="light"] .motto { --star: #fff3d6; box-shadow: inset 0 0 0 3px var(--sb), inset 0 0 0 4px rgba(226, 106, 6, .3), 0 10px 18px -12px rgba(110, 36, 0, .75); } [data-theme="light"] .motto::after { background: #fff3d6; } [data-theme="light"] .bubble::before { border-right-color: #fff6e7; }
+[data-theme="light"] .hdr-in :is(.pill, .scheme, .btn) { box-shadow: 0 6px 12px -8px rgba(110, 36, 0, .8); } [data-theme="light"] .hdr-in :is(.pill, .scheme) { border-color: rgba(168, 66, 0, .5); }
+[data-theme="light"] .hdr-in .btn.gold { color: #ffe9c6; text-shadow: none; background: var(--brush), linear-gradient(178deg, #5d2407, #3b1503 60%, #2b0e01); box-shadow: inset 0 1px 0 rgba(255, 200, 130, .5), 0 10px 18px -10px rgba(70, 22, 0, .9); }
+
+/* ---------- 淨值卡：第二塊柑橘招牌；紅綠的數字放在奶油色的票根上才看得清楚 ---------- */
+[data-theme="light"] .kpi .hero { --h1: #ff962a; --h2: #f7740c; --h3: #e65e00; --rose: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 -200 400 400'%3E%3Cg fill='none' stroke='%23fff3d6' stroke-width='.6' stroke-opacity='.5'%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(0)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(10)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(20)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(30)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(40)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(50)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(60)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(70)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(80)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(90)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(100)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(110)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(120)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(130)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(140)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(150)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(160)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(170)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(180)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(190)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(200)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(210)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(220)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(230)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(240)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(250)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(260)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(270)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(280)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(290)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(300)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(310)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(320)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(330)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(340)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(350)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(0)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(15)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(30)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(45)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(60)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(75)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(90)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(105)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(120)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(135)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(150)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(165)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(180)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(195)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(210)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(225)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(240)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(255)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(270)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(285)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(300)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(315)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(330)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(345)'/%3E%3C/g%3E%3C/svg%3E"); --hair-2: linear-gradient(165deg, #ffc676, #e06206 40%, #b84600); --muted: #371402; --ink-2: #371402; --ink: #2a1003; outline: 1px solid rgba(255, 246, 224, .6); outline-offset: -7px; }
+[data-theme="light"] .kpi .hero :is(.k-lab, .k-lab > .ic) { color: #371402; } [data-theme="light"] .hero .hint { font-weight: 600; } [data-theme="light"] .hero .info:hover, [data-theme="light"] .hero .info[aria-expanded="true"] { color: #2a1003; background: rgba(255, 246, 224, .55); }
+[data-theme="light"] .hero-v b { --foil-t: linear-gradient(180deg, #4a1a02, #240b00); filter: drop-shadow(0 1px 0 rgba(255, 226, 172, .75)); }
+[data-theme="light"] .hero-d > .num { padding: 2px 11px; border-radius: 99px; background: #fffaf1; font-weight: 700; box-shadow: 0 4px 8px -5px rgba(110, 36, 0, .8); } [data-theme="light"] .hero-d { gap: 6px 8px; }
+[data-theme="light"] .hero-m { --muted: #694227; --ink: #2a1103; margin-top: 14px; padding: 10px 14px 9px; border-radius: 14px; background: linear-gradient(180deg, #fffdf8, #fff3e0); box-shadow: inset 0 0 0 1px rgba(184, 70, 0, .35), 0 10px 18px -12px rgba(110, 36, 0, .8); }
+[data-theme="light"] .hero .spark { --s1: #fff3d6; --s2: #fffaf0; }
+
+/* ---------- 每一區：實心的色章、更鮮的角落色、同色的選取 ---------- */
+@supports (color: oklch(from red l c h)) {
+  [data-theme="light"][data-theme="light"] :is(.card, .bar, .box, .drawer) { --tint-c: oklch(from var(--c, var(--gold)) .895 min(.082, c * .72) h); } [data-theme="light"][data-theme="light"] .rules li { background: linear-gradient(180deg, oklch(from var(--q, var(--gold)) .965 min(.03, c * .3) h), oklch(from var(--q, var(--gold)) .915 min(.065, c * .6) h)) !important; }
+  [data-theme="light"] :is(.ht, .vs > div) { --kt: oklch(from var(--k) .945 min(.036, c * .3) h); }
+  [data-theme="light"][data-theme="light"] .note { background: oklch(from var(--c, var(--orange)) .925 .065 h); border-color: oklch(from var(--c, var(--orange)) .74 .13 h); }
+}
+[data-theme="light"][data-theme="light"] :is(#bCum, .memo, #sec-data) { --tint-c: #ffe3b0; }
+[data-theme="light"][data-theme="light"] .card:not(.hero, .quick), [data-theme="light"] .kpi .card:is(.c-win, .c-dd, .c-run, .c-pnl) { --fill: linear-gradient(180deg, var(--tint-c), transparent 7.5rem), linear-gradient(180deg, var(--sa), var(--sb)); --hair: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 46%, #f3cf9f) 5rem, color-mix(in srgb, var(--c) 34%, #f0c48a)); }
+[data-theme="light"] .emo { --e: var(--c); color: #fff; background: linear-gradient(160deg, color-mix(in srgb, var(--e) 76%, #fff), var(--e) 64%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 0 0 1px color-mix(in srgb, var(--e) 84%, #2a1003), 0 7px 12px -7px color-mix(in srgb, var(--e) 80%, transparent); } [data-theme="light"] :is(.quick, #bCum) .emo { --e: #e8600a; } [data-theme="light"] :is(.memo, #sec-data) .emo { --e: #cf7a00; }
+[data-theme="light"] .card-h h2::after, [data-theme="light"] .rules h2::after { height: 2px; }
+[data-theme="light"] .seg button[aria-pressed="true"] { color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--c, var(--gold)) 92%, #fff), var(--c, var(--gold))); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 5px 9px -6px color-mix(in srgb, var(--c, var(--gold)) 90%, transparent); }
+[data-theme="light"] :is(.quick, .drawer, .box) .seg { --well-c: #ffd49a; border-color: #eba75c; } [data-theme="light"] :is(.quick, .drawer, .box) .seg button[aria-pressed="true"] { color: #a63a00; font-weight: 700; background: linear-gradient(180deg, #fff, #fffaf0); box-shadow: inset 0 0 0 1.5px #c95a00, 0 5px 9px -6px rgba(150, 62, 0, .8); }
+[data-theme="light"] .seg { border-color: color-mix(in srgb, var(--c, var(--gold)) 26%, #f0cfa3); }
+
+/* 小動物、標籤、膠囊 */
+[data-theme="light"][data-theme="light"] .tag:not(.prod, [style*="--gold"]) { background: color-mix(in srgb, var(--tc) 24%, #fff); border-color: color-mix(in srgb, var(--tc) 62%, transparent); }
+[data-theme="light"][data-theme="light"] .note:is(:not([style*="--c"]), [style*="--gold"], [style*="--orange"]) { background: #ffdcae; border-color: #e99a48; } [data-theme="light"][data-theme="light"] .pill.call { background: #ffc885; border-color: #d9711a; }
+[data-theme="light"] .rules em:is(.lead em, .r-month em, .lead > span em:last-of-type) { color: #2b0f00; background: linear-gradient(180deg, #ffb75e, #fb8f2a); }
+
+/* 記一筆：全頁最重要的一格，框最亮、金額格純白 */
+[data-theme="light"] .quick { --hair-2: linear-gradient(180deg, #f07a12, #f5a04c); outline-color: rgba(226, 106, 6, .3); box-shadow: var(--shadow), 0 0 0 2px rgba(240, 122, 18, .5); }
+[data-theme="light"] .quick .amt-box { border: 2px solid #ee7a12; background: #fff; } [data-theme="light"] .quick .amt-box:focus-within { border-color: #d95a00; box-shadow: 0 0 0 4px rgba(238, 122, 18, .3); }
+[data-theme="light"] .sign { color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--sc) 90%, #fff), var(--sc)); box-shadow: none; } [data-theme="light"] .sign:focus-visible { outline-color: #fff; }
+/* 「清空範例」退成第二順位，橘色留給存檔和淨值 */
+[data-theme="light"] .bar .btn.gold { color: #9a3500; text-shadow: none; background: linear-gradient(180deg, #fffdf8, #ffeed6); box-shadow: inset 0 0 0 1.5px #e8761a, 0 6px 12px -9px rgba(150, 62, 0, .8); }
+/* 選取中的分頁：用它要去的那一區的顏色；總覽和備份用柑橘，圖示跟字一樣深，不要橘疊橘 */
+[data-theme="light"] :is(.tabs a[aria-current="true"] .ic, .dock a[aria-current="true"] .e .ic) { color: #5a1f00; }
+[data-theme="light"][data-theme="light"] :is(.tabs a:is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(5)), .dock a:not([data-nav="top"]))[aria-current="true"] { color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--gi) 92%, #fff), var(--gi)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 5px 10px -6px color-mix(in srgb, var(--gi) 90%, transparent); } [data-theme="light"][data-theme="light"] :is(.tabs a:is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(5)), .dock a:not([data-nav="top"]))[aria-current="true"] .ic { color: #fff; }
+/* 票根的虛線 */
+[data-theme="light"] .hero-m { gap: 8px 0; padding-inline: 0; overflow: hidden; } [data-theme="light"] .hero-m > div { flex: 1 1 auto; margin-left: -1px; padding: 0 clamp(6px, 2.3vw, 14px); white-space: nowrap; border-left: 1px dashed rgba(200, 84, 0, .55); } @media (max-width: 400px) { [data-theme="light"] .hero-m dt { font-size: clamp(13.5px, 3.75vw, 15px); } [data-theme="light"] .hero-m dd { font-size: clamp(15.5px, 4.5vw, 18px); } } @media (min-width: 981px) and (max-width: 1140px) { [data-theme="light"] .hero-m > div { padding-inline: 8px; } }      /* 一列三格（沒有出入金就兩格），窄手機也不換行；八位數才會換 */
+/* 月曆：四種深淺，賺賠多的日子整格實色、白字 */
+[data-theme="light"] .day.has { border-color: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 34%, transparent), inset 0 1px 0 rgba(255, 255, 255, .3); }
+[data-theme="light"] :is(.day.has, .scale i)[style*="--lv:16%"] { --lv: 22% !important; } [data-theme="light"] :is(.day.has, .scale i)[style*="--lv:28%"] { --lv: 46% !important; } [data-theme="light"] :is(.day.has, .scale i)[style*="--lv:44%"] { --lv: 90% !important; } [data-theme="light"] .scale i[style*="--lv:62%"] { --lv: 100% !important; background: color-mix(in srgb, var(--t) 84%, #2a0500); }
+[data-theme="light"] .day.has:not(.pre)[style*="--lv:44%"] { background: linear-gradient(150deg, color-mix(in srgb, var(--t) 92%, #fff), color-mix(in srgb, var(--t) 97%, #fff)); } [data-theme="light"] .day.has:not(.pre)[style*="--lv:62%"] { background: linear-gradient(150deg, var(--t), color-mix(in srgb, var(--t) 82%, #2a0500)); } [data-theme="light"] .day.has:not(.pre):is([style*="--lv:44%"], [style*="--lv:62%"]) :is(.d, .a) { color: #fffdf8; }
+@supports (color: oklch(from red l c h)) { [data-theme="light"] .day.has:not(.pre)[style*="--lv:16%"] { background: linear-gradient(150deg, oklch(from var(--t) .945 .04 h), oklch(from var(--t) .915 .06 h)); } [data-theme="light"] .day.has:not(.pre)[style*="--lv:28%"] { background: linear-gradient(150deg, oklch(from var(--t) .85 .095 h), oklch(from var(--t) .805 .12 h)); } [data-theme="light"] .scale i[style*="--lv:16%"]:not([style*="flat"]) { background: oklch(from var(--t) .925 .055 h); } [data-theme="light"] .scale i[style*="--lv:28%"] { background: oklch(from var(--t) .82 .115 h); } }
+[data-theme="light"] .day.today { box-shadow: 0 0 0 2px #e26a06, 0 0 0 5px rgba(238, 122, 18, .3); }
+[data-theme="light"] .rng div { background: #fffaf1; }
+/* 華麗字：同樣六種顏色，鮮一階 */
+[data-theme="light"] .fz { --shine: #f0820f; } [data-theme="light"] .z1 { --a: #cf4a00; --b: #bb3c00; --c: #9a2d00; } [data-theme="light"] .z2 { --a: #0a57bd; --b: #176bd0; --c: #0a57bd; } [data-theme="light"] .z3 { --a: #006d78; --b: #007a84; --c: #007a55; } [data-theme="light"] .z4 { --a: #b8123f; --b: #d0283c; --c: #cf3f0c; } [data-theme="light"] .z5 { --a: #db5c00; --b: #cf4f00; --c: #b93600; } [data-theme="light"] .z6 { --a: #5a34ba; --b: #7a3cc0; --c: #93308f; }
+[data-theme="light"][data-theme="light"] .ht:has(.v.pos) { --k: var(--profit); } [data-theme="light"][data-theme="light"] .hg:not(:last-child) .ht:has(.v.neg) { --k: var(--loss); }
+[data-theme="light"][data-theme="light"] .ht { border-color: color-mix(in srgb, var(--k) 40%, #f6dfc0); padding-top: 15px; background: linear-gradient(var(--k), var(--k)) top / 100% 4px no-repeat border-box, linear-gradient(180deg, var(--kt, #fff4e2), #fffdf8 62%); } [data-theme="light"][data-theme="light"] .vs > div { border-color: color-mix(in srgb, var(--k) 46%, #f6dfc0); background: linear-gradient(180deg, var(--kt, #fff4e2), #fffdf8 62%); } [data-theme="light"] .hg h3 { border-bottom: 2px solid color-mix(in srgb, var(--k) 55%, transparent); }
+[data-theme="light"] .kpi .card:not(.hero) .k-lab { color: color-mix(in srgb, var(--c) 86%, #2a1003); } [data-theme="light"][data-theme="light"] :is(.tag.prod, .tag[style*="--gold"]) { color: #fff; font-weight: 700; background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 96%, #fff), var(--tc)); border-color: color-mix(in srgb, var(--tc) 86%, #2a1003); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34); }
+/* 填字的格子一律白底 */
+[data-theme="light"] .inp, [data-theme="light"] .drawer .amt-box, [data-theme="light"] .box .amt-box { --inset: #fff; } [data-theme="light"] .inp:not(:focus) { border-color: #cf7420; } [data-theme="light"] .amt-box:not(:focus-within) { border-color: #cf7420; } [data-theme="light"] .quick .amt-box:not(:focus-within) { border-color: #dc6400; } [data-theme="light"] :is(.chip, .mode button)[aria-pressed="false"] { border-color: #cf7420; }
+/* 視窗：招牌的橘色帶進來 */
+[data-theme="light"] .drawer .dh { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 -200 400 400'%3E%3Cg fill='none' stroke='%23fff3d6' stroke-width='.6' stroke-opacity='.42'%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(0)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(10)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(20)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(30)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(40)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(50)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(60)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(70)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(80)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(90)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(100)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(110)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(120)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(130)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(140)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(150)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(160)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(170)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(180)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(190)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(200)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(210)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(220)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(230)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(240)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(250)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(260)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(270)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(280)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(290)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(300)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(310)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(320)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(330)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(340)'/%3E%3Cellipse cx='74' rx='118' ry='46' transform='rotate(350)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(0)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(15)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(30)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(45)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(60)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(75)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(90)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(105)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(120)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(135)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(150)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(165)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(180)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(195)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(210)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(225)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(240)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(255)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(270)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(285)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(300)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(315)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(330)'/%3E%3Cellipse cx='0' rx='66' ry='24' transform='rotate(345)'/%3E%3C/g%3E%3C/svg%3E") right -210px top -215px / 430px no-repeat, linear-gradient(168deg, #ffad45, #fd8c1e 50%, #f27410); border-bottom: 1px solid #b84a00; } [data-theme="light"] .drawer .dh h2 { --foil-t: linear-gradient(180deg, #4a1a02, #260c00); filter: drop-shadow(0 1px 0 rgba(255, 226, 172, .75)); }
+[data-theme="light"] .modal > .box { background: linear-gradient(90deg, #ffad45, #f87a14 50%, #ffad45) 0 0 / 100% 6px no-repeat, var(--grain), linear-gradient(180deg, var(--sa), var(--sb)); }
+[data-theme="light"] .btn.solid-danger { background: linear-gradient(178deg, #e2323e, #d0121f 50%, #b60a18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(90, 0, 10, .4), 0 10px 18px -10px rgba(160, 10, 24, .8); }
+/* 橘底上的焦點框用深色；印出來的時候橘底上也要是深字 */
+[data-theme="light"] :is(.hdr-in, .hero, .drawer .dh) :focus-visible { outline-color: #2b0f00; } [data-theme="light"] :is(.brand h1, .hero-v b) { --c: #2f1002; } [data-theme="light"] .kpi .hero { --shn: .34; }
+[data-theme="light"][data-theme="light"] #bCum h2 { --c: #b84300; }
+/* 空的格子、明細每一筆：乾淨的白，不要米色疊米色 */
+[data-theme="light"] .day:not(.has) { background: #fffefb; border-color: #f0cfa3; } [data-theme="light"] :is(.row, .memo .ext button, .mode button[aria-pressed="false"], .chip[aria-pressed="false"], .ledger) { --inset: #fffefb; } [data-theme="light"] .row { border-left: 4px solid var(--t); }
+[data-theme="light"][data-theme="light"] :is(.memo, #sec-data) h2 { --c: #a04c00; }
+/* 提示條：橘色的那幾種用杏黃，不要偏粉；浮出來的通知用深咖啡，跟橘色按鈕分開 */
+[data-theme="light"][data-theme="light"] .bar:is(:not([style*="--c"]), [style*="--orange"], [style*="--gold"]) { --tint-c: #ffe2ae; } [data-theme="light"] .bar { border-color: #eeb06a; } [data-theme="light"] .bar:is([style*="--orange"], [style*="--gold"], :not([style*="--c"])) { border-left: 4px solid #ee7a12; }
+[data-theme="light"] .toast { color: #ffeed0; text-shadow: none; background: var(--brush), linear-gradient(178deg, #5d2407, #3b1503 60%, #2b0e01); box-shadow: inset 0 1px 0 rgba(255, 200, 130, .5), 0 0 0 3px #fffaf1, 0 0 0 4px rgba(200, 84, 0, .7), 0 18px 30px -12px rgba(90, 30, 0, .8); } [data-theme="light"] .toast button { color: #ffbe6e; }
+
+/* 排行的長條：整條飽滿，不再從很淡開始；兩隊的名牌實色白字 */
+[data-theme="light"][data-theme="light"] .rank .axis .p { background: linear-gradient(90deg, color-mix(in srgb, var(--profit) 64%, #fff), var(--pf)); } [data-theme="light"][data-theme="light"] .rank .axis .n { background: linear-gradient(270deg, color-mix(in srgb, var(--loss) 64%, #fff), var(--lf)); } [data-theme="light"] .rank .axis::before { background: #c98a48; }
+[data-theme="light"] .team h3 b { color: #fff; background: linear-gradient(180deg, #d4451c, #bd3408); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4); } [data-theme="light"] .team.sob h3 b { background: linear-gradient(180deg, #2f78d2, #1a5fbb); } [data-theme="light"] .team.meh h3 b { background: linear-gradient(180deg, #b27300, #965f00); }
+/* 卡片上緣：一條實心的區色，沿著圓角收進去 */
+[data-theme="light"][data-theme="light"] .card:not(.hero, .quick) { border-top-width: 4px; --hair: linear-gradient(180deg, var(--c) 0 1.1rem, color-mix(in srgb, var(--c) 46%, #f3cf9f) 5rem, color-mix(in srgb, var(--c) 34%, #f0c48a)); }
+/* 小動物：底色濃一階，長條的空槽用白底細框，看得出還差多少 */
+[data-theme="light"][data-theme="light"] .pets button { background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 32%, #fffdf8), color-mix(in srgb, var(--tc) 18%, #fffaf1)); border-color: color-mix(in srgb, var(--tc) 78%, #fff); } [data-theme="light"] .pets .axis { background: rgba(255, 255, 255, .82); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 62%, #fff); }
+/* ---------- 檢查後再修的（1/1 晚上第二輪） ---------- */
+@supports (color: oklch(from red l c h)) {
+  /* 標題：同一個色，往深的走，不再從很淡開始 */
+  [data-theme="light"] :is(.card-h h2, .rules h2) { background-image: linear-gradient(180deg, oklch(from var(--c) calc(l * .96) c h) 6%, oklch(from var(--c) calc(l * .84) c h) 60%, oklch(from var(--c) calc(l * .74) c h) 98%); }
+  [data-theme="light"][data-theme="light"] :is(.c-dd, #bDd, .pets-card) { --tint-c: oklch(from var(--c) .875 .085 28); }      /* 莓紅的三張卡：上緣的底改成珊瑚色，不要冷粉紅 */
+  [data-theme="light"] .pets .nm { color: oklch(from var(--tc) .42 max(.13, c * .95) h); }
+  [data-theme="light"][data-theme="light"] .tag:not(.prod, [style*="--gold"]), [data-theme="light"] .chip[style][aria-pressed="true"] { background: oklch(from var(--tc) .91 .1 h); border-color: oklch(from var(--tc) .62 .17 h); } [data-theme="light"][data-theme="light"] .tag:not(.prod, [style*="--gold"]) { color: oklch(from var(--tc) .36 .11 h); font-weight: 600; } [data-theme="light"] .tag:not(.prod, [style*="--gold"])::before, [data-theme="light"] .chip[style] .dot { background: oklch(from var(--tc) .6 .19 h); } [data-theme="light"] .chip[style][aria-pressed="true"] { box-shadow: inset 0 0 0 1px oklch(from var(--tc) .62 .17 h); }
+  [data-theme="light"][data-theme="light"] .pets button[aria-pressed="true"] { border-color: transparent; box-shadow: 0 0 0 3px oklch(from var(--tc) .52 .17 h), 0 10px 18px -12px rgba(110, 36, 0, .8); }
+}
+[data-theme="light"][data-theme="light"] .rank button[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 15%, #fff); box-shadow: inset 0 0 0 2px var(--c); }
+[data-theme="light"] .kpi .hero .spark svg { clip-path: inset(0 7px 7px 7px round 0 0 14px 14px); } [data-theme="light"] #sl stop:first-child { stop-opacity: .95; }      /* 走勢線停在細框裡面，不要兩條線交叉 */
+[data-theme="light"][data-theme="light"] .pill.call:not(.live) { background: #fffaf1; border-color: rgba(168, 66, 0, .5); }
+[data-theme="light"] #setDlg .dh { background: linear-gradient(168deg, #ffad45, #fd8c1e 50%, #f27410); border-bottom: 1px solid #b84a00; } [data-theme="light"] #setDlg .dh h2 { --foil-t: linear-gradient(180deg, #4a1a02, #260c00); filter: drop-shadow(0 1px 0 rgba(255, 226, 172, .75)); } [data-theme="light"] #setDlg .dh :focus-visible { outline-color: #2b0f00; }
+[data-theme="light"] #qForm:has(> #qErr:not(:empty)) .amt-box:focus-within { border-color: #d0121f; box-shadow: 0 0 0 4px rgba(208, 18, 31, .18); }
+[data-theme="light"] .tag[style*="--gold"]:not(.prod)::before { background: #ffe3b0; } [data-theme="light"][data-scheme="us"] .team:not(.sob, .meh) h3 b { background: linear-gradient(180deg, #1b8a5c, #00764a); }
+/*/VIV*/
+
+/* ---------- 很舊的瀏覽器（不認得 color-mix，iOS 16.1 以前）：至少看得到字 ---------- */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  [data-theme="light"] .card:not(.hero, .quick) { background: linear-gradient(#fffdf8, #fff6e7) padding-box, var(--c, #e26a06) border-box; border-color: var(--line-2); }
+  [data-theme] :is(.card-h h2, .rules h2) { background-image: none; color: var(--c, var(--gold)); -webkit-text-fill-color: currentColor; } [data-theme] .card-h h2 > span:not(.emo), [data-theme] .card-h h2 small { -webkit-text-fill-color: currentColor; }
+  [data-theme="light"] .emo, [data-theme="light"] .seg button[aria-pressed="true"] { background: var(--c, var(--gold)); } [data-theme="light"] .quick .emo { background: #e8600a; }
+  [data-theme="light"] :is(.quick, .drawer, .box) .seg button[aria-pressed="true"] { background: #fff; }
+  [data-theme="light"] .day.has:not(.pre) { background: var(--t) !important; } [data-theme="light"] .day.has:not(.pre) :is(.d, .a) { color: #fffdf8 !important; } [data-theme] .scale i { background: var(--t) !important; }
+  [data-theme="light"] :is(.tag.prod, .tag[style*="--gold"]) { background: var(--tc) !important; } [data-theme="light"] .sign { background: var(--sc); }
+  [data-theme] { --pf: var(--profit); --lf: var(--loss); } [data-theme] .rank .axis .p { background: var(--profit) !important; } [data-theme] .rank .axis .n { background: var(--loss) !important; }
+  [data-theme="light"] .pets button { background: #fff6e7; border: 1px solid var(--tc); } [data-theme="light"] .rules li { background: #fff6e7 !important; }
+}
+
+/* ---------- 列印、高對比 ---------- */
+@media print { html, body { background: #fff !important; } canvas { opacity: .999; }      /* 圖表自己一層，才不會把卡片底色擦成白的 */ :root[data-theme] { --grain: none; --brush: none; --rose: none; --rose2: none; --waves: none; } *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; filter: none !important; box-shadow: none !important; } .ambient, .dock, .tabs, .toast, .quick, .hdr-tools { display: none !important; } :is(.brand h1, .card-h h2, .rules h2, .hero-v b) { background: none !important; color: var(--c, var(--gold)) !important; } :is(.brand h1, .card-h h2, .card-h h2 > span:not(.emo), .card-h h2 small, .rules h2, .hero-v b) { -webkit-text-fill-color: currentColor !important; } .fz { background: none !important; -webkit-text-fill-color: var(--a) !important; } .kpi .card, .ht, .row, .pets button, .rules li { break-inside: avoid; } }
+@media (forced-colors: active) { .card-h h2 > span:not(.emo), .card-h h2 small { -webkit-text-fill-color: currentColor !important; } .brand h1 { color: CanvasText !important; } :root[data-theme] { --grain: none; --brush: none; --rose: none; --rose2: none; --waves: none; } .tabs, .dock, .toast, .modal > .box, .drawer > form { background: Canvas !important; } .hero-v b { color: CanvasText !important; background: none !important; } .fz, .brand h1, .card-h h2, .rules h2, .dh h2, #askTitle { -webkit-text-fill-color: currentColor !important; background: none !important; } .day.has, .rank .axis i, .runs i, .split i { forced-color-adjust: none; } :root[data-theme] { color-scheme: light dark; } [aria-pressed="true"]:not(:focus-visible), [aria-current="true"]:not(:focus-visible) { outline: 2px solid Highlight; outline-offset: -4px; } .btn.gold, .toast, .dock .fab span { border: 1px solid ButtonText; } input[type="date"]::-webkit-calendar-picker-indicator { filter: none !important; } }
 </style>
 
 </head>
@@ -881,6 +1124,7 @@ textarea.inp { padding: 11px 14px; min-height: 104px; resize: vertical; line-hei
     <form class="q-form" id="qForm" novalidate autocomplete="off">
       <div class="seg" role="group" aria-label="填寫方式"><button type="button" data-qmode="equity">填期末淨值</button><button type="button" data-qmode="pnl">填當日損益</button></div>
       <div class="amt-box"><button type="button" class="sign" id="qSign" hidden></button><input id="qAmt" inputmode="decimal" enterkeyhint="done" aria-describedby="qErr"><span>元</span></div>
+      <p class="err" id="qErr" role="alert"></p>
       <div class="q-out" id="qOut" aria-live="polite"></div>
       <div class="q-flow">
         <button type="button" class="q-fadd" id="qFlowAdd"><i class="ic" data-i="Plus"></i><span id="qFlowT">今天有入金或出金</span></button>
@@ -892,7 +1136,6 @@ textarea.inp { padding: 11px 14px; min-height: 104px; resize: vertical; line-hei
       </div>
       <div class="q-btns"><button type="submit" class="btn gold" id="qSave">存起來</button><button type="button" class="btn" data-act="qMore">加標籤、筆記</button></div>
     </form>
-    <p class="err" id="qErr" role="alert"></p>
     <div class="q-done" id="qDone" hidden></div>
     <div class="q-tips" id="qTips"></div>
   </section>
@@ -1093,6 +1336,7 @@ textarea.inp { padding: 11px 14px; min-height: 104px; resize: vertical; line-hei
 <dialog class="modal" id="setDlg" aria-labelledby="setTitle"><div class="box">
   <form id="setForm" novalidate autocomplete="off">
     <div class="dh" style="margin-bottom:18px"><h2 id="setTitle" tabindex="-1" autofocus>設定與備份</h2><button type="button" class="btn sq" data-act="setClose" aria-label="關閉"><i class="ic" data-i="X"></i></button></div>
+    <div class="s-back"><button type="button" class="btn sm" data-act="exportJson"><i class="ic" data-i="Download"></i>匯出備份檔</button><small id="sLast"></small></div>
     <div style="display:grid;gap:16px">
       <div class="row2">
         <label><span class="f-l">日記主人</span><input class="inp" id="sName" maxlength="12" placeholder="昭旭"></label>
@@ -1461,7 +1705,7 @@ const mdw = iso => `${md(iso)}（${WEEK[dow(iso)]}）`;
 const mdwH = iso => `<span class="num">${md(iso)}</span>（${WEEK[dow(iso)]}）`;
 const ymd = iso => iso.replace(/-/g, '/');
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isMobile = matchMedia('(max-width: 820px)');
+const isMobile = matchMedia('(max-width: 980px)');      // 明細用一張一張的卡片（手機、直的平板）
 
 /* 圖示：Lucide 還沒載入時先用文字符號 */
 const FB = { X: '✕', Plus: '＋', ChevronLeft: '‹', ChevronRight: '›', Settings: '⚙', Sun: '☀', Moon: '☾', Pencil: '✎', Info: 'i', Search: '⌕', ArrowUp: '↑', ArrowDown: '↓', ArrowUpDown: '↕' };
@@ -1480,9 +1724,10 @@ const chipsH = r => r.products.length || r.tags.length ? `<div class="tags">${r.
    畫面
    ============================================================ */
 let C = null, calMonth = null, flash = null;
-const F = { q: '', res: 'all', month: '', prod: '', tag: '', sort: 'date', dir: -1, limit: 15 };
+const PAGE = () => isMobile.matches ? 8 : 15;      // 明細一次列幾天：手機少一點，下面的備份才不會太遠
+const F = { q: '', res: 'all', month: '', prod: '', tag: '', sort: 'date', dir: -1, limit: PAGE() };
 const shown = {};                                   // 數字滾動：記住上次顯示的值
-const FMT = { money, money0, sMoney, sMoney0, pct1: v => pct(v, 1), pct2: v => pct(v, 2), sPct2: v => sPct(v, 2), ratio };
+const FMT = { money, money0, sMoney, sMoney0, pct1: v => v === 1 ? '100%' : pct(v, 1), pct2: v => pct(v, 2), sPct2: v => sPct(v, 2), ratio };
 const cnt = (k, v, f) => v == null || !isFinite(v) ? FMT[f](v) : `<span data-k="${k}" data-v="${v}" data-f="${f}">${FMT[f](v)}</span>`;
 /* 整塊重畫時，讓長條從舊的長度滑到新的長度 */
 function morph(root, sel, key, draw) {
@@ -1565,12 +1810,13 @@ function renderBars() {
   const br = breakDue(), n = state.sample ? 0 : state.records.length;
   if (br) top.push(`<div class="bar" style="--c:var(--orange)">${ic('HardDrive')}<p><b><span class="num">${md(br.from)}</span> 到 <span class="num">${md(br.to)}</span> 休市 <span class="num">${br.n}</span> 天，先備份一次。</b>${iosTab ? 'iPhone 超過 7 天沒打開這個網頁，紀錄可能會被清掉。' : '紀錄只在這台裝置裡。'}</p><button type="button" class="btn gold" data-act="exportJson">${ic('Download')}匯出備份檔</button></div>`);
   else if (homeDue()) top.push(`<div class="bar" style="--c:var(--orange)">${ic('TriangleAlert')}<p><b>${n ? '把日記搬到主畫面，紀錄比較安全。' : '先加到主畫面，再開始記。'}</b>iPhone 超過 7 天沒打開這個網頁，紀錄可能會被清掉；從主畫面打開的不會。</p><button type="button" class="btn gold" data-act="homeHelp">教我怎麼${n ? '搬' : '加'}</button><button type="button" class="btn sm" data-act="homeOff">先不用</button></div>`);
-  if (state.sample) out.push(`<div class="bar">${ic('Sparkles')}<p><b>現在看到的是範例資料</b>，讓你先看看填滿後的樣子。準備好了就清空，開始記自己的。${isIOS && onHome ? '在瀏覽器裡記過的話，把備份檔放回來就能接著記。' : ''}</p>${isIOS && onHome ? `<button type="button" class="btn" data-act="import">放回備份檔</button>` : ''}<button type="button" class="btn gold" data-act="clearSample">${ic('Eraser')}一鍵清空範例，開始我的真實紀錄</button></div>`);
+  if (state.sample) out.push(`<div class="bar${isIOS && onHome ? '' : ' sam'}">${ic('Sparkles')}<p><b>現在看到的是範例資料</b><span class="xm">，讓你先看看填滿後的樣子。準備好了就清空，開始記自己的。</span>${isIOS && onHome ? '在瀏覽器裡記過的話，把備份檔放回來就能接著記。' : ''}</p>${isIOS && onHome ? `<button type="button" class="btn" data-act="import">放回備份檔</button>` : ''}<button type="button" class="btn gold" data-act="clearSample">${ic('Eraser')}<span>一鍵清空範例<span class="xm">，開始我的真實紀錄</span></span></button></div>`);
   if (state.legacy) out.push(`<div class="bar" style="--c:var(--cyan)">${ic('BookOpen')}<p>已帶入上一版日記的 <b class="num">${state.legacy}</b> 天紀錄。上一版的資料還在原處，沒有更動。</p><button type="button" class="btn sm" data-act="legacyOk">知道了</button></div>`);
   if (!storeOk) top.push(`<div class="bar" style="--c:var(--red)">${ic('TriangleAlert')}<p><b>這個瀏覽器不讓網頁存資料</b>（可能是無痕模式）。現在填的內容關掉就會不見，請換一般視窗，或先匯出備份。</p></div>`);
   if (brokenRaw) top.push(`<div class="bar" style="--c:var(--red)">${ic('TriangleAlert')}<p><b>之前的存檔讀不出來</b>，原始內容已另外保留，可以下載下來找人幫忙救。</p><button type="button" class="btn sm" data-act="saveBroken">下載原始存檔</button><button type="button" class="btn sm" data-act="dropBroken">不用了</button></div>`);
   if (!br && backupDue()) out.push(`<div class="bar" style="--c:var(--cyan)">${ic('HardDrive')}<p>${state.lastBackup ? `上次備份是 ${Math.floor((Date.now() - state.lastBackup) / 864e5)} 天前` : `已經記了 ${state.records.length} 天，還沒有備份過`}。紀錄只在這台裝置裡，建議每週匯出一次。</p><button type="button" class="btn sm" data-act="exportJson">${ic('Download')}匯出備份檔</button></div>`);
   $('#barsTop').innerHTML = top.join(''); $('#bars').innerHTML = out.join('');
+  const m = $('main').classList; m.toggle('sam-top', !!$('#bars > .sam')); m.toggle('q-top', !!n && top.length === 1 && !br && homeDue());      // 手機上的先後順序。用類別，不用 :has：打一個字就重算整頁，手機會鈍
 }
 /* 長假前後：最後一個交易日記好了（或已經在放假），而且上次備份之後又有改過 */
 function breakDue() { if (state.sample || !state.records.length) return null; const b = longBreak(today); return b && (today > b.last || state.records.some(r => r.date === b.last)) && (!state.lastBackup || Date.parse(state.updatedAt) - state.lastBackup > 5000) ? b : null; }
@@ -1593,7 +1839,7 @@ function renderKpi() {
   const mv = has && (s.gain || s.pain);      // 有賺或有賠過，才畫賺賠比例
   const pnl = `<article class="card c-pnl" style="--c:${s.net < 0 ? 'var(--loss)' : 'var(--profit)'}"><div class="k-top"><div class="k-lab">${ic('ChartColumn')}累計總損益</div>${infoB('net')}</div>
     <div class="k-v num ${tone(s.net)}" style="--n:${sMoney(s.net).length}">${has ? cnt('net', s.net, 'sMoney') : '—'}</div>
-    <div class="k-s">日均 <span class="num ${tone(s.avg || 0)}">${has ? sMoney0(s.avg) : '—'}</span>，<span class="nw">共 <span class="num">${s.days}</span> 天</span></div>
+    <div class="k-s">日均 <span class="num ${tone(s.avg || 0)}">${has ? sMoney0(s.avg) : '—'}</span><span class="cm">，</span><span class="nw">共 <span class="num">${s.days}</span> 天</span></div>
     <div class="split" aria-hidden="true"><i style="flex:${s.gain || (mv ? 0 : 1)} 0 0;background:${mv ? 'var(--pf)' : 'var(--inset-2)'}"></i><i style="flex:${-s.pain || (mv ? 0 : 1)} 0 0;background:${mv ? 'var(--lf)' : 'var(--inset-2)'}"></i></div>
     <div class="split-l"><span>總獲利 <span class="num">${has ? money0(s.gain) : '—'}</span></span><span>總虧損 <span class="num">${has ? money0(-s.pain) : '—'}</span></span></div></article>`;
   const win = `<article class="card c-win" style="--c:var(--cyan)"><div class="k-top"><div class="k-lab">${ic('Target')}交易勝率與盈虧比</div>${infoB('win')}</div>
@@ -1607,7 +1853,7 @@ function renderKpi() {
   const run = `<article class="card c-run" style="--c:var(--cyan)"><div class="k-top"><div class="k-lab">${ic(s.run < 0 ? 'Snowflake' : 'Flame')}連勝連敗</div>${infoB('run')}</div>
     <div class="k-v ${s.run < 0 ? 'neg' : s.run ? '' : 'zero'}" style="font-family:var(--f-round)${s.run > 0 ? ';color:var(--cyan)' : ''}">${s.run ? `${s.run > 0 ? '連勝' : '連敗'} <span class="num">${Math.abs(s.run)}</span> 天` : '—'}</div>
     <div class="runs" role="img" aria-label="最近 ${Math.min(14, s.days)} 個有紀錄日子的賺賠">${(has ? C.rows.slice(-14) : []).map(r => `<i class="${r.pnl > 0 ? 'w' : r.pnl < 0 ? 'x' : 'z'}"></i>`).join('')}</div>
-    <div class="k-s" style="margin-top:12px"><span class="nw">最長連勝 <span class="num">${s.maxW}</span> 天，</span><span class="nw">最長連敗 <span class="num">${s.maxL}</span> 天</span></div></article>`;
+    <div class="k-s" style="margin-top:12px"><span class="nw">最長連勝 <span class="num">${s.maxW}</span> 天<span class="cm">，</span></span><span class="nw">最長連敗 <span class="num">${s.maxL}</span> 天</span></div></article>`;
   morph($('#kpi'), '.split i, .gauge i', (e, i) => i, () => { $('#kpi').innerHTML = hero + pnl + run + win + dd; }); ringPrev = s.winRate || 0;
   const v = $('.donut .v'); void v.getBoundingClientRect(); v.style.strokeDashoffset = v.dataset.to;
   rollNumbers($('#kpi'));
@@ -1618,7 +1864,7 @@ let ringPrev = null;
 let chart = null, view = [];
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const alpha = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
-const softer = hex => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * .74 + 66.3).toString(16).padStart(2, '0')).join('');      // 亮色版的柱子淡一階，和 --pf、--lf 一樣
+const softer = hex => { const k = (parseFloat(css('--soft')) || 100) / 100; return '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * k + 255 * (1 - k)).toString(16).padStart(2, '0')).join(''); };      // 柱子淡多少看 --soft，和 --pf、--lf 一樣
 const RANGE = { 7: '近 7 日', 30: '近 1 月', 90: '近 3 月', ytd: '今年', all: '全部' };
 const rangeFrom = k => k === '7' ? addDays(today, -6) : k === '30' ? addDays(addMonths(today, -1), 1) : k === '90' ? addDays(addMonths(today, -3), 1) : k === 'ytd' ? today.slice(0, 4) + '-01-01' : '';
 function hoverHtml(r) {
@@ -1636,32 +1882,33 @@ function renderChart() {
   if (!h) msg = C.rows.length ? `${ic('ChartLine')}<span>${ui.range === 'ytd' ? `${today.slice(0, 4)} 年還沒有紀錄` : `${RANGE[ui.range]}沒有紀錄`}</span><button type="button" class="btn sm" data-act="rangeAll">看全部</button>` : `${ic('ChartLine')}<span>${early() ? `${mdwH(START)}收盤後` : ''}記下${firstT()}，淨值曲線就會從這裡開始</span>${early() ? '' : `<button type="button" class="btn gold" data-act="add">${ic('Plus')}記錄${firstT()}</button>`}`;
   else if (!E) msg = window.__chartFail ? `${ic('TriangleAlert')}<span>圖表元件沒有載入，可能是沒有網路。<br>紀錄功能照常可用。</span><button type="button" class="btn sm" data-act="reload">重新整理</button>` : '<span>圖表載入中…</span>';
   blank.hidden = !msg; blank.innerHTML = msg; $('#chart').style.visibility = msg ? 'hidden' : ''; $('#subs').style.visibility = msg ? 'hidden' : ''; if (msg) return;
-  chart ??= E.init($('#chart'), null, { renderer: 'canvas' }); chart.resize();
+  chart ??= E.init($('#chart'), null, { renderer: 'canvas' }); if (chart.getWidth() !== $('#chart').clientWidth || chart.getHeight() !== $('#chart').clientHeight) chart.resize();      // 大小沒變就不要重設，會把正在畫的線打斷
+ 
   const box = $('#chartbox').clientHeight, mob = isMobile.matches, top = 30, axis = 26, sub = Math.round(box * .27), gap = mob ? 62 : 54, main = box - top - gap - sub - axis;
   $('#subs').style.top = (top + main + 7) + 'px';
-  const col = { ink: css('--ink'), ink2: css('--ink-2'), mut: css('--muted'), line: ui.theme === 'dark' ? 'rgba(227,196,134,.1)' : 'rgba(190,108,40,.22)', up: ui.theme === 'dark' ? css('--profit') : softer(css('--profit')), dn: ui.theme === 'dark' ? css('--loss') : softer(css('--loss')), flat: css('--flat'), vio: css('--violet'), cyan: css('--cyan'), card: css('--card-solid') };
-  const g1 = ui.theme === 'dark' ? '#a8824a' : '#e5924a', g2 = ui.theme === 'dark' ? '#f8ebc9' : '#a84208', gm = ui.theme === 'dark' ? '#e3c486' : '#cf6a10', dark = ui.theme === 'dark';
+  const col = { ink: css('--ink'), ink2: css('--ink-2'), mut: css('--muted'), line: css('--gridc'), up: softer(css('--profit')), dn: softer(css('--loss')), flat: css('--flat'), vio: css('--violet'), cyan: css('--cyan'), card: css('--card-solid') };
+  const g1 = css('--ln1'), gm = css('--ln2'), g2 = css('--ln3'), dark = ui.theme === 'dark';
   const first = view[0], base = { key: 'start', equity: first.prev, dd: first.i ? C.rows[first.i - 1].dd : 0 }, cats = ['start', ...view.map(r => r.date)], eq = [base.equity, ...view.map(r => r.equity)];
   const spanY = view.length > 1 && view[0].date.slice(0, 4) !== view[view.length - 1].date.slice(0, 4), f = { fontFamily: "'Inter','Noto Sans TC',sans-serif", fontSize: 13, color: col.mut };
   const hiI = eq.reduce((m, v, i) => v > eq[m] ? i : m, 0), lo = Math.min(...eq), hi = Math.max(...eq);
   const axisV = v => Math.abs(v) >= 1e7 ? neg0(v, nf0.format(Math.abs(v) / 1e4)) + '萬' : neg0(v, nf.format(Math.abs(v)));
   const lab = { fontFamily: f.fontFamily, textBorderColor: col.card, textBorderWidth: 4 }, hiR = (hiI + .5) / cats.length > .78, hiL = hiI < cats.length * .15;   // 圖上文字：等寬數字＋底色描邊，壓到線也看得清楚
-  const L = 8, Rr = mob ? 20 : 16, left = Math.max(...[lo, hi].map(v => axisV(Math.round(v)).length)) * 8 + 14 + L, subV = view.map(r => Math.abs(r.pnl)), left2 = Math.max(left, (ui.sub === 'pnl' ? sMoney0(-Math.max(...subV)).length : 7) * 8 + 14 + L);
-  const xAx = (i, show) => ({ type: 'category', gridIndex: i, data: cats, boundaryGap: true, axisTick: { show: false }, axisLine: { show: i === 1, lineStyle: { color: col.line } }, axisLabel: { show, ...f, hideOverlap: true, formatter: v => v === 'start' ? '起點' : spanY && v.slice(5) < '01-08' ? v.slice(2, 4) + '/' + md(v) : md(v) }, axisPointer: { show: true, type: 'line', lineStyle: { color: dark ? 'rgba(255,255,255,.4)' : 'rgba(123,91,67,.55)', width: 1, type: 'solid' }, label: { show: false } } });
+  const L = mob ? 0 : 8, Rr = mob ? 10 : 16, cw = mob ? 7.5 : 8, pad = mob ? 9 : 14, left = Math.max(...[lo, hi].map(v => axisV(Math.round(v)).length)) * cw + pad + L, subV = view.map(r => Math.abs(r.pnl)), left2 = Math.max(left, (ui.sub === 'pnl' ? sMoney0(-Math.max(...subV)).length : 7) * cw + pad + L, renderChart.k === `${mob}${state.sample}` ? renderChart.w : 0);
+  const gN = Math.max(1, Math.ceil((cats.length - 1) / ($('#chartbox').clientWidth < 400 ? 4 : 5))), xAx = (i, show) => ({ type: 'category', gridIndex: i, data: cats, boundaryGap: true, axisTick: { show: false }, axisLine: { show: i === 1, lineStyle: { color: col.line } }, axisLabel: { show, ...f, hideOverlap: true, ...(mob ? { interval: i => !i || ((cats.length - 1 - i) % gN === 0 && i >= gN * .7), alignMaxLabel: 'right' } : {}), formatter: v => v === 'start' ? '起點' : spanY && v.slice(5) < '01-08' ? v.slice(2, 4) + '/' + md(v) : md(v) }, axisPointer: { show: true, type: 'line', lineStyle: { color: css('--cross'), width: 1, type: 'solid' }, label: { show: false } } });
   const bar = ui.sub === 'pnl';
   chart.setOption({
     animation: !reduced(), animationDuration: 900, animationDurationUpdate: 600, animationEasing: 'cubicOut', animationEasingUpdate: 'cubicInOut', textStyle: { fontFamily: "'Inter','Noto Sans TC',sans-serif" },
-    title: [{ text: '帳戶淨值', left: L, top: 0 }, { text: bar ? '每日損益' : $('#chartbox').clientWidth < 364 ? '水下回撤' : '水下回撤（離高點多遠）', left: L, top: top + main + 24 }].map(t => ({ ...t, textStyle: { fontSize: 15, fontWeight: 600, color: col.ink2, fontFamily: f.fontFamily }, padding: 0 })),
+    title: [{ text: '帳戶淨值', left: L, top: 3 }, { text: bar ? '每日損益' : $('#chartbox').clientWidth < 364 ? '水下回撤' : '水下回撤（離高點多遠）', left: L, top: top + main + 24 }].map(t => ({ ...t, textStyle: { fontSize: 15, fontWeight: 600, color: col.ink2, fontFamily: f.fontFamily }, padding: 0 })),
     grid: [{ left: left2, right: Rr, top, height: main }, { left: left2, right: Rr, top: top + main + gap, height: sub }],
     axisPointer: { link: [{ xAxisIndex: 'all' }] },
     xAxis: [xAx(0, false), xAx(1, true)],
     yAxis: [{ type: 'value', gridIndex: 0, scale: true, splitNumber: 4, axisLabel: { ...f, formatter: axisV }, splitLine: { lineStyle: { color: col.line } }, boundaryGap: ['6%', '14%'] },
       { type: 'value', gridIndex: 1, splitNumber: 2, max: bar ? null : 0, min: bar ? null : v => v.min === 0 ? -.01 : null, axisLabel: { ...f, formatter: v => bar ? sMoney0(v) || '0' : pct(v, Math.abs(v) < .1 && v % .01 ? 1 : 0) }, splitLine: { lineStyle: { color: col.line } } }],
-    tooltip: { trigger: 'axis', confine: true, backgroundColor: col.card, borderColor: css('--line-2'), borderWidth: 1, padding: [12, 14], textStyle: { color: col.ink }, extraCssText: `border-radius:14px;box-shadow:0 20px 44px -18px ${dark ? '#000' : 'rgba(178,96,30,.5)'};z-index:5`, transitionDuration: .18,
+    tooltip: { trigger: 'axis', confine: true, backgroundColor: col.card, borderColor: css('--line-2'), borderWidth: 1, padding: [12, 14], textStyle: { color: col.ink }, extraCssText: `border-radius:14px;box-shadow:0 20px 44px -18px ${css('--tipsh')};z-index:5`, transitionDuration: .18,
       formatter: p => { const i = p[0].dataIndex; return i ? hoverHtml(view[i - 1]) : `<div class="tt"><div class="tt-r">${first.i ? '期間起點' : baseOld() ? `${md(baseD())} 的淨值` : `${md(BASE_DAY)} 收盤後`}<b class="num">${money(base.equity)}</b></div></div>`; } },
     series: [
-      { id: 'eq', type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: eq, smooth: .28, smoothMonotone: 'x', symbol: 'circle', symbolSize: 9, showSymbol: view.length < 3, z: 4, lineStyle: { width: 3.4, color: new E.graphic.LinearGradient(0, 0, 1, 0, [{ offset: 0, color: g1 }, { offset: .5, color: gm }, { offset: 1, color: g2 }]), shadowColor: dark ? 'rgba(0,0,0,.6)' : 'rgba(207,106,16,.27)', shadowBlur: dark ? 16 : 9, shadowOffsetY: dark ? 3 : 5 }, itemStyle: { color: g2, borderColor: col.card, borderWidth: 2 }, emphasis: { scale: 1.3 },
-        areaStyle: { color: new E.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: alpha(gm, dark ? .42 : .3) }, { offset: .6, color: alpha(g2, .1) }, { offset: 1, color: alpha(g2, 0) }]) },
+      { id: 'eq', type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: eq, smooth: .28, smoothMonotone: 'x', symbol: 'circle', symbolSize: 9, showSymbol: view.length < 3, z: 4, lineStyle: { width: 3.4, color: new E.graphic.LinearGradient(0, 0, 1, 0, [{ offset: 0, color: g1 }, { offset: .5, color: gm }, { offset: 1, color: g2 }]), shadowColor: dark ? 'rgba(0,0,0,.6)' : alpha(gm, .3), shadowBlur: dark ? 16 : 9, shadowOffsetY: dark ? 3 : 5 }, itemStyle: { color: g2, borderColor: col.card, borderWidth: 2 }, emphasis: { scale: 1.3 },
+        areaStyle: { color: new E.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: alpha(gm, +css('--area2') || .3) }, { offset: .6, color: alpha(g2, .1) }, { offset: 1, color: alpha(g2, 0) }]) },
         markLine: C.base && C.base >= lo && C.base <= hi ? { silent: true, symbol: 'none', animation: false, lineStyle: { color: col.mut, width: 1.5, type: [6, 4] }, label: { ...lab, position: hiI > cats.length * .7 && hi - C.base < (hi - lo) * .2 ? 'insideMiddleTop' : 'insideEndTop', color: col.ink2, fontSize: 13.5, formatter: `${C.pre.length ? '起算' : '初始'}資金 ${money0(C.base)}` }, data: [{ yAxis: C.base }] } : { data: [] },
         markPoint: { silent: true, symbol: 'circle', symbolSize: 11, itemStyle: { color: g2, borderColor: col.card, borderWidth: 2 }, label: { ...lab, position: 'top', align: hiR ? 'right' : hiL ? 'left' : 'center', offset: [hiR ? 8 : hiL ? -8 : 0, 0], distance: 9, color: col.ink, fontSize: 14, fontWeight: 700, formatter: `最高 ${money0(eq[hiI])}` }, data: [{ coord: [cats[hiI], eq[hiI]] }] } },
       { id: 'flow', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, silent: true, z: 5, data: view.filter(r => r.flow).map(r => ({ value: [r.date, r.equity], symbol: 'triangle', symbolRotate: r.flow > 0 ? 0 : 180, label: { ...lab, show: true, position: r.date === view[0].date ? 'right' : 'left', distance: 9, color: col.ink2, fontSize: 13.5, formatter: `${r.flow > 0 ? '入金' : '出金'} ${short(Math.abs(r.flow)).replace('+', '')}` } })), symbolSize: 11, itemStyle: { color: col.cyan, borderColor: col.card, borderWidth: 1.5 } },
@@ -1669,6 +1916,9 @@ function renderChart() {
         : { id: 'sub', type: 'line', xAxisIndex: 1, yAxisIndex: 1, data: [base.dd, ...view.map(r => r.dd)], symbol: 'none', lineStyle: { width: 2, color: col.vio }, itemStyle: { color: col.vio }, areaStyle: { origin: 'end', color: new E.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: alpha(col.vio, .08) }, { offset: 1, color: alpha(col.vio, .5) }]) } }
     ]
   }, { replaceMerge: ['series'] });
+  /* 刻度可能進位成更長的數字（99,800 → 100,000）：量真的字寬，不夠就把左邊讓寬，第一個數字才不會被切掉 */
+  const mc = renderChart.c ??= document.createElement('canvas').getContext('2d'); mc.font = `13px ${f.fontFamily}`; const wide = Math.ceil(Math.max(...[0, 1].flatMap(i => chart.getModel().getComponent('yAxis', i).axis.getViewLabels().map(t => mc.measureText(t.formattedLabel).width)))) + 9;
+  if (wide > left2) { renderChart.k = `${mob}${state.sample}`; renderChart.w = wide; chart.setOption({ grid: [{ left: wide }, { left: wide }] }); }      // 記住量到的寬度，下次一次就畫對，換區間時線才會順順地動
   $('#chart').setAttribute('aria-label', `${RANGE[ui.range]}帳戶淨值曲線，從 ${money0(base.equity)} 到 ${money0(view[view.length - 1].equity)}，每一天的數字可在下方交易明細查看`);
 }
 addEventListener('lib-chart', () => { if (C) { renderChart(); renderBench(); } });
@@ -1716,16 +1966,16 @@ function renderBench() {
 function drawVs(id, a, b, c, name) {
   const E = window.echarts, el = $('#' + id); if (!E) { el.innerHTML = `<div class="blank" style="position:static;height:100%"><span>${window.__chartFail ? '圖表沒有載入，可能是沒有網路' : '圖表載入中…'}</span></div>`; return; }
   if (!bCh[id]) { el.innerHTML = ''; bCh[id] = E.init(el, null, { renderer: 'canvas' }); } const ch = bCh[id]; ch.resize();
-  const dd = a === 'meDd', P = V.pts, cats = ['start', ...P.map(p => p.date)], A = [0, ...P.map(p => p[a])], B = [V.base ? 0 : null, ...P.map(p => p[b])], dark = ui.theme === 'dark', mine = css(c), bench = css('--bench'), mut = css('--muted'), line = dark ? 'rgba(227,196,134,.1)' : 'rgba(190,108,40,.22)', card = css('--card-solid'), ff = "'Inter','Noto Sans TC',sans-serif";
+  const dd = a === 'meDd', P = V.pts, cats = ['start', ...P.map(p => p.date)], A = [0, ...P.map(p => p[a])], B = [V.base ? 0 : null, ...P.map(p => p[b])], dark = ui.theme === 'dark', mine = css(c), bench = css('--bench'), mut = css('--muted'), line = css('--gridc'), card = css('--card-solid'), ff = "'Inter','Noto Sans TC',sans-serif";
   const gapN = Math.max(1, Math.ceil((cats.length - 1) / 5));      // 日期標籤從最後一天往回等距取，最新那天一定有
   const spanY = P.length > 1 && P[0].date.slice(0, 4) !== P[P.length - 1].date.slice(0, 4), dot = (arr, col) => { let i = arr.length - 1; while (i > 0 && arr[i] == null) i--; return arr[i] == null ? [] : [{ coord: [cats[i], arr[i]], itemStyle: { color: col, borderColor: card, borderWidth: 2.5 } }]; };
   const ser = (n, arr, col, dash) => ({ name: n, type: 'line', data: arr, smooth: .2, smoothMonotone: 'x', symbol: 'circle', symbolSize: 8, showSymbol: P.length < 3, connectNulls: false, z: dash ? 3 : 4, lineStyle: { width: dash ? 2.6 : 3.4, color: col, type: dash ? [7, 5] : 'solid', shadowColor: dark && !dash ? col : 'transparent', shadowBlur: 0 }, itemStyle: { color: col, borderColor: card, borderWidth: 2 }, markPoint: { silent: true, symbol: 'circle', symbolSize: 12, label: { show: false }, data: dot(arr, col) },
-    ...(dash ? {} : { areaStyle: { origin: 'auto', color: alpha(mine, dark ? .2 : .13) }, markLine: { silent: true, symbol: 'none', animation: false, label: { show: false }, lineStyle: { color: mut, width: 1.5, type: 'solid', opacity: .65 }, data: [{ yAxis: 0 }] } }) });
+    ...(dash ? {} : { areaStyle: { origin: 'auto', color: alpha(mine, +css('--area') || .13) }, markLine: { silent: true, symbol: 'none', animation: false, label: { show: false }, lineStyle: { color: mut, width: 1.5, type: 'solid', opacity: .65 }, data: [{ yAxis: 0 }] } }) });
   ch.setOption({
     animation: !reduced(), animationDuration: 800, textStyle: { fontFamily: ff }, grid: { left: 4, right: 14, top: 14, bottom: 4, containLabel: true },
     xAxis: { type: 'category', data: cats, boundaryGap: false, axisTick: { show: false }, axisLine: { show: false }, axisLabel: { color: mut, fontSize: 13, fontFamily: ff, margin: 14, hideOverlap: true, interval: i => !i || ((cats.length - 1 - i) % gapN === 0 && i >= gapN * .7), alignMaxLabel: 'right', formatter: v => v === 'start' ? '起點' : spanY && v.slice(5) < '01-08' ? v.slice(2, 4) + '/' + md(v) : md(v) } },
     yAxis: { type: 'value', splitNumber: 4, max: dd ? 0 : null, min: dd ? v => v.min > -.01 ? -.01 : null : null, axisLabel: { color: mut, fontSize: 13, fontFamily: ff, formatter: v => dd ? pct(v, Math.abs(v * 100 % 1) > 1e-6 ? 1 : 0) : (v > 0 ? '+' : '') + pct(v, Math.abs(v * 100 % 1) > 1e-6 ? 1 : 0) }, splitLine: { lineStyle: { color: line } } },
-    tooltip: { trigger: 'axis', confine: true, backgroundColor: card, borderColor: css('--line-2'), borderWidth: 1, padding: [11, 13], textStyle: { color: css('--ink') }, extraCssText: `border-radius:14px;box-shadow:0 20px 44px -18px ${dark ? '#000' : 'rgba(178,96,30,.5)'};z-index:5`, axisPointer: { lineStyle: { color: mut, width: 1, type: 'solid' } },
+    tooltip: { trigger: 'axis', confine: true, backgroundColor: card, borderColor: css('--line-2'), borderWidth: 1, padding: [11, 13], textStyle: { color: css('--ink') }, extraCssText: `border-radius:14px;box-shadow:0 20px 44px -18px ${css('--tipsh')};z-index:5`, axisPointer: { lineStyle: { color: mut, width: 1, type: 'solid' } },
       formatter: s => { const i = s[0].dataIndex; if (!i) return `<div class="tt"><div class="tt-r">起點<b class="num">0%</b></div></div>`; const p = P[i - 1], f = v => v == null ? '還沒公布' : dd ? pct(v, 2) : sPct(v); return `<div class="tt" style="min-width:190px"><div class="tt-d"><span class="num">${ymd(p.date)}</span><span>週${WEEK[dow(p.date)]}</span></div><div class="tt-r">合計<b class="num" style="color:color-mix(in srgb, ${mine} ${dark ? 100 : 72}%, var(--ink))">${f(p[a])}</b></div><div class="tt-r">大盤<b class="num" style="color:color-mix(in srgb, ${bench} ${dark ? 100 : 72}%, var(--ink))">${f(p[b])}</b></div>${p[b] == null ? '' : `<div class="tt-r">差距<b class="num">${((p[a] - p[b]) * 100).toFixed(2).replace('-', '−')} 個百分點</b></div>`}</div>`; } },
     series: [ser('大盤', B, bench, true), ser('合計', A, mine)]
   }, { replaceMerge: ['series'] });
@@ -1746,7 +1996,7 @@ function renderHealth() {
   const G = [['報酬與獲利能力', '💰', '--hg1', [['平均獲利', 'Avg Win', sg(h.avgW), '賺的日子，平均一天賺多少'], ['平均虧損', 'Avg Loss', sg(h.avgL), '賠的日子，平均一天賠多少'], ['最大單日獲利', 'Best Day', sg(h.best && h.best.ret), on(h.best, '賺')], ['最大單日虧損', 'Worst Day', sg(h.worst && h.worst.ret), on(h.worst, '賠')], ['勝率', 'Win Rate', pc(s.winRate), '賺的天數 ÷（賺＋賠的天數）'], ['獲利因子', 'Profit Factor', rt(s.pf), '總共賺 ÷ 總共賠，大於 1 才是賺']]],
     ['風險與報酬效率', '⚖️', '--hg2', [['日報酬風險報酬比', 'Payoff Ratio', rt(h.payoff), '平均賺的 % ÷ 平均賠的 %'], ['夏普比率', 'Sharpe Ratio', rt(h.sharpe), h.sharpe == null && h.n < LOW_DAYS ? `滿 ${LOW_DAYS} 天才算，還差 ${LOW_DAYS - h.n} 天` : '冒同樣的風險，換到的報酬越高越好'], ['週化波動率', 'Weekly Volatility', pc(h.week), '一週約上下多少'], ['日報酬標準差', 'Daily Std Dev', pc(h.sd), '一天約上下多少']]],
     ['近期回撤與淨值表現', '🌊', '--hg3', [['近 3 日最大回撤', '3-Day Max Drawdown', sg(h.dd3), h.dd3 == null ? '滿 3 筆才算' : '最近 3 筆裡，從高點掉最深'], ['近 5 日最大回撤', '5-Day Max Drawdown', sg(h.dd5), h.dd5 == null ? '滿 5 筆才算' : '最近 5 筆裡，從高點掉最深'], ['淨值創新高次數', 'New Highs', [`${h.highs}<small>次</small>`, ''], '扣掉出入金後，超過以前最高的次數']]]];
-  $('#hGroups').innerHTML = G.map(([t, e, c, it]) => `<section class="hg" style="--k:var(${c})"><h3><span aria-hidden="true"><span class="em">${e}</span>${ic(e === "💰" ? "Coins" : e === "🌊" ? "Waves" : "Scale")}</span>${t}</h3><div class="hg-t">${it.map(([l, en, [v, k], d]) => `<div class="ht"><p class="l">${l}</p><p class="e" lang="en">${en}</p><p class="v num ${k}" style="--n:${v.replace(/<[^>]+>/g, '').length}">${v}</p><p class="d">${d}</p></div>`).join('')}</div></section>`).join('');
+  $('#hGroups').innerHTML = G.map(([t, e, c, it]) => `<section class="hg" style="--k:var(${c})"><h3><span aria-hidden="true"><span class="em">${e}</span>${ic(e === "💰" ? "Coins" : e === "🌊" ? "Waves" : "Scale")}</span>${t}</h3><div class="hg-t">${it.map(([l, en, [v, k], d]) => `<div class="ht"><p class="l">${l}</p><p class="e" lang="en">${en}</p><p class="v num ${k}" style="--n:${v.replace(/<[^>]+>/g, '').length}">${v}</p><p class="d">${d.replace(/ ÷/g, '\u2009÷').replace(/.+?(?:，|\u2009(?=÷)|$)/g, '<span class="pz">$&</span>')}</p></div>`).join('')}</div></section>`).join('');
 }
 
 /* ---------- 月曆 ---------- */
@@ -1864,6 +2114,7 @@ function toast(msg, label, fn, grab) {      // grab：用鍵盤刪除後，焦�
   if (label && kb && grab) t.querySelector('button').focus({ preventScroll: true });
 }
 /* 存檔、刪除後焦點不見了，放到那一天的「編輯」上 */
+const qSee = () => { if ($('#quick').getBoundingClientRect().top < 0) $('#quick').scrollIntoView({ block: 'start', behavior: 'instant' }); };      // 存好以後卡片會變矮，標題跑到畫面外就捲回來
 const focusRec = d => { const a = document.activeElement; if (E.quick) return $('#qDone button')?.focus({ preventScroll: true }); if (!a || a === document.body || !a.getClientRects().length) ($(`#list [data-act="edit"][data-date="${d}"]`) || $('#btnAdd')).focus({ preventScroll: true }); };
 function hideToast() { const t = $('#toast'); t.classList.remove('on'); toastFn = null; try { if (t.hidePopover && t.matches(':popover-open')) t.hidePopover(); } catch (e) {} }
 /* 確認視窗：回傳按了哪一顆（按 Esc 或背景＝null） */
@@ -1928,16 +2179,16 @@ async function gate(next, force) {
   next();
 }
 /* fill：打開後先帶入別處填好的內容 */
-function openEntry(date, force, edit, fill) {
+function openEntry(date, force, edit, fill, at) {
   if (date && date > today) return toast('那一天還沒到');
   return gate(() => {
     if ((!date || date > today) && early()) return sayEarly();
-    E.closing = false; loadEntry(date && date <= today ? date : today, !edit); fill?.(); eBodyTop(); if (!eD.open) eD.showModal(); E.snap = snapshot();
-    if (matchMedia('(pointer: fine)').matches) eAmt.focus({ preventScroll: true });
+    E.closing = false; loadEntry(date && date <= today ? date : today, !edit); fill?.(); if (!eD.open) eD.showModal(); eBodyTop(at); E.snap = snapshot();
+    if (matchMedia('(pointer: fine)').matches) (at ? eNote : eAmt).focus({ preventScroll: true });
   }, force);
 }
 const sayEarly = () => toast(`從 ${mdw(START)}開始算，那天收盤後再來記第一筆`);
-const eBodyTop = () => requestAnimationFrame(() => { $('#eBody').scrollTop = 0; });
+const eBodyTop = at => requestAnimationFrame(() => { const b = $('#eBody'); b.scrollTop = 0; if (at) b.scrollTop = $(at).getBoundingClientRect().top - b.getBoundingClientRect().top - 14; });      // at：打開就捲到那一段
 function loadEntry(date, auto = true) {
   const r = recOf(date); E.editing = r ? date : null; E.auto = auto; E.quick = false; E.ack = null; E.okBig = ''; E.sample = state.sample;
   if (eDate.max !== today) eDate.max = today; if (eDate.value !== date) eDate.value = date;      // 值沒變就不要重設，不然用鍵盤打到一半的日期會被清掉
@@ -2038,10 +2289,16 @@ eD.addEventListener('cancel', e => { e.preventDefault(); if (!$('#askDlg').open)
 eD.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.isComposing) return; e.preventDefault(); if (!$('#askDlg').open) closeEntry(); });   // 連按 Esc 時瀏覽器會硬關視窗，所以自己處理
 eD.addEventListener('close', () => { if (eD.open || E.closing || !dirty()) return; askDone?.(null); eD.showModal(); closeEntry(); });      // 手機返回手勢硬關時，把填到一半的內容留住
 /* 存檔前再問一次：第一筆剛好是 0，或一天變動超過三成；填淨值又沒填出入金時，超過一成就問，因為入金會被當成賺的 */
+/* 在「期末淨值」打成當天的賺賠：換到損益那一格，正負號留著，讓他再按一次存 */
+function asPnl() {
+  const x = readEntry().v, sg = x < 0 ? -1 : 1;
+  if (E.quick) { Q.mode = 'pnl'; Q.sign = sg; setMoney(qAmt, Math.abs(x)); paintQuick(); toast(`改成填當日損益了，現在是「${sg > 0 ? '賺' : '賠'}」，對的話再按存起來`); }
+  else { E.mode = 'pnl'; E.sign = sg; setMoney(eAmt, Math.abs(x)); paintEntry(); eAmt.focus(); }
+}
 function doubt(d) {
   const { v, flow } = readEntry(), A = E.mode === 'equity', p = prevEq(d), f = flow || 0, pnl = A ? r2(v - p - f) : v, b = p + Math.max(f, 0), o = E.editing && C.all.find(r => r.date === E.editing);
   if (A && !f && pnl === 0 && !E.editing && !prevRow(d)) return [`${state.records.length ? '這天' : '第一筆'}的損益是 0，對嗎？`, `<p>期末淨值和初始資金一樣。初始資金要填${capWhen(d)}的數字，如果填的是${d === today ? '現在' : '這天收盤後'}的，${dayWord(d).trimStart()}的賺賠就不見了。</p>`, [{ v: 'cap', t: '改初始資金' }, { v: 'ok', t: '真的沒賺沒賠', c: 'gold' }]];
-  if (A && !f && b > 0 && Math.abs(pnl / b) > .1 && !(o && o.pnl === pnl)) return [`這天${pnl > 0 ? '賺' : '賠'} ${money(Math.abs(pnl))}，對嗎？`, `<p>等於 <b class="num ${tone(pnl)}">${sPct(pnl / b, 0)}</b>，幅度很大。</p><p style="margin-top:8px">${pnl > 0 ? '如果這天有把錢匯進來（入金），那筆錢不是賺的' : '如果這天有把錢領出去（出金），那筆錢不是賠的'}，要另外填。</p>`, [{ v: 'no', t: '回去檢查' }, { v: pnl > 0 ? 'in' : 'out', t: pnl > 0 ? '這天有入金' : '這天有出金' }, { v: 'ok', t: '沒錯，儲存', c: 'gold' }]];
+  if (A && !f && b > 0 && Math.abs(pnl / b) > .1 && !(o && o.pnl === pnl)) return [`這天${pnl > 0 ? '賺' : '賠'} ${money(Math.abs(pnl))}，對嗎？`, `<p>等於 <b class="num ${tone(pnl)}">${sPct(pnl / b, 0)}</b>，幅度很大。</p><p style="margin-top:8px">${pnl > 0 ? '如果這天有把錢匯進來（入金），那筆錢不是賺的' : '如果這天有把錢領出去（出金），那筆錢不是賠的'}，要另外填。</p>`, Math.abs(v) < p * .3 ? [{ v: 'no', t: '回去檢查' }, { v: 'out', t: '這天有出金' }, { v: 'ok', t: '沒錯，儲存' }, { v: 'pnl', t: '這是當天的賺賠', c: 'gold' }] : [{ v: 'no', t: '回去檢查' }, { v: pnl > 0 ? 'in' : 'out', t: pnl > 0 ? '這天有入金' : '這天有出金' }, { v: 'ok', t: '沒錯，儲存', c: 'gold' }]];
   if (b > 0 && Math.abs(pnl / b) > .3 && !(o && o.pnl === pnl)) return [`這天${pnl > 0 ? '賺' : '賠'} ${money(Math.abs(pnl))}，對嗎？`, `<p>等於 <b class="num ${tone(pnl)}">${sPct(pnl / b, 0)}</b>，幅度很大。${A ? '確認一下淨值和出入金有沒有打錯。' : `這一格填的是賺賠。如果 <span class="num">${money(Math.abs(v))}</span> 是帳戶裡的錢，請按「這是帳戶裡的錢」。`}</p>`, [{ v: 'no', t: '回去檢查' }, ...(A ? [] : [{ v: 'eq', t: '這是帳戶裡的錢' }]), { v: 'ok', t: '沒錯，儲存', c: 'gold' }]];
   return null;
 }
@@ -2057,14 +2314,14 @@ $('#entryForm').addEventListener('submit', e => {
   if (E.auto && E.editing && d !== E.editing) {      // 從「＋」打開、載入了別天，填完才改日期：問清楚，不要默默把那天搬走
     const o = E.editing; ask(`要怎麼存到 ${mdw(d)}？`, `<p><b class="num">${md(o)}</b> 已經有一筆紀錄。</p>`, [{ v: 'move', t: `把 ${md(o)} 那筆改成 ${md(d)}` }, { v: 'new', t: `另外補記 ${md(d)}`, c: 'gold', f: 1 }]).then(v => { if (v === 'new') detach(); else if (v === 'move') E.auto = false; else return; paintEntry(true); again(); }); return;
   }
-  const q = E.okBig !== snapshot() && doubt(d); if (q) { ask(...q).then(v => { if (v === 'ok') { E.okBig = snapshot(); again(); } else if (v === 'eq') { const x = Math.abs(readEntry().v); E.mode = 'equity'; setMoney(eAmt, x); paintEntry(); again(); } else if (v === 'in' || v === 'out') { if (E.quick) qFlowSet(v); else { E.flow = v; paintEntry(); eFlow.focus(); } } else if (v === 'cap') openCap(() => paintEntry()); }); return; }
-  const rec = draft(), moved = E.editing, isNew = !moved && !recOf(d), was = C.all.find(x => x.date === (moved || d)), lost = moved === d ? [] : [moved && recOf(moved), recOf(d)].filter(Boolean);
+  const q = E.okBig !== snapshot() && doubt(d); if (q) { ask(...q).then(v => { if (v === 'ok') { E.okBig = snapshot(); again(); } else if (v === 'eq') { const x = Math.abs(readEntry().v); E.mode = 'equity'; setMoney(eAmt, x); paintEntry(); again(); } else if (v === 'in' || v === 'out') { if (E.quick) qFlowSet(v); else { E.flow = v; paintEntry(); eFlow.focus(); } } else if (v === 'cap') openCap(() => paintEntry()); else if (v === 'pnl') asPnl(); }); return; }
+  const near = d === qDate.value && $('#quick').getBoundingClientRect().bottom > 80, rec = draft(), moved = E.editing, isNew = !moved && !recOf(d), was = C.all.find(x => x.date === (moved || d)), lost = moved === d ? [] : [moved && recOf(moved), recOf(d)].filter(Boolean);
   mutate(st => {
     st.records = st.records.filter(r => r.date !== rec.date && r.date !== moved).concat(rec).sort(byDate); if (isNew) st.settings.mode = E.mode;
     st.settings.products = cleanList([...st.settings.products, ...rec.products.filter(p => !PRODUCTS.includes(p))]); st.settings.tags = cleanList([...st.settings.tags, ...rec.tags.filter(t => !TAGS.some(x => x.n === t))]);
     calMonth = d.slice(0, 7); flash = d;
   });
-  shutEntry(); qSaved(d); const r = C.all.find(x => x.date === d), top = r.high && C.last === r && !(was && was.high && was.pnl === r.pnl);      // 只改筆記不再慶祝一次
+  shutEntry(); qSaved(d); if (near) qSee(); const r = C.all.find(x => x.date === d), top = r.high && C.last === r && !(was && was.high && was.pnl === r.pnl);      // 只改筆記不再慶祝一次
   if (top) { $('.kpi .hero').classList.add('ath'); goldRain(); }
   if (!state.sample) try { navigator.storage?.persist?.(); } catch (e) {}
   focusRec(d);
@@ -2081,10 +2338,11 @@ const qMode = () => Q.mode || state.settings.mode;
 /* 在範例裡選的日子，清空後可能還沒到，就當作沒選 */
 const qPick = () => Q.day && Q.day <= today ? Q.day : '';
 /* 沒指定日子時：假日、開盤前（含半夜）看的是上一個交易日，其他時候是今天 */
-function qDay() {
-  if (qPick()) return Q.day; const p = prevTrading(today), soon = !isTrading(today) || now().min < 525;
+function qAuto() {
+  const p = prevTrading(today), soon = !isTrading(today) || now().min < 525;
   return state.sample || recOf(today) || !soon || p < START ? today : p;
 }
+const qDay = () => qPick() || qAuto();
 /* 表單正在編輯別天時，前一筆的算法會跳過那天，這裡要用完整的紀錄算 */
 function whole(fn) { const k = E.editing; E.editing = null; try { return fn(); } finally { E.editing = k; } }
 const qRead = () => { const v = parseAmount(qAmt.value); return v == null ? null : qMode() === 'pnl' ? r2(Q.sign * Math.abs(v)) : v; };
@@ -2101,7 +2359,7 @@ function paintQuick() {
   $('#qCapForm').hidden = !need; $('#qForm').hidden = need || wait || !!r; $('#qDone').hidden = !r && !wait;
   if (wait) { const h = `<span>${C.pre.length ? '起算資金' : '初始資金'} <b class="num">${money(C.base)}</b> 設好了</span><span>${mdwH(START)}是 2027 年第一個交易日。那天收盤後回來，在這裡填淨值就好。</span><div class="q-btns"><button type="button" class="btn" data-act="setup">改初始資金</button></div>`; if (Q.done !== h) keepFocus(() => { $('#qDone').innerHTML = Q.done = h; }); }
   if (r) {
-    const h = `<b class="num ${tone(r.pnl)}">${r.pnl ? sMoney(r.pnl) : '打平'}</b><span>${r.pnl ? `<span class="num ${tone(r.pnl)}" style="font-weight:700">${sPct(r.ret)}</span>，` : ''}淨值 <span class="num" style="font-weight:700;color:var(--ink)">${money(r.equity)}</span></span><div class="q-btns"><button type="button" class="btn gold" data-act="edit" data-date="${d}">${r.note || r.tags.length || r.products.length ? '修改這一筆' : '修改、加筆記'}</button><button type="button" class="btn" data-act="qOther">記別天</button></div>`;
+    const more = r.note || r.tags.length || r.products.length, h = `<b class="num ${tone(r.pnl)}">${r.pnl ? sMoney(r.pnl) : '打平'}</b><span>${r.pnl ? `<span class="num ${tone(r.pnl)}" style="font-weight:700">${sPct(r.ret)}</span>，` : ''}淨值 <span class="num" style="font-weight:700;color:var(--ink)">${money(r.equity)}</span>${r.flow ? `，<span style="white-space:nowrap">${r.flow > 0 ? '入金' : '出金'} <span class="num" style="font-weight:700;color:var(--ink)">${money(Math.abs(r.flow))}</span></span>` : ''}</span>${more ? `<span>${[...r.products, ...r.tags].map(esc).join('、')}${r.note ? `${r.products.length || r.tags.length ? '，' : ''}有筆記` : ''}</span>` : ''}<div class="q-btns">${more ? `<button type="button" class="btn gold" data-act="edit" data-date="${d}">修改這一筆</button>` : `<button type="button" class="btn gold" data-act="edit" data-date="${d}" data-at="#eBody > div:has(#eProds)">加標籤、筆記</button><button type="button" class="btn" data-act="edit" data-date="${d}">改數字</button>`}<button type="button" class="btn" data-act="qOther">記別天</button></div>`;
     if (Q.done !== h) keepFocus(() => { $('#qDone').innerHTML = Q.done = h; });
   }
   $$('[data-qmode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.qmode === qMode()));
@@ -2112,6 +2370,7 @@ function paintQuick() {
     if (v == null) o = `<span>${w ? `前一筆 <span class="num">${md(w.date)}</span> 淨值` : '初始資金'} <span class="num" style="font-weight:700;color:var(--ink)">${money(p)}</span></span><span>${A ? '照抄權益數（有選擇權抄權益總值）' : '左邊切換賺或賠'}</span>`;
     else if (f == null) o = `<span>先填${qFlowW()}的金額，才算得出${A ? '賺賠' : '淨值'}</span>`;
     else { const pnl = A ? r2(v - p - f) : v, b = p + Math.max(f, 0), ret = b > 0 ? pnl / b : null; o = `<div class="q-r"><span>${A ? (d === today ? '今天損益' : '這天損益') : '期末淨值'}</span><b class="num ${A ? tone(pnl) : ''}">${A ? sMoney(pnl) || '0' : money(r2(p + f + v))}</b><span class="num ${tone(pnl)}" style="font-weight:700">${ret == null ? '' : sPct(ret)}</span></div>` + (f ? `<span>${A ? (f > 0 ? '已扣掉入金' : '已加回出金') : `已算進${qFlowW()}`} <span class="num" style="font-weight:700;color:var(--ink)">${money(Math.abs(f))}</span></span>` : ''); }
+    const a0 = qAuto(); if (d !== a0) tips.push(`<button type="button" class="btn sm q-back" data-act="qBack">不記這天，回到${a0 === today ? '今天' : ` ${md(a0)}`}</button>`);
     if (state.sample) tips.push('<p class="hint">這是範例，範例裡的今天是 ' + mdwH(today) + '。按「存起來」時，會先問你要練習，還是清空範例開始記真的。</p>');
     else if (!w) tips.push(`<div class="note" style="--c:var(--cyan)">${firstSay(d)}。${f > 0 ? '如果裡面已經包含這筆入金，就不要再填入金，不然會算兩次。' : ''} <button type="button" class="btn sm" data-act="setup">改初始資金</button></div>`);
     if (!state.sample && d < START) tips.push(`<div class="note" style="--c:var(--cyan)">${preSay(d)}</div>`);
@@ -2124,6 +2383,9 @@ moneyInput(qAmt, x => { if (qMode() === 'pnl') Q.sign = x; }, () => { $('#qErr')
 moneyInput(qFlow, null, () => { $('#qErr').textContent = ''; if (qFlow.value && !Q.day) Q.day = qDay(); paintQuick(); });
 moneyInput(qCap, null, () => { $('#qCapErr').textContent = ''; });
 [qAmt, qFlow, qCap].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter' && matchMedia('(pointer: coarse)').matches) { e.preventDefault(); i.blur(); } }));
+/* 手機：點金額格就把卡片移到最上面，鍵盤出來也看得到算好的結果、存起來和漏記提醒 */
+const qUp = el => { if (!matchMedia('(pointer: coarse)').matches) return; const t = el === qFlow ? $('#qForm') : $('#quick'), y = t.getBoundingClientRect().top; if (y > 16 || y < 0) t.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+[qAmt, qFlow, qCap].forEach(i => i.addEventListener('focus', () => qUp(i)));
 const pickDay = d => { Q.day = d; $('#qErr').textContent = ''; paintQuick(); if (qDate.value !== qDay()) qDate.value = qDay(); };
 qDate.addEventListener('change', () => { const d = qDate.value; if (!validDate(d)) return; if (d > today) { toast('那一天還沒到'); return pickDay(''); } pickDay(d); });
 qDate.addEventListener('blur', () => paintQuick());
@@ -2139,7 +2401,8 @@ $('#quick').addEventListener('click', e => {
     $('#qErr').textContent = ''; paintQuick(); if (matchMedia('(pointer: fine)').matches) qAmt.focus();
   }
 });
-$('#qCapForm').addEventListener('submit', e => { e.preventDefault(); const v = parseAmount(qCap.value); if (!(v > 0)) { $('#qCapErr').textContent = '請填大於 0 的金額'; return qCap.focus(); } qCap.value = ''; mutate(st => { st.settings.capital = v; }); toast(early() ? `初始資金設好了，${mdw(START)}收盤後來記第一筆` : '初始資金設好了，接著填今天的數字'); if (!early()) qAmt.focus({ preventScroll: true }); });
+const capSaid = () => `初始資金設好了，接著填${qDay() === today ? '今天' : ` ${mdw(qDay())}`}的數字`;
+$('#qCapForm').addEventListener('submit', e => { e.preventDefault(); const v = parseAmount(qCap.value); if (!(v > 0)) { $('#qCapErr').textContent = '請填大於 0 的金額'; return qCap.focus(); } qCap.value = ''; mutate(st => { st.settings.capital = v; }); toast(early() ? `初始資金設好了，${mdw(START)}收盤後來記第一筆` : capSaid()); if (!early()) qAmt.focus({ preventScroll: true }); });
 /* 把這裡填的數字放進表單 */
 function qPour() { const s = { mode: qMode(), sign: Q.sign, flow: Q.flow }, a = qAmt.value, f = qFlow.value; return () => { Object.assign(E, s); eAmt.value = a; eFlow.value = f; paintEntry(true); }; }
 $('#qForm').addEventListener('submit', e => {
@@ -2152,7 +2415,7 @@ $('#qForm').addEventListener('submit', e => {
 function qSaved(d) { if (d !== qDate.value) return; qAmt.value = qFlow.value = ''; Object.assign(Q, { mode: '', sign: 1, day: '', flow: 'none' }); paintQuick(); if (document.activeElement === qDate) qDate.value = qDay(); }
 async function qFill(b) {
   if ((qAmt.value || qFlow.value) && await ask(`先補 ${md(b.dataset.date)}？`, '這裡已經填的數字會清掉，補完再回來填。', [{ v: 'no', t: '先不要' }, { v: 'ok', t: `先補 ${md(b.dataset.date)}`, c: 'gold' }]) !== 'ok') return;
-  qAmt.value = qFlow.value = ''; Q.flow = 'none'; pickDay(b.dataset.date); qAmt.focus({ preventScroll: true });
+  qAmt.value = qFlow.value = ''; Q.flow = 'none'; pickDay(b.dataset.date); qSee(); qAmt.focus({ preventScroll: true });
 }
 
 const byDate = (a, b) => a.date < b.date ? -1 : 1;
@@ -2196,9 +2459,9 @@ async function clearSample(next) {
   if (homeDue()) { const v = await ask('先加到主畫面，再開始記？', homeSteps(0), [{ v: 'here', t: '先在這裡記' }, { v: 'ok', t: '好，我去加', c: 'gold' }]); if (v !== 'here') return; homeOff(); }
   if (state.touched && await ask('清空範例和練習內容？', '你在範例裡改過或加過的紀錄會一起清掉。', [{ v: 'no', t: '先不要' }, { v: 'ok', t: '清空，開始記錄', c: 'gold' }]) !== 'ok') return;
   const disk = storeOk && readStore(); if (disk && !disk.sample) { state = disk; render(); return toast('日記在別的分頁已經開始記了，這裡沒有清空'); }
-  const s = state.settings; resetTo(st => { st.settings = { ...st.settings, name: s.name, en: s.en, motto: s.motto, motto2: s.motto2 }; }); openCap(typeof next === 'function' ? next : () => early() ? toast(`初始資金設好了，${mdw(START)}收盤後來記第一筆`) : toast('初始資金設好了', '記第一筆', () => openEntry()));
+  const s = state.settings; resetTo(st => { st.settings = { ...st.settings, name: s.name, en: s.en, motto: s.motto, motto2: s.motto2 }; }); openCap(typeof next === 'function' ? next : () => early() ? toast(`初始資金設好了，${mdw(START)}收盤後來記第一筆`) : (toast(capSaid()), qAmt.focus({ preventScroll: true })));
 }
-function resetTo(fn) { const st = defaults(); fn?.(st); const rev = state.rev; state = st; state.rev = rev; Object.assign(F, { q: '', res: 'all', month: '', prod: '', tag: '', limit: 15 }); $('#q').value = ''; calMonth = null; ui.range = 'all'; saveUi(); writeStore(); render(); scrollTo({ top: 0 }); }
+function resetTo(fn) { const st = defaults(); fn?.(st); const rev = state.rev; state = st; state.rev = rev; Object.assign(F, { q: '', res: 'all', month: '', prod: '', tag: '', limit: PAGE() }); $('#q').value = ''; calMonth = null; ui.range = 'all'; saveUi(); writeStore(); render(); scrollTo({ top: 0 }); }
 /* 自訂的商品和標籤（單獨重畫，才不會把別格剛打的字蓋掉） */
 function paintCustom() {
   const s = state.settings;
@@ -2206,9 +2469,10 @@ function paintCustom() {
   $('#sCustom').hidden = !cu.length; $('#sCustom').innerHTML = `<h3>自訂的商品和標籤</h3><p class="hint" style="margin-bottom:10px">點一下就從選單移除，已經記下的紀錄不受影響。</p><div class="chips">${cu.map(([k, n]) => `<button type="button" class="chip" data-act="rmCustom" data-k="${k}" data-n="${esc(n)}" aria-label="移除 ${esc(n)}">${esc(n)}${ic('X')}</button>`).join('')}</div>`;
   fillIcons();
 }
+const sayLast = () => { $('#sLast').textContent = state.lastBackup ? `上次備份 ${md(isoU(new Date(state.lastBackup + 288e5)))}` : '還沒備份過'; };
 function openSettings() {
   const s = state.settings; $('#sName').value = s.name; $('#sEn').value = s.en; $('#sMotto').value = s.motto; $('#sMotto2').value = s.motto2; setMoney($('#sCap'), s.capital); $('#sCapW').textContent = C.pre.length ? '最早那筆紀錄之前的金額' : `${md(BASE_DAY)} 收盤後的權益數`; $('#sErr').textContent = '';
-  paintCustom();
+  paintCustom(); sayLast();
   $('#sBackup').innerHTML = isIOS && onHome ? `你是從主畫面打開的，iPhone 不會因為 7 天沒開就清掉紀錄。但資料只在這支手機裡，<b style="color:var(--ink)">還是請每週匯出一次備份檔</b>。` : iosTab ? `資料只在這台裝置。iPhone 超過 7 天沒打開這個網頁，可能會自動清掉紀錄，所以<b style="color:var(--ink)">請加到主畫面來記，並且每週匯出一次備份檔</b>。<br><button type="button" class="btn sm" data-act="homeHelp" style="margin-top:8px">教我怎麼加到主畫面</button>` : `資料只在這台裝置。iPhone 的 Safari 超過 7 天沒開這個網頁，可能會自動清掉存檔，所以<b style="color:var(--ink)">請每週匯出一次備份檔</b>。<br>iPhone 若要加入主畫面，先匯出備份檔，再從主畫面打開並匯入，因為兩邊的紀錄不共用。之後固定從主畫面記。`;
   $('#sDanger').innerHTML = `<h3>重新開始</h3><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn sm" data-act="loadSample">${ic('Sparkles')}載入範例資料</button>${state.records.length ? `<button type="button" class="btn sm danger" data-act="wipe">${ic('Trash2')}清除全部紀錄</button>` : ''}</div>`;
   fillIcons(); if (!$('#setDlg').open) { $('#setDlg').showModal(); $('#setDlg .box').scrollTop = 0; }
@@ -2231,7 +2495,7 @@ const backupSaid = async () => { const m = await exportJson(); hideToast(); retu
 async function exportJson() {      // 回傳結果那句話
   const say = m => { toast(m); return m; };
   if (!state.records.length) return say('還沒有紀錄可以備份'); const eq = new Map(C.all.map(r => [r.date, r.equity]));
-  const text = JSON.stringify({ app: APP, version: 1, edition: EDITION, sample: state.sample, exportedAt: new Date().toISOString(), settings: state.settings, records: state.records.map(r => ({ ...r, equity: eq.get(r.date) })) }, null, 2), done = () => { if (!state.sample) mutate(st => { st.lastBackup = Date.now(); }); };
+  const text = JSON.stringify({ app: APP, version: 1, edition: EDITION, sample: state.sample, exportedAt: new Date().toISOString(), settings: state.settings, records: state.records.map(r => ({ ...r, equity: eq.get(r.date) })) }, null, 2), done = () => { if (!state.sample) mutate(st => { st.lastBackup = Date.now(); }); sayLast(); };
   /* 手機先用分享選單（可以直接存到「檔案」或傳給自己），不支援才下載 */
   if (matchMedia('(hover: none) and (pointer: coarse)').matches && navigator.canShare) try {
     const file = new File([text], fname('json'), { type: 'application/json' }); if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); done(); return say('備份檔送出去了'); }
@@ -2265,9 +2529,14 @@ $('#file').addEventListener('change', async e => {
    全頁事件
    ============================================================ */
 const ACT = {
-  add: b => openEntry(b.dataset.date), edit: b => { $('#dayDlg').close(); openEntry(b.dataset.date, false, true); }, del: b => delRecord(b.dataset.date), day: b => { const l = b.closest('#dayBox') && b.getAttribute('aria-label'); openDay(b.dataset.date); if (l) ($(`#dayBox [aria-label="${l}"]:not(:disabled)`) || $('#dayBox [data-act="dayClose"]')).focus(); }, dayClose: () => $('#dayDlg').close(),
-  qMore: () => openEntry(qDay(), false, false, qAmt.value || Q.flow !== 'none' ? qPour() : null), qFill,
-  qOther: () => { let x = today; while (recOf(x) || !isTrading(x)) x = addDays(x, -1); pickDay(x); qAmt.focus({ preventScroll: true }); },
+  add: b => openEntry(b.dataset.date), edit: b => { $('#dayDlg').close(); openEntry(b.dataset.date, false, true, null, b.dataset.at); }, del: b => delRecord(b.dataset.date), day: b => { const l = b.closest('#dayBox') && b.getAttribute('aria-label'); openDay(b.dataset.date); if (l) ($(`#dayBox [aria-label="${l}"]:not(:disabled)`) || $('#dayBox [data-act="dayClose"]')).focus(); }, dayClose: () => $('#dayDlg').close(),
+  qMore: () => openEntry(qDay(), false, false, qAmt.value || Q.flow !== 'none' ? qPour() : null, qAmt.value ? '#eLedger' : ''), qFill,
+  qOther: () => {      // 找最近漏記的交易日；最早只到起算日，不會跳到去年 12/31（那一天會改掉起算資金）
+    let x = qAuto(); while (x >= START && (recOf(x) || !isTrading(x))) x = addDays(x, -1);
+    if (x < START) { toast('每個交易日都記了。要改以前的，點月曆上那一天'); return $('#sec-cal').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); }
+    pickDay(x); qAmt.focus({ preventScroll: true });
+  },
+  qBack: () => { qAmt.value = qFlow.value = ''; Q.flow = 'none'; pickDay(''); qSee(); },
   entryClose: closeEntry, entryDelete: () => delRecord(E.editing), conflictLoad: async () => { const d = eDate.value; if (dirtyBesidesDate() && await ask(`打開 ${md(d)} 的紀錄？`, '現在填到一半的內容不會留下來。', [{ v: 'no', t: '繼續填' }, { v: 'ok', t: '打開那天', c: 'gold' }]) !== 'ok') return; loadEntry(d); eBodyTop(); E.snap = snapshot(); }, conflictOver: () => { if (E.auto && E.editing) detach(); E.ack = eDate.value; paintEntry(true); },
   fixCap: () => openCap(() => paintEntry()), fillGap: async b => { const d = b.dataset.date; if (dirtyBesidesDate() && await ask(`先補 ${md(d)}？`, '這一天填到一半的內容不會留下來，補完再回來填。', [{ v: 'no', t: '繼續填這天' }, { v: 'ok', t: `先補 ${md(d)}`, c: 'gold' }]) !== 'ok') return; loadEntry(d); eBodyTop(); E.snap = snapshot(); },
   showAddP: () => { $('#eAddP').hidden = false; $('#eAddP input').focus(); }, showAddT: () => { $('#eAddT').hidden = false; $('#eAddT input').focus(); }, addProd: () => addCustom('prod'), addTag: () => addCustom('tag'),
@@ -2277,9 +2546,9 @@ const ACT = {
   rmCustom: b => { mutate(st => { st.settings[b.dataset.k] = st.settings[b.dataset.k].filter(x => x !== b.dataset.n); }); paintCustom(); ($('#sCustom button') || $('#setDlg [data-act="setClose"]')).focus({ preventScroll: true }); },
   preCal: () => { calMonth = C.pre.at(-1).date.slice(0, 7); renderCal(); fillIcons(); $('#sec-cal').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); $('[data-act="calPrev"]').focus({ preventScroll: true }); },
   calPrev: () => { calMonth = addMonths(calMonth + '-01', -1).slice(0, 7); renderCal(); }, calNext: () => { if (calMonth < today.slice(0, 7)) calMonth = addMonths(calMonth + '-01', 1).slice(0, 7); renderCal(); }, calToday: () => { calMonth = today.slice(0, 7); renderCal(); },
-  rangeAll: () => { ui.range = 'all'; saveUi(); renderChart(); }, reload: () => location.reload(), mktRetry: () => loadMkt(true), more: () => { const n = F.limit; F.limit += 15; renderList(); fillIcons(); $$('#list [data-act="edit"]')[n]?.focus({ preventScroll: true }); }, clearF: () => { Object.assign(F, { q: '', res: 'all', month: '', prod: '', tag: '', limit: 15 }); $('#q').value = ''; listOnly(); if (kb) $('#q').focus({ preventScroll: true }); },
+  rangeAll: () => { ui.range = 'all'; saveUi(); renderChart(); }, reload: () => location.reload(), mktRetry: () => loadMkt(true), more: () => { const n = F.limit; F.limit += 15; renderList(); fillIcons(); $$('#list [data-act="edit"]')[n]?.focus({ preventScroll: true }); }, clearF: () => { Object.assign(F, { q: '', res: 'all', month: '', prod: '', tag: '', limit: PAGE() }); $('#q').value = ''; listOnly(); if (kb) $('#q').focus({ preventScroll: true }); },
   sort: b => { const k = b.dataset.k; if (F.sort === k) F.dir = -F.dir; else { F.sort = k; F.dir = -1; } renderList(); $(`[data-act="sort"][data-k="${k}"]`)?.focus({ preventScroll: true }); },
-  pick: b => { const k = b.dataset.f === 'products' ? 'prod' : 'tag', on = F[k] !== b.dataset.n; Object.assign(F, { q: '', res: 'all', month: '', prod: '', tag: '', limit: 15 }); $('#q').value = ''; if (on) F[k] = b.dataset.n; listOnly(); if (on) $('#sec-log').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); },
+  pick: b => { const k = b.dataset.f === 'products' ? 'prod' : 'tag', on = F[k] !== b.dataset.n; Object.assign(F, { q: '', res: 'all', month: '', prod: '', tag: '', limit: PAGE() }); $('#q').value = ''; if (on) F[k] = b.dataset.n; listOnly(); if (on) $('#sec-log').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); },
   info: b => { const open = b.getAttribute('aria-expanded') === 'true'; closePop(); if (open) return; const p = $('#pop'); p.textContent = $('#popLive').textContent = INFO[b.dataset.info]; b.setAttribute('aria-expanded', 'true'); placePop(p, b.getBoundingClientRect()); },
   bubble: () => sayRule(),
   motto: b => {
@@ -2293,13 +2562,13 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!e.target.closest('.info, #pop')) closePop();
   if (b && !b.disabled) { if (b.tagName === 'TR' && getSelection()?.toString()) return; return ACT[b.dataset.act]?.(b); }
   const r = e.target.closest('[data-range]'), s = e.target.closest('[data-sub]'), w = e.target.closest('[data-res]');
-  if (r) { ui.range = r.dataset.range; saveUi(); renderChart(); } if (s) { ui.sub = s.dataset.sub; saveUi(); renderChart(); } if (w) { F.res = w.dataset.res; F.limit = 15; listOnly(); }
+  if (r) { ui.range = r.dataset.range; saveUi(); renderChart(); } if (s) { ui.sub = s.dataset.sub; saveUi(); renderChart(); } if (w) { F.res = w.dataset.res; F.limit = PAGE(); listOnly(); }
 });
 ['dayDlg', 'setDlg', 'capDlg'].forEach(id => $('#' + id).addEventListener('click', e => { if (onBackdrop(e, e.currentTarget)) e.currentTarget.close(); }));
-$('#q').addEventListener('input', e => { F.q = e.target.value; F.limit = 15; renderList(); fillIcons(); });
-[['#fMonth', 'month'], ['#fProd', 'prod'], ['#fTag', 'tag']].forEach(([s, k]) => $(s).addEventListener('change', e => { F[k] = e.target.value; F.limit = 15; listOnly(); }));
+$('#q').addEventListener('input', e => { F.q = e.target.value; F.limit = PAGE(); renderList(); fillIcons(); });
+[['#fMonth', 'month'], ['#fProd', 'prod'], ['#fTag', 'tag']].forEach(([s, k]) => $(s).addEventListener('change', e => { F[k] = e.target.value; F.limit = PAGE(); listOnly(); }));
 addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); }); addEventListener('scroll', () => { closePop(); $('#hoverPop').hidden = true; }, { passive: true });
-function applyUi() { const h = document.documentElement; h.dataset.theme = ui.theme; h.dataset.scheme = ui.scheme; $('meta[name="theme-color"]').content = ui.theme === 'dark' ? '#131115' : '#FFF5E5'; saveUi(); render(); }
+function applyUi() { const h = document.documentElement; h.dataset.theme = ui.theme; h.dataset.scheme = ui.scheme; $('meta[name="theme-color"]').content = css('--tcol'); saveUi(); render(); }
 
 /* 橫幅右邊的泡泡：輪流說「交易紀律與理念」裡的句子（直接取原文） */
 const RULES = $$('#rules .lead > span, #rules li').map(x => x.textContent.trim().replace(/[；。]$/, '')); let ruleI = new Date().getDate();
@@ -2321,13 +2590,13 @@ document.addEventListener('scrollend', () => { navHold = 0; });
 const nav = new IntersectionObserver(es => { for (const x of es) seen[x.isIntersecting ? 'add' : 'delete'](x.target.id); const there = picked === 'top' ? seen.has('quick') || seen.has('kpi') : seen.has(picked); if (!there && Date.now() < navHold) return; if (!there) picked = ''; const id = picked || ['quick', 'kpi', 'sec-chart', 'sec-cal', 'sec-bench', 'sec-health', 'sec-stats', 'sec-log', 'sec-data'].find(k => seen.has(k)); if (id) lightNav(id === 'top' || id === 'quick' || id === 'kpi' ? 'top' : id === 'sec-bench' || id === 'sec-health' ? 'sec-chart' : id); }, { rootMargin: '-42% 0px -52% 0px' });
 [$('#quick'), $('#kpi'), $('#sec-chart'), $('#sec-cal'), $('#sec-bench'), $('#sec-health'), $('#sec-stats'), $('#sec-log'), $('#sec-data')].forEach(x => nav.observe(x));
 
-isMobile.addEventListener('change', () => render());
+isMobile.addEventListener('change', () => { if (F.limit === 8 || F.limit === 15) F.limit = PAGE(); render(); });
 addEventListener('storage', e => { if (e.key !== KEY) return; const d = readStore(); if (d && d.rev !== state.rev) { state = d; if (!eD.open) render(); else { today = dayOf(); C = compute(state); render.stale = true; paintEntry(); } } });
 addEventListener('pageshow', e => { if (e.persisted) { state = (storeOk && readStore()) || state; render(); } });
 eD.addEventListener('close', () => { if (render.stale) { render.stale = false; render(); } });
 setInterval(tick, 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(true); loadMkt(); } });
 document.fonts?.ready.then(() => { Promise.all([document.fonts.load("600 13px Inter"), document.fonts.load('16px Huninn', '帳戶淨值每日損益水下回撤（離高點多遠）')]).then(() => C && renderChart(), () => {}); });
-document.documentElement.dataset.theme = ui.theme; document.documentElement.dataset.scheme = ui.scheme; $('meta[name="theme-color"]').content = ui.theme === 'dark' ? '#131115' : '#FFF5E5';
+document.documentElement.dataset.theme = ui.theme; document.documentElement.dataset.scheme = ui.scheme; $('meta[name="theme-color"]').content = css('--tcol');
 render();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});      // 沒網路時還打得開
 })();
