@@ -1,7 +1,7 @@
 {
   "name": "昭旭期貨日記",
   "short_name": "昭旭期貨日記",
-  "description": "手機打開就能直接填今天的淨值或損益，自動算報酬、回撤、勝率。2027 年版。",
+  "description": "手機打開就能直接填今天的帳戶總金額或損益，自動算報酬、回撤、勝率。2027 年版。",
   "lang": "zh-Hant",
   "display": "standalone",
   "orientation": "portrait",
